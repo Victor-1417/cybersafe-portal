@@ -1,0 +1,90 @@
+[
+ {
+  "slug": "phishing",
+  "title": "Phishing awareness: Don't take the bait",
+  "file": "videos/phishing.mp4",
+  "captions": "videos/phishing.vtt",
+  "poster": "videos/phishing.jpg",
+  "duration": 110.3
+ },
+ {
+  "slug": "passwords",
+  "title": "Password safety: Your first lock",
+  "file": "videos/passwords.mp4",
+  "captions": "videos/passwords.vtt",
+  "poster": "videos/passwords.jpg",
+  "duration": 86.8
+ },
+ {
+  "slug": "privacy",
+  "title": "Online privacy: Share less, stay safer",
+  "file": "videos/privacy.mp4",
+  "captions": "videos/privacy.vtt",
+  "poster": "videos/privacy.jpg",
+  "duration": 87
+ },
+ {
+  "slug": "safe-browsing",
+  "title": "Safe browsing: Check before you click",
+  "file": "videos/safe-browsing.mp4",
+  "captions": "videos/safe-browsing.vtt",
+  "poster": "videos/safe-browsing.jpg",
+  "duration": 97.1
+ },
+ {
+  "slug": "qr-scams",
+  "title": "QR-code scams: Think before you scan",
+  "file": "videos/qr-scams.mp4",
+  "captions": "videos/qr-scams.vtt",
+  "poster": "videos/qr-scams.jpg",
+  "duration": 74.4
+ },
+ {
+  "slug": "ransomware",
+  "title": "Ransomware: Your files held hostage",
+  "file": "videos/ransomware.mp4",
+  "captions": "videos/ransomware.vtt",
+  "poster": "videos/ransomware.jpg",
+  "duration": 77.9
+ },
+ {
+  "slug": "social-engineering",
+  "title": "Social engineering: Hacking the human",
+  "file": "videos/social-engineering.mp4",
+  "captions": "videos/social-engineering.vtt",
+  "poster": "videos/social-engineering.jpg",
+  "duration": 80.9
+ },
+ {
+  "slug": "identity-theft",
+  "title": "Identity theft: Protect who you are",
+  "file": "videos/identity-theft.mp4",
+  "captions": "videos/identity-theft.vtt",
+  "poster": "videos/identity-theft.jpg",
+  "duration": 75.7
+ },
+ {
+  "slug": "deepfake-scams",
+  "title": "Deepfake and AI voice scams: When seeing isn't believing",
+  "file": "videos/deepfake-scams.mp4",
+  "captions": "videos/deepfake-scams.vtt",
+  "poster": "videos/deepfake-scams.jpg",
+  "duration": 72.6
+ },
+ {
+  "slug": "new-phishing",
+  "title": "New phishing tricks: Phishing 2.0",
+  "file": "videos/new-phishing.mp4",
+  "captions": "videos/new-phishing.vtt",
+  "poster": "videos/new-phishing.jpg",
+  "duration": 75.9
+ },
+ {
+  "slug": "payment-scams",
+  "title": "UPI and payment scams: Keep your money safe",
+  "file": "videos/payment-scams.mp4",
+  "captions": "videos/payment-scams.vtt",
+  "poster": "videos/payment-scams.jpg",
+  "duration": 73.1
+ }
+]

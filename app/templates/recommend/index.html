@@ -1,0 +1,65 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon, label_chip %}
+{% block title %}AI Recommended Videos{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>AI Recommended Videos</h1>
+    <p class="mute">A Decision Tree reads your latest basic quiz and labels each topic, so you watch the videos you need most first.</p>
+  </div>
+  {% if rows %}<a class="btn y" href="{{ url_for('topics.topic', slug=rows[0].rec.topic.slug) }}">Start with {{ rows[0].rec.topic.name }} {{ icon('arrow', 18) }}</a>{% endif %}
+</div>
+
+{% if not rows %}
+<div class="card empty">
+  {{ icon('brain', 40) }}
+  <h2>No recommendations yet</h2>
+  <p class="mute">Finish the basic lessons and take the basic quiz. Your result is analysed here straight away.</p>
+  <a class="btn" href="{{ url_for('quiz.start') }}">Go to the basic quiz</a>
+</div>
+{% else %}
+<div class="grid2" style="margin-bottom:22px;align-items:start">
+  <section class="card">
+    <div class="kicker">Your recommended order · from quiz attempt {{ attempts|length }}</div>
+    <ol class="recs">
+      {% for r in rows %}
+      <li>
+        <span class="n">{{ loop.index }}</span>
+        <div style="flex:1">
+          <div class="rowsplit"><b>{{ r.rec.topic.name }}</b>{{ label_chip(r.rec.label) }}</div>
+          <p class="small mute" style="margin:4px 0 8px">{{ r.rec.reason }}</p>
+          <div class="rowsplit small">
+            <span class="mute">Decided by: {{ 'Decision Tree' if r.rec.source == 'decision_tree' else 'rule-based fallback' }}</span>
+            {% if r.state.passed %}<span class="chip g">Video passed</span>
+            {% else %}<a href="{{ url_for('topics.topic', slug=r.rec.topic.slug) }}">Watch video ({{ (r.state.pct * 100)|round|int }}% watched)</a>{% endif %}
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="kicker">How the AI Decides</div>
+    <p class="small">For each topic the model looks at three features:</p>
+    <ul class="small" style="padding-left:20px">
+      <li><b>Topic score</b> in your latest quiz</li>
+      <li><b>Attempt number</b>: needing many tries means knowledge isn't stable yet</li>
+      <li><b>Seconds per question</b>: answering very fast suggests guessing</li>
+    </ul>
+    {% if info %}
+      <p class="small" style="margin-top:10px">Model accuracy on held-out data: <b>{{ (info.accuracy * 100)|round(1) }}%</b></p>
+      {% for f, v in info.importance.items() %}
+      <div class="trow" style="margin-bottom:10px">
+        <div class="tl small"><span>{{ f.replace('_', ' ') }}</span><span class="num">{{ (v * 100)|round|int }}%</span></div>
+        <div class="bar" style="height:10px"><b style="width:{{ v * 100 }}%;background:var(--ink)"></b></div>
+      </div>
+      {% endfor %}
+      <p class="small mute" style="margin:8px 0 0">Trained on {{ info.rows }} synthetic examples built from an expert rubric. If the model file is missing, the same rubric is applied directly (hybrid rule-based fallback).</p>
+    {% else %}
+      <p class="small mute">The trained model isn't available, so the rule-based rubric is being used.</p>
+    {% endif %}
+  </section>
+</div>
+{% endif %}
+{% endblock %}

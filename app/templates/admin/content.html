@@ -1,0 +1,34 @@
+{% extends "app_base.html" %}
+{% block title %}Videos and topics{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Videos and topics</h1><p class="mute">Edit a topic's summary or replace its video with a new MP4. Learners' watch progress is measured against the new video's length.</p></div></div>
+{% include "admin/_nav.html" %}
+{% for t in rows %}
+<form method="post" enctype="multipart/form-data" action="{{ url_for('admin.content_save', tid=t.id) }}" class="card aform" style="margin-bottom:14px">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="rowsplit"><h3>{{ t.name }} <span class="chip">{{ t.level }}</span></h3>
+    {% if t.video %}<a class="small" href="{{ url_for('static', filename=t.video.file) }}" target="_blank" rel="noopener">Current video · {{ (t.video.duration_s // 60)|int }}:{{ '%02d' % (t.video.duration_s % 60) }}</a>{% else %}<span class="chip r">No video</span>{% endif %}</div>
+  <label>Summary<textarea name="summary" rows="2">{{ t.summary }}</textarea></label>
+  <div class="arow">
+    <label>Replace video (.mp4)<input type="file" name="video" accept="video/mp4" class="vfile"></label>
+    <label>Length in seconds<input type="number" step="0.1" min="0" name="duration" class="vdur" placeholder="filled in automatically"></label>
+  </div>
+  <div><button class="btn" type="submit">Save</button></div>
+</form>
+{% endfor %}
+{% endblock %}
+{% block scripts %}
+<script>
+// read the chosen video's length in the browser so the admin doesn't have to type it
+document.querySelectorAll('.vfile').forEach(function (inp) {
+  inp.addEventListener('change', function () {
+    var f = inp.files[0], out = inp.closest('form').querySelector('.vdur');
+    if (!f) return;
+    var v = document.createElement('video');
+    v.preload = 'metadata';
+    v.onloadedmetadata = function () { out.value = v.duration.toFixed(1); URL.revokeObjectURL(v.src); };
+    v.src = URL.createObjectURL(f);
+  });
+});
+</script>
+{% endblock %}

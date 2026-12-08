@@ -1,0 +1,127 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon, label_chip, duration %}
+{% block title %}Result Analysis{% endblock %}
+{% block content %}
+{% set colour = {'Weak':'#e23b3b','Developing':'#e0a800','Strong':'#15a35f'} %}
+<div class="head">
+  <div>
+    <h1>Your Result Analysis</h1>
+    <p class="mute">Attempt {{ number }} · {{ a.attempt.submitted_at.strftime('%d %b %Y, %H:%M') }} UTC · time taken {{ duration(a.attempt.time_taken_s) }}</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn ghost" href="{{ url_for('quiz.history') }}">All attempts</a>
+    <form method="post" action="{{ url_for('quiz.begin') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn ghost" type="submit">Retake with new questions</button>
+    </form>
+    <a class="btn y" href="{{ url_for('recommend.index') }}">Next: AI Recommended Videos {{ icon('arrow', 18) }}</a>
+  </div>
+</div>
+
+<div class="grid2" style="margin-bottom:18px">
+  <section class="card score">
+    {% set pct = a.score %}
+    <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Score {{ pct|round|int }} percent">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#e9eaee" stroke-width="14"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="{{ colour[a.overall_label] }}" stroke-width="14" stroke-linecap="round"
+              stroke-dasharray="{{ (pct / 100 * 314.16)|round(2) }} 314.16" transform="rotate(-90 60 60)"/>
+      <text x="60" y="66" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="28" fill="#15161b">{{ pct|round|int }}%</text>
+    </svg>
+    <div>
+      <div class="kicker">Overall score</div>
+      <h2 style="font-size:28px;margin-bottom:8px">
+        {% if a.overall_label == 'Strong' %}Excellent work{% elif a.overall_label == 'Developing' %}Good, with room to improve{% else %}Keep practising{% endif %}
+      </h2>
+      <p style="margin:0 0 8px">{{ a.correct }} of {{ a.total }} questions correct. Overall level: {{ label_chip(a.overall_label) }}</p>
+      {% if previous %}
+        {% set diff = (a.score - previous.score)|round(1) %}
+        <p class="small mute" style="margin:0">{% if diff > 0 %}Up {{ diff }} points{% elif diff < 0 %}Down {{ -diff }} points{% else %}Same score{% endif %} compared with your previous attempt ({{ previous.score|round|int }}%).</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="callouts">
+    {% if a.strongest %}
+    <div class="callout {{ a.strongest.css }}">
+      <div class="kicker">{{ 'Strongest topic' if a.strongest.label == 'Strong' else 'Your best topic so far' }}</div>
+      <h3>{{ a.strongest.topic.name }}</h3>
+      <p class="num" style="margin:4px 0 0">{{ a.strongest.correct }}/{{ a.strongest.total }} · {{ a.strongest.pct|round|int }}%</p>
+    </div>
+    {% endif %}
+    {% if a.weakest %}
+    <div class="callout {{ 'g' if a.weakest.label == 'Strong' else ('y' if a.weakest.label == 'Developing' else 'r') }}">
+      <div class="kicker">Needs most attention</div>
+      <h3>{{ a.weakest.topic.name }}</h3>
+      <p class="num" style="margin:4px 0 8px">{{ a.weakest.correct }}/{{ a.weakest.total }} · {{ a.weakest.pct|round|int }}%</p>
+      {% if a.weakest.label != 'Strong' %}<a href="{{ url_for('learning.lesson', slug=a.weakest.topic.slug) }}" class="small">Revise this topic</a>{% else %}<span class="small">All topics are strong!</span>{% endif %}
+    </div>
+    {% endif %}
+  </section>
+</div>
+
+<section class="card" style="margin-bottom:18px">
+  <div class="rowsplit" style="margin-bottom:18px">
+    <h2>Topic-wise performance</h2>
+    <div class="legend"><span>Below 60% weak</span><span>60–79% developing</span><span>80%+ strong</span></div>
+  </div>
+  {% for r in a.topics %}
+  <div class="trow">
+    <div class="tl">
+      <b style="font-family:var(--display)">{{ r.topic.name }}</b>
+      <span><span class="num" style="margin-right:8px">{{ r.correct }}/{{ r.total }} · {{ r.pct|round|int }}%</span>{{ label_chip(r.label) }}</span>
+    </div>
+    <div class="bar" role="img" aria-label="{{ r.topic.name }}: {{ r.pct|round|int }} percent, {{ r.label }}">
+      <b style="width:{{ r.pct }}%;background:{{ colour[r.label] }}"></b><i style="left:60%"></i><i style="left:80%"></i>
+    </div>
+    <div class="small mute" style="margin-top:6px">{{ r.advice }}
+      {% if r.label != 'Strong' %}<a href="{{ url_for('learning.lesson', slug=r.topic.slug) }}">Open lesson</a>{% endif %}</div>
+  </div>
+  {% endfor %}
+</section>
+
+{% if a.needs_revision %}
+<section class="card" style="margin-bottom:18px;background:var(--y2);box-shadow:none">
+  <h3 style="margin-bottom:8px">Your revision plan</h3>
+  <ol style="margin:0;padding-left:22px">
+    {% for r in a.needs_revision|sort(attribute='pct') %}
+    <li style="margin-bottom:6px"><a href="{{ url_for('learning.lesson', slug=r.topic.slug) }}"><b>{{ r.topic.name }}</b></a> ({{ r.label|lower }}, {{ r.pct|round|int }}%): re-read the lesson, then retake the quiz.</li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+<section>
+  <div class="rowsplit" style="margin:26px 0 12px"><h2>Answer Review</h2></div>
+  <div class="filter" role="group" aria-label="Filter answers">
+    <button type="button" class="on" data-f="all">All ({{ a.review|length }})</button>
+    <button type="button" data-f="x">Wrong ({{ a.review|rejectattr('ok')|list|length }})</button>
+    <button type="button" data-f="ok">Correct ({{ a.review|selectattr('ok')|list|length }})</button>
+  </div>
+  {% for r in a.review %}
+  <div class="rv{{ '' if r.ok else ' x' }}" data-ok="{{ 'ok' if r.ok else 'x' }}">
+    <div class="rowsplit">
+      <span class="small mute">Question {{ loop.index }} · {{ r.topic }}</span>
+      {% if r.ok %}<span class="chip g">{{ icon('check', 13) }} Correct</span>{% else %}<span class="chip r">{{ icon('x', 13) }} {{ 'Not answered' if not r.chosen else 'Wrong' }}</span>{% endif %}
+    </div>
+    <h3 style="margin:6px 0 0;line-height:1.35">{{ r.text }}</h3>
+    <div class="ans">
+      {% if not r.ok %}<div><span class="mute">Your answer:</span> {% if r.chosen %}<b>{{ r.chosen_label }}.</b> {{ r.chosen }}{% else %}<i>No answer</i>{% endif %}</div>{% endif %}
+      <div><span class="mute">Correct answer:</span> <b>{{ r.correct_label }}.</b> {{ r.correct }}</div>
+    </div>
+    <p class="why">{{ r.why }}</p>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll('.filter button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.filter button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    document.querySelectorAll('.rv').forEach(function (r) {
+      r.hidden = b.dataset.f !== 'all' && r.dataset.ok !== b.dataset.f;
+    });
+  });
+});
+</script>
+{% endblock %}

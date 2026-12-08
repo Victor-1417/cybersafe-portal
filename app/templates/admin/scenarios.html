@@ -1,0 +1,15 @@
+{% extends "app_base.html" %}
+{% block title %}Simulation Scenarios{% endblock %}
+{% block content %}
+<div class="head"><h1>Simulation Scenarios</h1><a class="btn y" href="{{ url_for('admin.scenario_edit') }}">Add scenario</a></div>
+{% include "admin/_nav.html" %}
+<div class="card tbl"><table>
+  <thead><tr><th>Scenario</th><th>Track</th><th>Channel</th><th>Message</th><th></th></tr></thead>
+  <tbody>{% for s in rows %}<tr>
+    <td><b>{{ s.slug }}</b><br><span class="small mute">{{ s.sender }}</span></td>
+    <td><span class="chip {{ 'b' if s.track == 'renewal' }}">{{ s.track }}</span></td><td>{{ s.channel }}</td>
+    <td class="small">{{ s.message|truncate(110) }}</td>
+    <td><a href="{{ url_for('admin.scenario_edit', sid=s.id) }}">Edit</a></td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

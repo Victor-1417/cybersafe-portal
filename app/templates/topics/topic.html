@@ -1,0 +1,91 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}{{ t.name }}{% endblock %}
+{% block content %}
+{% set pct_int = (s.pct * 100)|round|int %}
+{% set need = (threshold * 100)|round|int %}
+<div class="banner">
+  <div style="width:64px;height:64px;border-radius:16px;background:#15161b;color:#ffcf2e;display:grid;place-items:center;flex:none">{{ icon(t.slug, 32) }}</div>
+  <div>
+    <div class="small" style="font-weight:700">{{ t.level|capitalize }} topic{% if t.level == 'renewal' %} · certificate renewal{% endif %}</div>
+    <h1>{{ t.name }}</h1>
+  </div>
+  {% if s.passed %}<span class="chip g" style="margin-left:auto">{{ icon('check', 14) }} Passed {{ s.tp.passed_score|round|int }}%</span>{% endif %}
+</div>
+
+<div class="lesson">
+  <div style="display:grid;gap:18px">
+    {% if s.video %}
+    <section class="player card" style="padding:0;overflow:hidden">
+      <video id="lessonVideo" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate"
+             poster="{{ url_for('static', filename=s.video.poster) if s.video.poster }}"
+             data-api="{{ url_for('topics.api_watch', video_id=s.video.id) }}"
+             data-duration="{{ s.video.duration_s }}" data-threshold="{{ threshold }}"
+             data-max-rate="{{ max_rate }}" data-intervals='{{ (s.wp.intervals if s.wp else [])|tojson }}'>
+        <source src="{{ url_for('static', filename=s.video.file) }}" type="video/mp4">
+        {% if s.video.captions %}<track kind="captions" src="{{ url_for('static', filename=s.video.captions) }}" srclang="en" label="English" default>{% endif %}
+        Your browser can't play this video.
+      </video>
+      <div class="wbar">
+        <div class="rowsplit">
+          <b>Watched <span id="wPct" class="num">{{ pct_int }}%</span> <span class="mute small">of {{ need }}% needed</span></b>
+          <span class="small mute" id="wNote">{% if s.cycle > 1 and not s.passed %}Round {{ s.cycle }}: rewatch after the last quiz{% else %}Skipping ahead doesn't count{% endif %}</span>
+        </div>
+        <div class="wtrack" aria-hidden="true"><div id="wSeg"></div><i style="left:{{ need }}%"></i></div>
+      </div>
+    </section>
+    {% else %}
+    <div class="card"><p>The video for this topic hasn't been added yet. Please check back later.</p></div>
+    {% endif %}
+
+    {% if sections %}
+    <details class="article more" {% if t.level != 'basic' %}open{% endif %}>
+      <summary>Read the Lesson Notes</summary>
+      {% set ex = lesson.example %}
+      <div style="margin-top:16px">{% include "learning/_body.html" %}</div>
+    </details>
+    {% endif %}
+  </div>
+
+  <aside class="aside">
+    <section class="card qgate" id="quizGate">
+      <div class="kicker">Topic Quiz · {{ config.TOPIC_QUIZ_QUESTIONS }} questions</div>
+      {% if s.passed %}
+        <h3>{{ icon('check', 18) }} You passed this topic</h3>
+        <p class="mute small">Best score {{ s.best|round|int }}% after {{ s.attempts }} attempt{{ 's' if s.attempts != 1 }}.</p>
+        {% if nxt %}<a class="btn wide" href="{{ url_for('topics.topic', slug=nxt.slug) }}">Next: {{ nxt.name }} {{ icon('arrow', 18) }}</a>
+        {% elif t.level == 'renewal' %}<a class="btn y wide" href="{{ url_for('renewal.index') }}">Back to renewal</a>
+        {% else %}<a class="btn wide" href="{{ url_for('topics.index') }}">All topics</a>{% endif %}
+      {% else %}
+        <p class="small" id="gateMsg">{% if s.unlocked %}Quiz unlocked. Score above {{ pass_above }}% to pass.{% else %}Watch {{ need }}% of the video to unlock the quiz.{% endif %}</p>
+        <form method="post" action="{{ url_for('topics.begin_quiz', slug=t.slug) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn y wide" type="submit" id="quizBtn" {{ 'disabled' if not s.unlocked }}>
+            {% if s.unlocked %}{{ 'Continue the quiz' if in_progress else 'Take the Quiz' }}{% else %}{{ icon('lock', 16) }} Quiz locked{% endif %}
+          </button>
+        </form>
+      {% endif %}
+    </section>
+    {% if attempts %}
+    <section class="card">
+      <div class="kicker">Your Attempts</div>
+      {% for a in attempts %}
+      <a class="rowsplit small" style="padding:6px 0;color:inherit" href="{{ url_for('topics.result', attempt_id=a.id) }}">
+        <span>{{ a.submitted_at.strftime('%d %b, %H:%M') }}</span>
+        <span class="chip {{ 'g' if a.score_pct > pass_above else 'r' }}">{{ a.score_pct|round|int }}%</span>
+      </a>
+      {% endfor %}
+    </section>
+    {% endif %}
+    <section class="tips">
+      <b>How This Topic Works</b>
+      <ol class="small">
+        <li>Watch the video. Only the parts you actually play count.</li>
+        <li>At {{ need }}% watched, the quiz unlocks.</li>
+        <li>Score above {{ pass_above }}% to pass. Otherwise you rewatch to {{ need }}% and try again.</li>
+      </ol>
+    </section>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/video.js') }}"></script>{% endblock %}

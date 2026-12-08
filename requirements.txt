@@ -1,0 +1,14 @@
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-Login==0.6.3
+Flask-WTF==1.2.1
+email-validator==2.2.0
+python-dotenv==1.0.1
+pytest==8.3.3
+scikit-learn==1.6.1
+pandas==2.2.3
+joblib==1.4.2
+reportlab==4.2.5
+APScheduler==3.10.4
+python-dateutil==2.9.0.post0
+gunicorn==23.0.0; platform_system != "Windows"

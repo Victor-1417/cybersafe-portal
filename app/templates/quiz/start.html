@@ -1,0 +1,43 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Basic Quiz{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Basic Quiz</h1><p class="mute">Check what you've learned across all four basic topics.</p></div></div>
+
+<div class="grid2">
+  <section class="card">
+    <h2 style="margin-bottom:14px">How it works</h2>
+    <ul class="ticks" style="padding-left:20px;margin:0 0 20px;font-size:17px;line-height:1.8">
+      <li><b>20 questions</b>, 5 picked at random from each topic</li>
+      <li>Multiple choice with one correct answer</li>
+      <li>Move back and forth freely, then review before you submit</li>
+      <li>No time limit; time taken is recorded for your analysis</li>
+      <li>You get a topic-by-topic analysis right after submitting</li>
+      <li>Retake as often as you like: each attempt draws new questions</li>
+    </ul>
+    {% if unlocked %}
+      <form method="post" action="{{ url_for('quiz.begin') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn y" type="submit" style="min-height:54px;font-size:18px;padding:12px 28px">
+          {% if in_progress %}Resume your quiz{% elif attempts %}Start a new attempt{% else %}Start the quiz{% endif %} {{ icon('arrow', 20) }}
+        </button>
+      </form>
+    {% else %}
+      <span class="btn off" aria-disabled="true">{{ icon('lock', 18) }} Complete all lessons first</span>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h3 style="margin-bottom:12px">Lessons</h3>
+    {% for r in rows %}
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)">
+        <a href="{{ url_for('learning.lesson', slug=r.topic.slug) }}" style="color:inherit;font-weight:700;text-decoration:none">{{ r.topic.name }}</a>
+        {% if r.done %}<span class="chip g">Completed</span>{% else %}<span class="chip r">To do</span>{% endif %}
+      </div>
+    {% endfor %}
+    {% if attempts %}
+      <p style="margin:16px 0 0"><a href="{{ url_for('quiz.history') }}">See all {{ attempts|length }} past attempt{{ 's' if attempts|length > 1 }} {{ icon('arrow', 16) }}</a></p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

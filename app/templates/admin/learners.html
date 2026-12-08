@@ -1,0 +1,18 @@
+{% extends "app_base.html" %}
+{% block title %}Learners{% endblock %}
+{% block content %}
+<div class="head"><h1>Learners</h1></div>
+{% include "admin/_nav.html" %}
+<div class="card tbl"><table>
+  <thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Lessons</th><th>Basic Quiz best</th><th>Topics passed</th><th>Certificate</th></tr></thead>
+  <tbody>{% for r in rows %}<tr>
+    <td><a href="{{ url_for('admin.learner', user_id=r.u.id) }}"><b>{{ r.u.name }}</b></a>{% if r.u.is_admin %} <span class="chip b">admin</span>{% endif %}</td>
+    <td style="overflow-wrap:anywhere">{{ r.u.email }}</td>
+    <td class="num">{{ r.u.created_at.strftime('%d %b %Y') }}</td>
+    <td class="num">{{ r.lessons }}/4</td>
+    <td class="num">{% if r.basic_best is not none %}{{ r.basic_best|round|int }}% ({{ r.basic_n }}×){% else %}–{% endif %}</td>
+    <td class="num">{{ r.passed }}/{{ r.of }}</td>
+    <td>{% if r.cert %}<span class="chip {{ css[r.status] }}">{{ r.status }}</span>{% else %}–{% endif %}</td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

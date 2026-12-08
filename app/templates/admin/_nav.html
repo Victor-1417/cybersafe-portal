@@ -1,0 +1,6 @@
+{% set ep = request.endpoint or '' %}
+<nav class="subnav" aria-label="Admin">
+  {% for e, label in [('admin.index','Overview'),('admin.learners','Learners'),('admin.questions','Questions'),('admin.scenarios','Simulation'),('admin.content','Videos & Topics'),('admin.certificates','Certificates'),('admin.emails','Email Log'),('admin.model','AI Model')] %}
+  <a href="{{ url_for(e) }}" class="{{ 'on' if ep == e or (e != 'admin.index' and ep.startswith(e.rstrip('s'))) }}">{{ label }}</a>
+  {% endfor %}
+</nav>

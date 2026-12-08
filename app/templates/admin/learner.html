@@ -1,0 +1,24 @@
+{% extends "app_base.html" %}
+{% block title %}{{ s.u.name }}{% endblock %}
+{% block content %}
+<div class="head"><div><h1>{{ s.u.name }}</h1><p class="mute">{{ s.u.email }} · joined {{ s.u.created_at.strftime('%d %b %Y') }}</p></div></div>
+{% include "admin/_nav.html" %}
+<div class="grid2" style="align-items:start">
+  <section class="card tbl">
+    <div class="kicker">Topic Videos and quizzes</div>
+    <table><thead><tr><th>Topic</th><th>Watched</th><th>Round</th><th>Quiz tries</th><th>Best</th><th>Status</th></tr></thead>
+    <tbody>{% for st in states %}<tr>
+      <td>{{ st.topic.name }}</td><td class="num">{{ (st.pct * 100)|round|int }}%</td><td class="num">{{ st.cycle }}</td>
+      <td class="num">{{ st.attempts }}</td><td class="num">{{ st.best|round|int if st.best is not none else '–' }}{{ '%' if st.best is not none }}</td>
+      <td><span class="chip {{ st.css }}">{{ st.status }}</span></td></tr>{% endfor %}</tbody></table>
+  </section>
+  <section class="card">
+    <div class="kicker">Basic Quiz attempts</div>
+    {% for a in basic %}<div class="rowsplit small" style="padding:4px 0"><span>{{ a.submitted_at.strftime('%d %b %H:%M') }}</span><b class="num">{{ a.score_pct|round|int }}%</b></div>{% else %}<p class="small mute">None</p>{% endfor %}
+    <div class="kicker" style="margin-top:14px">Simulations</div>
+    {% for a in sims %}<div class="rowsplit small" style="padding:4px 0"><span>{{ a.submitted_at.strftime('%d %b %H:%M') }} · {{ 'core' if a.track == 'core' else 'renewal' }}</span><b class="num">{{ a.score_pct|round|int }}%</b></div>{% else %}<p class="small mute">None</p>{% endfor %}
+    <div class="kicker" style="margin-top:14px">Certificates</div>
+    {% for c in certs %}<div class="rowsplit small" style="padding:4px 0"><a href="{{ url_for('certs.pdf', code=c.code) }}" target="_blank" rel="noopener">{{ c.code }}</a><span class="chip {{ css[status(c)] }}">{{ status(c) }}</span></div>{% else %}<p class="small mute">None</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

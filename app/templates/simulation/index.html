@@ -1,0 +1,53 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Scam Simulation{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Real-World Scam Simulation</h1>
+    <p class="mute">Five realistic messages and calls, picked at random. Choose the safest response to each. Score above {{ pass_above }}% (4 of 5) to earn your certificate.</p>
+  </div>
+</div>
+
+{% if cert %}
+<div class="card" style="border-top:8px solid var(--g)">
+  <h2>{{ icon('award', 22) }} You passed and earned certificate {{ cert.code }}</h2>
+  <p class="mute">Valid until {{ cert.expiry_date.strftime('%d %B %Y') }}.</p>
+  <a class="btn y" href="{{ url_for('certs.index') }}">View your certificate</a>
+</div>
+{% elif not unlocked %}
+<div class="card empty">
+  {{ icon('lock', 40) }}
+  <h2>Pass every topic first</h2>
+  <p class="mute">Watch the video and pass the quiz for all four basic and all four advanced topics to unlock the simulation.</p>
+  <a class="btn" href="{{ url_for('topics.index') }}">Go to topic videos</a>
+</div>
+{% else %}
+<div class="grid2" style="align-items:start">
+  <section class="card">
+    <div class="kicker">Ready when you are</div>
+    <h2 style="margin-bottom:10px">This is a test, not a lesson</h2>
+    <ul class="small" style="padding-left:20px">
+      <li>Every message is fictional. Links and numbers in them don't work.</li>
+      <li>Read each one carefully, as if it arrived on your phone today.</li>
+      <li>You'll see the red flags and the right answer after you submit.</li>
+      <li>If you don't pass, try again with a new random set.</li>
+    </ul>
+    <form method="post" action="{{ url_for('simulation.begin') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="track" value="core">
+      <button class="btn y" type="submit">{{ 'Continue the simulation' if in_progress else 'Start the Simulation' }} {{ icon('arrow', 18) }}</button>
+    </form>
+  </section>
+  <section class="card">
+    <div class="kicker">Your Attempts</div>
+    {% for h in history|reverse %}
+      <a class="rowsplit small" style="padding:6px 0;color:inherit" href="{{ url_for('simulation.result', attempt_id=h.id) }}">
+        <span>{{ h.submitted_at.strftime('%d %b, %H:%M') }}</span>
+        <span class="chip {{ 'g' if h.score_pct > pass_above else 'r' }}">{{ h.score_pct|round|int }}%</span>
+      </a>
+    {% else %}<p class="small mute">No attempts yet.</p>{% endfor %}
+  </section>
+</div>
+{% endif %}
+{% endblock %}

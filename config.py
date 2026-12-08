@@ -1,0 +1,72 @@
+import os
+import tempfile
+from dotenv import load_dotenv
+
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+load_dotenv(os.path.join(BASE_DIR, ".env"))
+
+
+def _bool(name, default):
+    return os.environ.get(name, str(default)).strip().lower() in ("1", "true", "yes", "on")
+
+
+class Config:
+    SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-me")
+    # SQLite by default; for MySQL set DATABASE_URL=mysql+pymysql://user:pass@host/dbname
+    SQLALCHEMY_DATABASE_URI = os.environ.get(
+        "DATABASE_URL", "sqlite:///" + os.path.join(BASE_DIR, "cybersafe.db")
+    )
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = "Lax"
+    REMEMBER_COOKIE_HTTPONLY = True
+    MAX_CONTENT_LENGTH = 200 * 1024 * 1024   # admin video uploads
+
+    # Part 1: basic quiz and analysis
+    QUESTIONS_PER_TOPIC = 5
+    WEAK_BELOW = 60
+    STRONG_FROM = 80
+    MAX_LOGIN_FAILS = 5
+    LOGIN_LOCK_SECONDS = 60
+
+    # Part 2: videos and topic quizzes
+    WATCH_THRESHOLD = 0.85        # share of the video that must be watched to unlock the quiz
+    TOPIC_QUIZ_QUESTIONS = 5
+    TOPIC_PASS_ABOVE = 60         # a topic quiz passes when the score is strictly above this
+    MAX_PLAYBACK_RATE = 2.0
+
+    # Part 3: simulation, evaluation and certificate
+    SIM_QUESTIONS = 5
+    SIM_PASS_ABOVE = 60
+    VALIDITY_MONTHS = 6
+    REMINDER_DAYS = (30, 7, 0)    # days before expiry when reminder emails are sent
+    CERT_DIR = os.path.join(BASE_DIR, "instance", "certificates")
+    MODEL_PATH = os.path.join(BASE_DIR, "ml", "model.pkl")
+    MODEL_INFO_PATH = os.path.join(BASE_DIR, "ml", "model_info.json")
+
+    # Email: leave MAIL_SERVER empty to write emails to logs/emails.log instead of sending them
+    MAIL_SERVER = os.environ.get("MAIL_SERVER", "")
+    MAIL_PORT = int(os.environ.get("MAIL_PORT", 587))
+    MAIL_USE_TLS = _bool("MAIL_USE_TLS", True)
+    MAIL_USERNAME = os.environ.get("MAIL_USERNAME", "")
+    MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD", "")
+    MAIL_SENDER = os.environ.get("MAIL_SENDER", "CyberSafe Portal <no-reply@cybersafe.local>")
+    EMAIL_LOG = os.path.join(BASE_DIR, "logs", "emails.log")
+    BASE_URL = os.environ.get("BASE_URL", "http://localhost:5001")
+
+    SCHEDULER_ENABLED = _bool("SCHEDULER_ENABLED", True)
+    REMINDER_HOUR = int(os.environ.get("REMINDER_HOUR", 8))
+    DEMO_TOOLS = _bool("DEMO_TOOLS", True)   # admin "move dates back" button for demonstrating renewal
+    # On every start: add new tables/columns and load new or changed lessons, questions,
+    # scenarios and videos. User accounts and progress are never touched.
+    AUTO_UPDATE_CONTENT = _bool("AUTO_UPDATE_CONTENT", True)
+
+
+class TestConfig(Config):
+    TESTING = True
+    WTF_CSRF_ENABLED = False
+    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+    SCHEDULER_ENABLED = False
+    AUTO_UPDATE_CONTENT = False
+    MAIL_SERVER = ""
+    EMAIL_LOG = os.path.join(tempfile.gettempdir(), "cybersafe-test-emails.log")

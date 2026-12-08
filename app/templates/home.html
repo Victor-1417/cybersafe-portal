@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "_macros.html" import logo_svg, icon %}
+{% block title %}Learn to stay safe online{% endblock %}
+{% block body %}
+<header class="topnav">
+  <a class="logo" href="{{ url_for('main.home') }}">{{ logo_svg() }}CyberSafe Portal</a>
+  <div class="sp">
+    <a class="btn ghost" href="{{ url_for('auth.login') }}">Log in</a>
+    <a class="btn" href="{{ url_for('auth.register') }}">Register</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="hero-in">
+      <div>
+        <h1>Spot the scam before it spots you.</h1>
+        <p>Learn to stay safe online with short lessons and animated videos. An AI Model spots your weak topics, a real-world scam simulation tests you, and you finish with a certificate.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn" href="{{ url_for('auth.register') }}" style="min-height:54px;padding:12px 28px;font-size:18px">Start learning free {{ icon('arrow', 20) }}</a>
+          <a class="btn ghost" href="{{ url_for('auth.login') }}" style="min-height:54px">I have an account</a>
+        </div>
+      </div>
+      <svg class="art" viewBox="0 0 480 380" role="img" aria-label="A warning sign with a fishing hook pulling at an email">
+        <polygon points="240,18 462,362 18,362" fill="#15161b" stroke-linejoin="round"/>
+        <polygon points="240,62 422,340 58,340" fill="#ffcf2e"/>
+        <rect x="150" y="190" width="180" height="120" rx="10" fill="#fff" stroke="#15161b" stroke-width="6"/>
+        <path d="M150 196 240 262 330 196" fill="none" stroke="#15161b" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="170" y="280" width="64" height="12" rx="4" fill="#e23b3b"/>
+        <line x1="300" y1="0" x2="300" y2="160" stroke="#15161b" stroke-width="4"/>
+        <path d="M300 160v26a18 18 0 0 1-36 0v-10" fill="none" stroke="#e23b3b" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step now"><b>Step 1</b><h3>Learn the basics</h3><p class="mute small" style="margin:6px 0 0">Four short lessons with real-life examples.</p></div>
+        <div class="step now"><b>Step 2</b><h3>Take the Quiz</h3><p class="mute small" style="margin:6px 0 0">20 questions, 5 from each topic.</p></div>
+        <div class="step now"><b>Step 3</b><h3>Watch your videos</h3><p class="mute small" style="margin:6px 0 0">AI puts your weakest topics first. Watch 85%, then pass a short quiz.</p></div>
+        <div class="step now"><b>Step 4</b><h3>Simulation &amp; certificate</h3><p class="mute small" style="margin:6px 0 0">Advanced Topics, a scam simulation and a 6-month certificate.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="background:#fff">
+    <div class="wrap">
+      <h2>Four basic topics</h2>
+      <div class="topics4">
+        {% for slug, name, text in [
+          ('phishing','Phishing awareness','Fake emails, texts and calls that steal passwords and OTPs.'),
+          ('passwords','Password safety','Strong passphrases, no reuse, and two-step verification.'),
+          ('privacy','Online privacy','What not to share, and how to lock down your accounts.'),
+          ('safe-browsing','Safe browsing','Reading web addresses, fake sites, downloads and public Wi-Fi.')] %}
+        <div class="tcard" style="cursor:default"><div class="ic">{{ icon(slug, 24) }}</div><h3>{{ name }}</h3><p>{{ text }}</p></div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><span>CyberSafe Portal · Intelligent Cyber Safety Awareness and Learning Portal</span><span>An educational project. Examples in lessons are fictional.</span></footer>
+{% endblock %}

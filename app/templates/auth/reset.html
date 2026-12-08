@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Choose a new password{% endblock %}
+{% block body %}
+<div class="auth">
+  {% with heading="Almost there." %}{% include "auth/_side.html" %}{% endwith %}
+  <main class="auth-main" id="main">
+    <form class="form" method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <h2>Choose a new password</h2>
+      <p class="mute" style="margin:6px 0 18px">At least 8 characters with a letter and a number.</p>
+      {{ field(form.password, autocomplete="new-password", password=True) }}
+      {{ field(form.confirm, autocomplete="new-password", password=True) }}
+      <button class="btn wide" type="submit">Set new password</button>
+    </form>
+  </main>
+</div>
+{% endblock %}

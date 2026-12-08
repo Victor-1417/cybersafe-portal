@@ -1,0 +1,67 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon, label_chip, duration %}
+{% block title %}All attempts{% endblock %}
+{% block content %}
+{% set colour = {'Weak':'#e23b3b','Developing':'#e0a800','Strong':'#15a35f'} %}
+<div class="head">
+  <div><h1>Result Analysis</h1><p class="mute">Every quiz attempt and how each topic has changed.</p></div>
+  <a class="btn y" href="{{ url_for('quiz.start') }}">Take the Quiz</a>
+</div>
+
+{% if not h.analyses %}
+<div class="card empty">
+  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#15161b" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+  <h2>No results yet</h2>
+  <p class="mute">Finish the four lessons and take the basic quiz. Your analysis will appear here.</p>
+  <a class="btn" href="{{ url_for('learning.index') }}">Go to lessons</a>
+</div>
+{% else %}
+{% set last = h.analyses[-1] %}
+<div class="grid4" style="margin-bottom:18px">
+  <div class="card"><div class="kicker">Attempts</div><div class="big" style="font-size:44px">{{ h.analyses|length }}</div></div>
+  <div class="card"><div class="kicker">Latest score</div><div class="big" style="font-size:44px">{{ last.score|round|int }}%</div></div>
+  <div class="card"><div class="kicker">Best score</div><div class="big" style="font-size:44px">{{ h.best|round|int }}%</div></div>
+  <div class="card"><div class="kicker">Change since first</div>
+    <div class="big" style="font-size:44px;color:{{ '#15a35f' if (h.improvement or 0) > 0 else ('#e23b3b' if (h.improvement or 0) < 0 else '#15161b') }}">
+      {% if h.improvement is none %}–{% elif h.improvement > 0 %}+{{ h.improvement|round|int }}{% else %}{{ h.improvement|round|int }}{% endif %}</div>
+    {% if h.improvement is none %}<div class="small mute">Take another attempt to compare</div>{% else %}<div class="small mute">percentage points</div>{% endif %}
+  </div>
+</div>
+
+<section class="card" style="margin-bottom:18px">
+  <div class="rowsplit" style="margin-bottom:16px"><h2>Topics across attempts</h2><span class="small mute">Bars show each attempt, latest in black</span></div>
+  <div class="grid4">
+    {% for t in h.trend %}
+    <div>
+      <div class="rowsplit" style="margin-bottom:8px"><b style="font-family:var(--display)">{{ t.topic.name }}</b>{{ label_chip(t.label) }}</div>
+      <div class="spark" role="img" aria-label="{{ t.topic.name }} score in each attempt">
+        {% for v in t.series %}<span style="height:{{ [v or 0, 4]|max }}%" title="Attempt {{ loop.index }}: {{ (v or 0)|round|int }}%"></span>{% endfor %}
+      </div>
+      <div class="small mute num" style="margin-top:6px">Latest {{ (t.series[-1] or 0)|round|int }}%{% if t.series|length > 1 %} · first {{ (t.series[0] or 0)|round|int }}%{% endif %}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card">
+  <h2 style="margin-bottom:12px">All attempts</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Date (UTC)</th><th>Score</th><th>Level</th><th>Time</th>{% for t in h.trend %}<th>{{ t.topic.name }}</th>{% endfor %}<th></th></tr></thead>
+    <tbody>
+    {% for an in h.analyses|reverse %}
+      <tr>
+        <td class="num">{{ h.analyses|length - loop.index0 }}</td>
+        <td class="num">{{ an.attempt.submitted_at.strftime('%d %b %Y, %H:%M') }}</td>
+        <td class="num"><b>{{ an.score|round|int }}%</b></td>
+        <td>{{ label_chip(an.overall_label) }}</td>
+        <td class="num">{{ duration(an.attempt.time_taken_s) }}</td>
+        {% for t in h.trend %}{% set m = an.topics|selectattr('topic.id','equalto',t.topic.id)|first %}
+        <td class="num" style="color:{{ colour[m.label] if m else 'inherit' }};font-weight:700">{{ (m.pct|round|int ~ '%') if m else '–' }}</td>{% endfor %}
+        <td><a href="{{ url_for('quiz.result', attempt_id=an.attempt.id) }}">Analysis</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% endif %}
+{% endblock %}

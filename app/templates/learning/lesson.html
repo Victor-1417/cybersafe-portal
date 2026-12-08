@@ -1,0 +1,52 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon %}
+{% set t = row.topic %}{% set ex = row.lesson.example %}
+{% block title %}{{ t.name }}{% endblock %}
+{% block content %}
+<div class="banner">
+  <div class="ic" style="width:64px;height:64px;border-radius:16px;background:#15161b;color:#ffcf2e;display:grid;place-items:center;flex:none">{{ icon(t.slug, 32) }}</div>
+  <div>
+    <div class="small" style="font-weight:700">Lesson {{ idx + 1 }} of {{ rows|length }} · about {{ 5 if t.slug in ('passwords','privacy') else 6 }} min read</div>
+    <h1>{{ row.lesson.title }}</h1>
+  </div>
+  {% if row.done %}<span class="chip g" style="margin-left:auto">{{ icon('check', 14) }} Completed</span>{% endif %}
+</div>
+
+<div class="lesson">
+  <article class="article">
+    {% include "learning/_body.html" %}
+    <div style="border-top:1px solid var(--line);margin-top:30px;padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+      {% if row.done %}
+        <p class="mute" style="margin:0">You've completed this lesson.</p>
+        {% if nxt %}<a class="btn" href="{{ url_for('learning.lesson', slug=nxt.topic.slug) }}">Next: {{ nxt.topic.name }} {{ icon('arrow', 18) }}</a>
+        {% else %}<a class="btn y" href="{{ url_for('quiz.start') }}">Go to the quiz {{ icon('arrow', 18) }}</a>{% endif %}
+      {% else %}
+        <p class="mute" style="margin:0">Finished reading? Mark it complete to continue.</p>
+        <form method="post" action="{{ url_for('learning.complete', slug=t.slug) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn g" type="submit">{{ icon('check', 18) }} Mark as Complete</button>
+        </form>
+      {% endif %}
+    </div>
+  </article>
+
+  <aside class="aside">
+    <div class="tips">
+      <h3>Key Tips</h3>
+      <ol>{% for tip in row.lesson.tips %}<li>{{ tip }}</li>{% endfor %}</ol>
+    </div>
+    <nav class="card toc" aria-label="Lessons" style="padding:12px">
+      {% for r in rows %}
+      <a href="{{ url_for('learning.lesson', slug=r.topic.slug) }}" class="{{ 'on' if loop.index0 == idx }}">
+        <span>{{ loop.index }}. {{ r.topic.name }}</span>{% if r.done %}<span style="color:var(--g)">{{ icon('check', 18) }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </nav>
+  </aside>
+</div>
+
+<div class="pager">
+  {% if prev %}<a class="btn ghost" href="{{ url_for('learning.lesson', slug=prev.topic.slug) }}">{{ icon('back', 18) }} {{ prev.topic.name }}</a>{% else %}<span></span>{% endif %}
+  {% if nxt %}<a class="btn ghost" href="{{ url_for('learning.lesson', slug=nxt.topic.slug) }}">{{ nxt.topic.name }} {{ icon('arrow', 18) }}</a>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Quiz in progress{% endblock %}
+{% block content %}
+<div class="qwrap">
+  <div class="head" style="margin-bottom:14px">
+    <div><h1 style="font-size:30px">{{ quiz_title or "Basic Quiz" }}</h1>{% if quiz_note %}<p class="mute small" style="margin:4px 0 0">{{ quiz_note }}</p>{% endif %}</div>
+    <span class="timer" aria-live="off">{{ icon('clock', 18) }} <span id="timer" data-start="{{ attempt.started_at.isoformat() }}Z">0:00</span></span>
+  </div>
+
+  <div class="qbar">
+    <div class="meter" aria-hidden="true"><b id="qProg"></b></div>
+    <span class="small mute num" id="qCount">{{ questions|length }} questions</span>
+  </div>
+  <div class="dots" id="dots" aria-label="Jump to question" hidden></div>
+
+  <form method="post" id="quizForm">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% for q in questions %}
+    <section class="qcard q" data-n="{{ q.n }}" id="q{{ q.n }}">
+      <div class="rowsplit">
+        <span class="small mute">Question {{ q.n }} of {{ questions|length }}</span>
+        <span class="chip">{{ q.topic }}</span>
+      </div>
+      <fieldset>
+        <legend><h2>{{ q.text }}</h2></legend>
+        {% for value, text in q.options %}
+        <label class="opt">
+          <input type="radio" name="q{{ q.id }}" value="{{ value }}">
+          <span class="lt">{{ 'ABCD'[loop.index0] }}</span><span>{{ text }}</span>
+        </label>
+        {% endfor %}
+      </fieldset>
+    </section>
+    {% endfor %}
+
+    <section class="qcard reviewbox" id="review">
+      <h2>Ready to Submit?</h2>
+      <p id="reviewTxt" class="mute"></p>
+      <div class="dots" id="reviewDots"></div>
+    </section>
+
+    <div class="qnav">
+      <button type="button" class="btn ghost" id="prevBtn" hidden>{{ icon('back', 18) }} Previous</button>
+      <span></span>
+      <button type="button" class="btn" id="nextBtn" hidden>Next {{ icon('arrow', 18) }}</button>
+      <button type="submit" class="btn y" id="submitBtn">Submit answers</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>{% endblock %}

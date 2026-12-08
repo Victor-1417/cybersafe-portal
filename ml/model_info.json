@@ -1,0 +1,76 @@
+{
+ "trained_at": "2026-12-08T05:45:04",
+ "algorithm": "DecisionTreeClassifier (max_depth=4, min_samples_leaf=10)",
+ "dataset": "data/learner_topic_performance.csv",
+ "dataset_note": "Synthetic, generated from a documented rubric (see ml/generate_dataset.py).",
+ "rows": 1200,
+ "train_rows": 900,
+ "test_rows": 300,
+ "features": [
+  "score",
+  "attempt_no",
+  "secs_per_question"
+ ],
+ "accuracy": 0.9533,
+ "importance": {
+  "score": 0.6762,
+  "attempt_no": 0.2703,
+  "secs_per_question": 0.0534
+ },
+ "classes": [
+  "Weak",
+  "Developing",
+  "Strong"
+ ],
+ "confusion_matrix": [
+  [
+   111,
+   1,
+   4
+  ],
+  [
+   1,
+   92,
+   1
+  ],
+  [
+   4,
+   3,
+   83
+  ]
+ ],
+ "report": {
+  "Weak": {
+   "precision": 0.9568965517241379,
+   "recall": 0.9568965517241379,
+   "f1-score": 0.9568965517241379,
+   "support": 116.0
+  },
+  "Developing": {
+   "precision": 0.9583333333333334,
+   "recall": 0.9787234042553191,
+   "f1-score": 0.968421052631579,
+   "support": 94.0
+  },
+  "Strong": {
+   "precision": 0.9431818181818182,
+   "recall": 0.9222222222222223,
+   "f1-score": 0.9325842696629213,
+   "support": 90.0
+  },
+  "accuracy": 0.9533333333333334,
+  "macro avg": {
+   "precision": 0.9528039010797632,
+   "recall": 0.9526140594005597,
+   "f1-score": 0.9526339580062126,
+   "support": 300.0
+  },
+  "weighted avg": {
+   "precision": 0.9532323232323233,
+   "recall": 0.9533333333333334,
+   "f1-score": 0.9532138773901044,
+   "support": 300.0
+  }
+ },
+ "tree": "|--- score <= 50.00\n|   |--- attempt_no <= 3.50\n|   |   |--- secs_per_question <= 28.20\n|   |   |   |--- secs_per_question <= 11.95\n|   |   |   |   |--- class: Weak\n|   |   |   |--- secs_per_question >  11.95\n|   |   |   |   |--- class: Weak\n|   |   |--- secs_per_question >  28.20\n|   |   |   |--- score <= 30.00\n|   |   |   |   |--- class: Weak\n|   |   |   |--- score >  30.00\n|   |   |   |   |--- class: Weak\n|   |--- attempt_no >  3.50\n|   |   |--- secs_per_question <= 15.95\n|   |   |   |--- class: Weak\n|   |   |--- secs_per_question >  15.95\n|   |   |   |--- secs_per_question <= 18.45\n|   |   |   |   |--- class: Weak\n|   |   |   |--- secs_per_question >  18.45\n|   |   |   |   |--- class: Weak\n|--- score >  50.00\n|   |--- score <= 70.00\n|   |   |--- secs_per_question <= 7.75\n|   |   |   |--- class: Weak\n|   |   |--- secs_per_question >  7.75\n|   |   |   |--- attempt_no <= 1.50\n|   |   |   |   |--- class: Developing\n|   |   |   |--- attempt_no >  1.50\n|   |   |   |   |--- class: Developing\n|   |--- score >  70.00\n|   |   |--- attempt_no <= 2.50\n|   |   |   |--- secs_per_question <= 28.85\n|   |   |   |   |--- class: Strong\n|   |   |   |--- secs_per_question >  28.85\n|   |   |   |   |--- class: Strong\n|   |   |--- attempt_no >  2.50\n|   |   |   |--- attempt_no <= 4.50\n|   |   |   |   |--- class: Developing\n|   |   |   |--- attempt_no >  4.50\n|   |   |   |   |--- class: Developing\n"
+}

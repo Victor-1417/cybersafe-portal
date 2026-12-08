@@ -1,0 +1,31 @@
+{% extends "app_base.html" %}
+{% block title %}{{ 'Edit' if s.id else 'Add' }} scenario{% endblock %}
+{% block content %}
+{% set f = request.form %}
+<div class="head"><h1>{{ 'Edit' if s.id else 'Add' }} scenario</h1></div>
+{% include "admin/_nav.html" %}
+{% for e in errors %}<div class="flash error" style="margin-bottom:8px">{{ e }}</div>{% endfor %}
+<form method="post" class="card aform">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="arow">
+    <label>Slug<input type="text" name="slug" required value="{{ f.slug or s.slug or '' }}"></label>
+    <label>Track<select name="track" class="sel">{% for t in ['core','renewal'] %}<option {{ 'selected' if (f.track or s.track) == t }}>{{ t }}</option>{% endfor %}</select></label>
+    <label>Channel<select name="channel" class="sel">{% for c in channels %}<option {{ 'selected' if (f.channel or s.channel) == c }}>{{ c }}</option>{% endfor %}</select></label>
+  </div>
+  <label>Sender (number, address, caller or web address)<input type="text" name="sender" required value="{{ f.sender or s.sender or '' }}"></label>
+  <label>Message<textarea name="message" rows="4" required>{{ f.message or s.message or '' }}</textarea></label>
+  <label>Question<input type="text" name="question" value="{{ f.question or s.question or 'What would you do?' }}"></label>
+  {% for l in 'abcd' %}
+  <label>Option {{ l|upper }}<input type="text" name="option_{{ l }}" required value="{{ f['option_' ~ l] or (s.options[loop.index0] if s.options else '') }}"></label>
+  {% endfor %}
+  <fieldset><legend>Safest option</legend>{% for l in 'abcd' %}<label class="inline"><input type="radio" name="correct" value="{{ l }}" {{ 'checked' if (f.correct or s.correct) == l }}> {{ l|upper }}</label>{% endfor %}</fieldset>
+  <label>Red flags (one per line)<textarea name="flags" rows="3">{{ f.flags or (s.flags or [])|join('\n') }}</textarea></label>
+  <label>Explanation<textarea name="explanation" rows="3" required>{{ f.explanation or s.explanation or '' }}</textarea></label>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn y" type="submit">Save scenario</button><a class="btn ghost" href="{{ url_for('admin.scenarios') }}">Cancel</a></div>
+</form>
+{% if s.id %}
+<form method="post" action="{{ url_for('admin.scenario_delete', sid=s.id) }}" style="margin-top:14px" onsubmit="return confirm('Delete this scenario?')">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="linkbtn" style="color:var(--r);font-weight:700" type="submit">Delete scenario</button>
+</form>
+{% endif %}
+{% endblock %}

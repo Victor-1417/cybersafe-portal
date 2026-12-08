@@ -1,0 +1,77 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Certificate Renewal{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Certificate Renewal</h1>
+    <p class="mute">Renewal covers the newest scams: three short videos with quizzes, then a fresh simulation. Pass it to get a new 6-month certificate.</p>
+  </div>
+</div>
+
+{% if not cert %}
+<div class="card empty">
+  {{ icon('award', 40) }}
+  <h2>Nothing to renew yet</h2>
+  <p class="mute">Earn your first certificate, then come back here when it's due.</p>
+  <a class="btn" href="{{ url_for('main.dashboard') }}">See your progress</a>
+</div>
+{% elif renewal %}
+  <div class="card" style="margin-bottom:18px">
+    <div class="rowsplit">
+      <div><div class="kicker">Renewing {{ renewal.certificate.code }}</div>
+      <b>Started {{ renewal.started_at.strftime('%d %b %Y') }}</b></div>
+      <span class="chip {{ css }}">Current certificate: {{ status }}</span>
+    </div>
+  </div>
+  <h2 style="margin-bottom:14px">Step 1 · Latest-threat videos</h2>
+  <div class="vgrid" style="margin-bottom:28px">
+    {% for s in rows %}{% with rec = None, locked = False %}{% include "topics/_card.html" %}{% endwith %}{% endfor %}
+  </div>
+  <h2 style="margin-bottom:14px">Step 2 · Renewal Simulation</h2>
+  <div class="card">
+    {% if sim_ready %}
+      <p>All three topics passed. Five new scenarios are waiting. Score above {{ pass_above }}% to renew.</p>
+      <form method="post" action="{{ url_for('simulation.begin') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="track" value="{{ renewal.track }}">
+        <button class="btn y" type="submit">{{ 'Continue the simulation' if sim_open else 'Start the renewal simulation' }} {{ icon('arrow', 18) }}</button>
+      </form>
+      {% for h in sims|reverse %}<a class="rowsplit small" style="padding:6px 0;margin-top:6px;color:inherit" href="{{ url_for('simulation.result', attempt_id=h.id) }}"><span>Attempt {{ h.submitted_at.strftime('%d %b, %H:%M') }}</span><span class="chip {{ 'g' if h.score_pct > pass_above else 'r' }}">{{ h.score_pct|round|int }}%</span></a>{% endfor %}
+    {% else %}
+      <p class="mute" style="margin:0">{{ icon('lock', 16) }} Unlocks when all three renewal topics are passed.</p>
+    {% endif %}
+  </div>
+{% else %}
+  <div class="card" style="border-top:8px solid var(--{{ {'g':'g','y':'y','r':'r','b':'b'}[css] if css else 'line' }})">
+    <div class="rowsplit">
+      <div>
+        <div class="kicker">Your current certificate</div>
+        <h2>{{ cert.code }}</h2>
+        <p class="mute" style="margin:6px 0 0">Valid until {{ cert.expiry_date.strftime('%d %B %Y') }}{% if days is not none and days >= 0 %} · {{ days }} days left{% endif %}</p>
+      </div>
+      <span class="chip {{ css }}" style="font-size:15px;padding:6px 14px">{{ status }}</span>
+    </div>
+    <div style="margin-top:18px">
+    {% if status in ('Renewal Due', 'Expired') %}
+      <form method="post" action="{{ url_for('renewal.start') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn y" type="submit">{{ icon('refresh', 18) }} Start Renewal</button>
+      </form>
+    {% elif status == 'Active' %}
+      <p class="mute" style="margin:0">Renewal opens on {{ opens_on.strftime('%d %B %Y') }}, 30 days before expiry. We'll email you a reminder.</p>
+    {% else %}
+      <p class="mute" style="margin:0">This certificate has already been renewed.</p>
+    {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{% if history %}
+<h2 style="margin:28px 0 12px">Past Renewals</h2>
+<div class="card tbl"><table>
+  <thead><tr><th>Renewed</th><th>Old certificate</th><th>Completed</th></tr></thead>
+  <tbody>{% for h in history %}<tr><td class="num">{{ h.started_at.strftime('%d %b %Y') }}</td><td>{{ h.certificate.code }}</td><td class="num">{{ h.completed_at.strftime('%d %b %Y') }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+{% endblock %}

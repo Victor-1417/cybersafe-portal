@@ -1,0 +1,38 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon, duration %}
+{% block title %}{{ topic.name }} result{% endblock %}
+{% block content %}
+<div class="card" style="margin-bottom:22px;border-top:8px solid {{ 'var(--g)' if passed else 'var(--r)' }}">
+  <div class="score">
+    <div class="big" style="color:{{ 'var(--g)' if passed else 'var(--r)' }}">{{ a.score_pct|round|int }}%</div>
+    <div>
+      <div class="kicker">{{ topic.name }} quiz</div>
+      <h1 style="font-size:clamp(26px,3vw,34px)">{% if passed %}Passed. Well done!{% else %}Not passed yet{% endif %}</h1>
+      <p class="mute" style="margin:6px 0 14px">{{ an.correct }} of {{ an.total }} correct · {{ duration(a.time_taken_s) }} · pass mark: above {{ pass_above }}%</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+      {% if passed %}
+        {% if next_topic %}<a class="btn y" href="{{ url_for('topics.topic', slug=next_topic.slug) }}">Next: {{ next_topic.name }} {{ icon('arrow', 18) }}</a>
+        {% elif topic.level == 'basic' %}<a class="btn y" href="{{ url_for('topics.index', _anchor='advanced') }}">Unlocked: advanced topics {{ icon('arrow', 18) }}</a>
+        {% elif topic.level == 'advanced' %}<a class="btn y" href="{{ url_for('simulation.index') }}">Unlocked: scam simulation {{ icon('arrow', 18) }}</a>
+        {% else %}<a class="btn y" href="{{ url_for('renewal.index') }}">Continue renewal {{ icon('arrow', 18) }}</a>{% endif %}
+      {% else %}
+        <a class="btn y" href="{{ url_for('topics.topic', slug=topic.slug) }}">Rewatch the Video {{ icon('play', 18) }}</a>
+      {% endif %}
+      </div>
+      {% if not passed %}<p class="small mute" style="margin:12px 0 0">Your watch progress has been reset. Watch {{ (threshold * 100)|round|int }}% of the video again to unlock a new quiz.</p>{% endif %}
+    </div>
+  </div>
+</div>
+
+<h2 style="margin-bottom:14px">Answer Review</h2>
+{% for r in an.review %}
+<div class="rv{{ '' if r.ok else ' x' }}">
+  <b>{{ loop.index }}. {{ r.text }}</b>
+  <div class="ans">
+    <span>{{ icon('check' if r.ok else 'x', 16) }} Your answer: {% if r.chosen %}{{ r.chosen_label }}. {{ r.chosen }}{% else %}<i>Not answered</i>{% endif %}</span>
+    {% if not r.ok %}<span>Correct answer: {{ r.correct_label }}. {{ r.correct }}</span>{% endif %}
+  </div>
+  <p class="why">{{ r.why }}</p>
+</div>
+{% endfor %}
+{% endblock %}

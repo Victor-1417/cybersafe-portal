@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Forgot password{% endblock %}
+{% block body %}
+<div class="auth">
+  {% with heading="Locked out?" %}{% include "auth/_side.html" %}{% endwith %}
+  <main class="auth-main" id="main">
+    <div class="form">
+      <h2>Forgot your password?</h2>
+      {% if sent %}
+        <p style="margin:10px 0 18px">If an account exists for that email, we've sent a link to reset the password. It works for one hour.</p>
+        <p class="mute small">Development mode: emails are written to <code>logs/emails.log</code> instead of being sent.</p>
+      {% else %}
+        <p class="mute" style="margin:10px 0 18px">Enter your account email and we'll send you a link to choose a new password. We will never ask for your password by email, text or phone.</p>
+        <form method="post" novalidate>
+          {{ form.hidden_tag() }}
+          {{ field(form.email, autocomplete="email") }}
+          <button class="btn wide" type="submit">Send reset link</button>
+        </form>
+      {% endif %}
+      <p style="margin-top:18px"><a href="{{ url_for('auth.login') }}">Back to log in</a></p>
+    </div>
+  </main>
+</div>
+{% endblock %}

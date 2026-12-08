@@ -1,0 +1,21 @@
+{% extends "app_base.html" %}
+{% block title %}Questions{% endblock %}
+{% block content %}
+<div class="head"><h1>Question Bank</h1><a class="btn y" href="{{ url_for('admin.question_edit') }}">Add question</a></div>
+{% include "admin/_nav.html" %}
+<form class="filter" method="get">
+  <select name="topic" onchange="this.form.submit()" class="sel" aria-label="Filter by topic">
+    <option value="">All topics ({{ rows|length if not slug else '' }})</option>
+    {% for t in all_topics %}<option value="{{ t.slug }}" {{ 'selected' if slug == t.slug }}>{{ t.name }} · {{ t.level }}</option>{% endfor %}
+  </select>
+  <noscript><button class="btn ghost" type="submit">Filter</button></noscript>
+</form>
+<div class="card tbl"><table>
+  <thead><tr><th>Question</th><th>Topic</th><th>Answer</th><th></th></tr></thead>
+  <tbody>{% for q in rows %}<tr>
+    <td>{{ q.text }}</td><td><span class="chip">{{ q.topic.name }}</span></td>
+    <td class="small">{{ q.correct|upper }}. {{ q['option_' ~ q.correct] }}</td>
+    <td class="num"><a href="{{ url_for('admin.question_edit', qid=q.id) }}">Edit</a></td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

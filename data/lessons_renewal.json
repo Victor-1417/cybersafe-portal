@@ -1,0 +1,123 @@
+[
+  {
+    "slug": "deepfake-scams",
+    "name": "Deepfake and AI voice scams",
+    "level": "renewal",
+    "summary": "AI can clone voices and faces. Learn how fake calls and videos work and how to verify.",
+    "title": "Deepfakes: when seeing and hearing isn't believing",
+    "sections": [
+      {"h": "What has changed", "p": [
+        "Artificial intelligence can now copy a person's voice from a short audio clip and create realistic fake videos. Scammers use this to call parents pretending to be their child in trouble, or to appear on video calls as a boss or official.",
+        "Another fast-growing trick is the fake \"digital arrest\": criminals on a video call pose as police or investigators, claim you are involved in a crime and demand money to \"clear your name\". Real police do not arrest people over video calls or ask for payments."
+      ]},
+      {"h": "Warning signs", "list": [
+        "An emotional emergency: an accident, arrest, kidnapping or hospital bill.",
+        "Pressure to act immediately and not to tell anyone.",
+        "Requests for money by UPI, gift cards, crypto or a new bank account.",
+        "Odd details on video: blurry edges, lips out of sync, strange lighting or a call that keeps \"breaking\".",
+        "A voice that sounds right but avoids personal questions."
+      ]},
+      {"h": "How to verify", "type": "dodont",
+        "do": ["Hang up and call the person back on the number you already have.", "Agree on a family code word for emergencies.", "Ask a question only the real person would know.", "Report \"digital arrest\" calls on 1930 or cybercrime.gov.in."],
+        "dont": ["Send money because a voice or face looks familiar.", "Stay on a call with someone claiming to be police demanding payment.", "Post long voice notes and videos publicly if you can avoid it."]
+      }
+    ],
+    "example": {
+      "kind": "email",
+      "label": "Example: a cloned-voice call",
+      "note": "Fictional transcript",
+      "from": "Incoming call · Unknown number",
+      "subject": "\"Amma, it's me...\"",
+      "body": [
+        {"t": "\"Amma, it's me, Rahul. "},
+        {"t": "I've had an accident and the police won't let me go", "flag": 1},
+        {"t": ". "},
+        {"t": "Please send Rs 50,000 to this UPI ID right now", "flag": 2},
+        {"t": ". "},
+        {"t": "Don't call Appa, he'll be angry", "flag": 3},
+        {"t": ".\""}
+      ],
+      "flags": ["An emotional emergency designed to make you panic.", "Immediate payment to an unknown account.", "Asks you not to check with anyone."],
+      "sender_flag": "Unknown number. Hang up and call Rahul on his real number."
+    },
+    "tips": ["Call back on a number you already know.", "Use a family code word.", "Police never demand money on video calls.", "Report on 1930 or cybercrime.gov.in."]
+  },
+  {
+    "slug": "new-phishing",
+    "name": "New phishing tricks",
+    "level": "renewal",
+    "summary": "AI-written messages, login-approval spam, fake search ads and QR phishing.",
+    "title": "Phishing 2.0: the new tricks",
+    "sections": [
+      {"h": "Phishing is getting smarter", "p": [
+        "Attackers now use AI tools to write messages with perfect spelling and a convincing tone, in any language. Spelling mistakes are no longer a reliable warning sign, so focus on what the message asks you to do.",
+        "The old rules still work: never act on urgent requests through links in messages, and never share OTPs or passwords."
+      ]},
+      {"h": "New tricks to know", "list": [
+        "Login-approval spam (MFA fatigue): attackers who already have your password send many \"Approve sign-in?\" prompts, hoping you tap Approve to make them stop.",
+        "Fake search ads: a sponsored result at the top of a search leads to a look-alike bank, courier or customer-care page.",
+        "Quishing: phishing that hides the link inside a QR code in an email or letter, so email filters can't read it.",
+        "Fake login pop-ups that look like a real browser window asking you to \"sign in with Google\" again.",
+        "Messages that continue an old real email thread after an account was hacked."
+      ]},
+      {"h": "Stay ahead", "type": "dodont",
+        "do": ["Deny unexpected sign-in prompts and change your password straight away.", "Type bank and service addresses yourself or use bookmarks, not sponsored ads.", "Use passkeys or an authenticator app where offered.", "Check the sender and link even when the message looks perfect."],
+        "dont": ["Approve a sign-in you didn't start, even if prompts keep coming.", "Scan QR codes in unexpected emails.", "Trust a message just because the spelling is perfect."]
+      }
+    ],
+    "example": {
+      "kind": "table",
+      "title": "Example: old sign vs new reality",
+      "note": "Why old checks are not enough",
+      "headers": ["Old advice", "New reality", "What to do"],
+      "rows": [
+        ["Look for spelling mistakes", {"chip": "AI writes perfect messages", "css": "r"}, "Judge the request, not the grammar."],
+        ["Two-step verification stops everything", {"chip": "Prompt spam tricks people into approving", "css": "r"}, "Never approve a login you didn't start."],
+        ["The top search result is the real site", {"chip": "Ads can be fake look-alikes", "css": "r"}, "Use bookmarks or type the address."],
+        ["Email filters catch bad links", {"chip": "QR codes hide links from filters", "css": "r"}, "Don't scan QR codes in unexpected emails."]
+      ]
+    },
+    "tips": ["Judge the request, not the spelling.", "Deny sign-in prompts you didn't start.", "Skip sponsored results for banks and support.", "Passkeys and authenticator apps beat SMS codes."]
+  },
+  {
+    "slug": "payment-scams",
+    "name": "UPI and payment scams",
+    "level": "renewal",
+    "summary": "Collect requests, fake customer care, screen-sharing apps and fake payment screenshots.",
+    "title": "UPI and payment scams: keep your money moving the right way",
+    "sections": [
+      {"h": "One rule that stops most UPI fraud", "p": [
+        "Your UPI PIN is only needed to send money or check your balance. You never enter it to receive money. If anyone asks you to enter your PIN or scan a code to receive a payment, it's a scam.",
+        "UPI \"collect requests\" let someone request money from you. Scammers send a request labelled \"refund\" or \"prize\"; approving it and entering your PIN pays them."
+      ]},
+      {"h": "Common payment scams", "list": [
+        "Fake customer care: numbers found in search results or social media that belong to scammers posing as banks, wallets or delivery companies.",
+        "Screen-sharing apps: callers ask you to install a remote-access app to \"fix\" a problem, then watch you type PINs and OTPs.",
+        "Fake payment screenshots: a buyer shows an edited \"payment successful\" image. Always check your own bank app.",
+        "\"Accidental\" transfers: someone sends a small amount and begs you to return a larger one or to approve their request.",
+        "Too-good-to-be-true offers: cashback, part-time \"like and earn\" jobs or investment tips that need an upfront payment."
+      ]},
+      {"h": "Do and don't", "type": "dodont",
+        "do": ["Check payments in your own bank or UPI app, not in screenshots.", "Get customer-care numbers only from the official app or website.", "Report fraud immediately on 1930 or cybercrime.gov.in, and inform your bank.", "Set daily UPI limits that suit you."],
+        "dont": ["Enter your PIN to receive money.", "Install screen-sharing apps when a caller asks.", "Approve collect requests from people you don't know.", "Share OTPs, card CVV or PIN with anyone."]
+      }
+    ],
+    "example": {
+      "kind": "email",
+      "label": "Example: a fake refund request",
+      "note": "Fictional UPI notification",
+      "from": "UPI app · Collect request from refund.helpdesk@upi",
+      "subject": "Request: Rs 4,999 · \"Refund for cancelled order\"",
+      "body": [
+        {"t": "You have a payment request of Rs 4,999. Note from sender: "},
+        {"t": "\"Approve and enter PIN to receive your refund\"", "flag": 1},
+        {"t": ". "},
+        {"t": "Request expires in 10 minutes", "flag": 2},
+        {"t": ". [Decline] [Pay]"}
+      ],
+      "flags": ["Entering your PIN on a collect request sends money. It never receives it.", "A short deadline to stop you thinking."],
+      "sender_flag": "Unknown requester. Real refunds arrive automatically without any action."
+    },
+    "tips": ["No PIN, no scan to receive money.", "Check payments in your own app, not screenshots.", "Never install screen-sharing apps for callers.", "Report fraud fast: 1930 or cybercrime.gov.in."]
+  }
+]

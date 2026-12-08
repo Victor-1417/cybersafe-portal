@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Create your account{% endblock %}
+{% block body %}
+<div class="auth">
+  {% with heading="Join in 30 seconds." %}{% include "auth/_side.html" %}{% endwith %}
+  <main class="auth-main" id="main">
+    <form class="form" method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <h2>Create your account</h2>
+      <p class="mute" style="margin-bottom:22px">Intelligent Cyber Safety Awareness and Learning Portal</p>
+      {{ field(form.name, autocomplete='name') }}
+      {{ field(form.email, autocomplete='email') }}
+      <div class="field{% if form.password.errors %} err{% endif %}">
+        {{ form.password.label }}
+        <div class="pwwrap">
+          {{ form.password(autocomplete='new-password', **{'data-strength': '1', 'aria-describedby': 'pwTxt'}) }}
+          <button type="button" class="show" data-show="password" aria-label="Show password">Show</button>
+        </div>
+        <div class="meter pwmeter"><b id="pwBar"></b></div>
+        {% for e in form.password.errors %}<div class="msg">{{ e }}</div>{% endfor %}
+        <div class="hint" id="pwTxt">At least 8 characters with a letter and a number. A long passphrase is best.</div>
+      </div>
+      {{ field(form.confirm, autocomplete='new-password', password=True) }}
+      <button class="btn wide" type="submit">Create account</button>
+      <p class="mute" style="text-align:center;margin-top:16px">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+    </form>
+  </main>
+</div>
+{% endblock %}

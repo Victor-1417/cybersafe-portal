@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_macros.html" import logo_svg, icon %}
+{% block title %}Verify certificate{% endblock %}
+{% block body %}
+<header class="topnav"><a class="logo" href="{{ url_for('main.home') }}">{{ logo_svg() }}CyberSafe</a></header>
+<main id="main" class="band"><div class="wrap" style="max-width:640px">
+  <div class="card" style="border-top:8px solid {{ 'var(--g)' if cert and status in ('Active','Renewal Due') else 'var(--r)' }}">
+    {% if cert %}
+      <div class="kicker">Certificate check</div>
+      <h1 style="font-size:32px;margin-bottom:6px">{{ icon('check' if status in ('Active','Renewal Due') else 'x', 26) }} {{ 'Valid certificate' if status in ('Active','Renewal Due') else ('Replaced by a renewal' if status == 'Renewed' else 'Certificate expired') }}</h1>
+      <p class="mute">This certificate was issued by the CyberSafe Portal.</p>
+      <div class="tbl"><table>
+        <tr><th>Holder</th><td><b>{{ cert.user.name }}</b></td></tr>
+        <tr><th>Number</th><td>{{ cert.code }}</td></tr>
+        <tr><th>Type</th><td>{{ 'Renewal' if cert.kind == 'renewal' else 'Initial certification' }}</td></tr>
+        <tr><th>Issued</th><td>{{ cert.issue_date.strftime('%d %B %Y') }}</td></tr>
+        <tr><th>Valid until</th><td>{{ cert.expiry_date.strftime('%d %B %Y') }}</td></tr>
+        <tr><th>Status</th><td><span class="chip {{ css }}">{{ status }}</span></td></tr>
+      </table></div>
+    {% else %}
+      <h1 style="font-size:32px">{{ icon('x', 26) }} Certificate not found</h1>
+      <p class="mute">No certificate has this number. Check it was typed exactly as printed.</p>
+    {% endif %}
+  </div>
+</div></main>
+{% endblock %}

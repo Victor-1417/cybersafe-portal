@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Verify Your Email{% endblock %}
+{% block body %}
+<div class="auth">
+  {% with heading="One last step." %}{% include "auth/_side.html" %}{% endwith %}
+  <main class="auth-main" id="main">
+    <div class="form">
+      <h2>Check Your Inbox</h2>
+      <p class="mute" style="margin:8px 0 20px">We sent a 6-digit code to <b style="color:var(--ink)">{{ email }}</b>. It expires in 10 minutes.</p>
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="field{% if form.code.errors %} err{% endif %}">
+          {{ form.code.label }}
+          {{ form.code(class="otp", inputmode="numeric", autocomplete="one-time-code", maxlength=7, placeholder="••••••", autofocus=true, **{'aria-describedby': 'code-msg'}) }}
+          {% for e in form.code.errors %}<div class="msg" id="code-msg">{{ e }}</div>{% endfor %}
+        </div>
+        <button class="btn wide" type="submit">Verify Email</button>
+      </form>
+      <form method="post" action="{{ url_for('auth.resend') }}" style="margin-top:16px;text-align:center">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <span class="mute small">Didn't get it? Check that the address is right.</span><br>
+        <button class="linkbtn" type="submit" id="resendBtn" data-wait="{{ wait }}" style="color:var(--b);font-weight:700;margin-top:6px">Send a new code</button>
+      </form>
+      {% if dev_mode %}<p class="small mute" style="margin-top:18px;background:var(--y2);padding:10px 12px;border-radius:10px">Development mode: no mail server is set, so the email is written to <code>logs/emails.log</code>. Set the mail settings in <code>.env</code> to send real email.</p>{% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var b = document.getElementById('resendBtn'), w = parseInt(b.dataset.wait, 10) || 0;
+  function tick() {
+    if (w > 0) { b.disabled = true; b.textContent = 'Send a new code in ' + w + 's'; w--; setTimeout(tick, 1000); }
+    else { b.disabled = false; b.textContent = 'Send a new code'; }
+  }
+  tick();
+})();
+</script>
+{% endblock %}

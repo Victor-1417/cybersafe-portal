@@ -1,0 +1,41 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Simulation result{% endblock %}
+{% block content %}
+<div class="card" style="margin-bottom:22px;border-top:8px solid {{ 'var(--g)' if passed else 'var(--r)' }}">
+  <div class="score">
+    <div class="big" style="color:{{ 'var(--g)' if passed else 'var(--r)' }}">{{ a.score_pct|round|int }}%</div>
+    <div>
+      <div class="kicker">{{ 'Renewal Simulation' if renewal else 'Scam Simulation' }}</div>
+      <h1 style="font-size:clamp(26px,3vw,34px)">{% if passed %}You spotted the scams!{% else %}Not passed this time{% endif %}</h1>
+      <p class="mute" style="margin:6px 0 14px">{{ rows|selectattr('ok')|list|length }} of {{ rows|length }} safe responses · pass mark: above {{ pass_above }}%</p>
+      {% if cert %}
+        <a class="btn y" href="{{ url_for('certs.index') }}">{{ icon('award', 18) }} {{ 'Your renewed certificate' if renewal else 'Your certificate' }}: {{ cert.code }}</a>
+      {% elif not passed %}
+        <form method="post" action="{{ url_for('simulation.begin') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="track" value="{{ a.track }}">
+          <button class="btn y" type="submit">Try a new set of scenarios {{ icon('arrow', 18) }}</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<h2 style="margin-bottom:14px">What to Look Out For</h2>
+{% for r in rows %}
+<div class="rv{{ '' if r.ok else ' x' }}">
+  <div class="simrv">
+    {% with s = r.s %}{% include "simulation/_scenario.html" %}{% endwith %}
+    <div>
+      <div class="ans">
+        <span>{{ icon('check' if r.ok else 'x', 16) }} Your response: {% if r.chosen %}{{ r.chosen_text }}{% else %}<i>Not answered</i>{% endif %}</span>
+        {% if not r.ok %}<span><b>Safest response:</b> {{ r.correct_text }}</span>{% endif %}
+      </div>
+      {% if r.s.flags %}<ul class="flags">{% for f in r.s.flags %}<li><span>{{ loop.index }}</span>{{ f }}</li>{% endfor %}</ul>{% endif %}
+      <p class="why" style="margin-top:10px">{{ r.s.explanation }}</p>
+    </div>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

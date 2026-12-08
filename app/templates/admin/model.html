@@ -1,0 +1,37 @@
+{% extends "app_base.html" %}
+{% block title %}AI Model{% endblock %}
+{% block content %}
+<div class="head"><div><h1>AI Model</h1><p class="mute">Decision Tree that labels each topic Weak, Developing or Strong.</p></div>
+  <form method="post" action="{{ url_for('admin.retrain') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn" type="submit">Retrain model</button></form>
+</div>
+{% include "admin/_nav.html" %}
+{% if not info %}<div class="card"><p>No model trained yet. Click Retrain to build one. Until then the rule-based rubric is used.</p></div>
+{% else %}
+<div class="grid2" style="align-items:start">
+  <section class="card">
+    <div class="kicker">Summary</div>
+    <div class="tbl"><table>
+      <tr><th>Algorithm</th><td>{{ info.algorithm }}</td></tr>
+      <tr><th>Dataset</th><td>{{ info.dataset }} ({{ info.rows }} rows: {{ info.train_rows }} train / {{ info.test_rows }} test)<br><span class="small mute">{{ info.dataset_note }}</span></td></tr>
+      <tr><th>Features</th><td>{{ info.features|join(', ') }}</td></tr>
+      <tr><th>Accuracy</th><td><b>{{ (info.accuracy * 100)|round(1) }}%</b> on held-out data</td></tr>
+      <tr><th>Trained</th><td>{{ info.trained_at.replace('T', ' ') }}</td></tr>
+    </table></div>
+    <div class="kicker" style="margin-top:18px">Confusion matrix (rows = true, columns = predicted)</div>
+    <div class="tbl"><table>
+      <thead><tr><th></th>{% for c in info.classes %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in info.confusion_matrix %}<tr><th>{{ info.classes[loop.index0] }}</th>{% for v in row %}<td class="num">{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  <section class="card">
+    <div class="kicker">Feature importance</div>
+    {% for f, v in info.importance.items() %}
+    <div class="trow" style="margin-bottom:10px"><div class="tl small"><span>{{ f }}</span><span class="num">{{ (v * 100)|round(1) }}%</span></div>
+    <div class="bar" style="height:10px"><b style="width:{{ v * 100 }}%;background:var(--ink)"></b></div></div>
+    {% endfor %}
+    <div class="kicker" style="margin-top:18px">Learned rules</div>
+    <pre class="tree">{{ info.tree }}</pre>
+  </section>
+</div>
+{% endif %}
+{% endblock %}

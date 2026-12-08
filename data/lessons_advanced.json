@@ -1,0 +1,177 @@
+[
+  {
+    "slug": "qr-scams",
+    "name": "QR-code scams",
+    "level": "advanced",
+    "summary": "Fake QR codes that steal payments, passwords or install malware, and how to scan safely.",
+    "title": "QR-code scams: think before you scan",
+    "sections": [
+      {"h": "Why QR codes are risky", "p": [
+        "A QR code is just a link or an instruction you can't read with your eyes. Scanning one can open a website, start a UPI payment, join a Wi-Fi network or download an app. That convenience is exactly what scammers abuse.",
+        "Because you can't see where a QR code leads before scanning, a fake one looks exactly like a real one. Criminals stick fake codes over genuine ones, send them by email (called quishing) or show them during online deals."
+      ]},
+      {"h": "Common QR tricks", "list": [
+        "\"Scan to receive money\": a buyer on a selling app sends a QR code and says scanning it will credit your payment. Scanning and entering your UPI PIN actually sends money out.",
+        "Fake stickers placed over real QR codes at parking meters, shops, restaurants or charging points.",
+        "QR codes in emails or letters saying your parcel, tax refund or account needs urgent attention.",
+        "QR codes that lead to fake login pages or to apps from outside the official store."
+      ]},
+      {"h": "How to scan safely", "list": [
+        "Remember: you never need to scan a QR code or enter your UPI PIN to receive money.",
+        "Look at the link preview your camera shows before opening it. Check the domain carefully.",
+        "Before paying, confirm the name shown in your UPI app matches the shop or person you intend to pay.",
+        "Check printed QR codes in public places for stickers placed on top of the original.",
+        "Don't scan QR codes from unexpected emails, messages or strangers. Go to the official app or website instead."
+      ]},
+      {"h": "Do and don't", "type": "dodont",
+        "do": ["Use your phone camera or UPI app's built-in scanner, which shows the link or payee name first.", "Type the shop's UPI ID or ask for it if the code looks tampered with.", "Report suspicious codes to the business owner."],
+        "dont": ["Enter your UPI PIN to receive money.", "Scan codes sent by unknown buyers or sellers.", "Install apps that a QR code tells you to download."]
+      }
+    ],
+    "example": {
+      "kind": "table",
+      "title": "Example: which scan is safe?",
+      "note": "Fictional situations",
+      "headers": ["Situation", "Verdict", "Why"],
+      "rows": [
+        ["A buyer sends a QR code \"to send you Rs 5,000\" for your old phone", {"chip": "Scam", "css": "r"}, "Receiving money never needs a scan or PIN."],
+        ["A parking meter QR code has a sticker with slightly different colours", {"chip": "Suspicious", "css": "r"}, "Could be a fake code stuck over the real one."],
+        ["Your UPI app shows the payee name \"Anand Stores\" at Anand Stores", {"chip": "Looks fine", "css": "g"}, "Payee name matches the shop you are paying."],
+        ["An email says \"scan to keep your account active\"", {"chip": "Scam", "css": "r"}, "Quishing: phishing that hides the link in a QR code."]
+      ]
+    },
+    "tips": ["You never scan or enter a PIN to receive money.", "Check the link or payee name before you open or pay.", "Look for stickers over public QR codes.", "Don't scan codes from unexpected messages."]
+  },
+  {
+    "slug": "ransomware",
+    "name": "Ransomware",
+    "level": "advanced",
+    "summary": "Malware that locks your files and demands payment. Learn how it spreads and how backups protect you.",
+    "title": "Ransomware: your files held hostage",
+    "sections": [
+      {"h": "What ransomware does", "p": [
+        "Ransomware is malicious software that encrypts (scrambles) the files on a computer or network so they can't be opened, and then demands a payment, often in cryptocurrency, to unlock them. Some gangs also steal the data and threaten to publish it.",
+        "It affects individuals, colleges, hospitals and businesses. Paying is risky: there is no guarantee you get your files back, and payment funds further crime."
+      ]},
+      {"h": "How it gets in", "list": [
+        "Email attachments and links: fake invoices, CVs or delivery notices that run malware when opened.",
+        "Documents asking you to \"enable editing\" or \"enable macros\".",
+        "Pirated or cracked software, game mods and fake updates.",
+        "Unpatched software and weak passwords on remote access services.",
+        "Infected USB drives."
+      ]},
+      {"h": "Protect yourself with backups and updates", "p": [
+        "Backups are the best defence. Follow the 3-2-1 idea: keep 3 copies of important files, on 2 different types of storage, with 1 copy offline or in a separate cloud account. A backup that is always connected can be encrypted too.",
+        "Keep your operating system, browser and apps updated, use reputable antivirus, and never enable macros in documents from unknown senders."
+      ]},
+      {"h": "If ransomware strikes", "type": "dodont",
+        "do": ["Disconnect the device from Wi-Fi and the network straight away.", "Tell your IT team, or report it at cybercrime.gov.in or helpline 1930 in India.", "Restore files from a clean backup after the device has been cleaned."],
+        "dont": ["Pay the ransom or contact the criminals.", "Plug in your backup drive while the device is still infected.", "Keep using the infected device."]
+      }
+    ],
+    "example": {
+      "kind": "table",
+      "title": "Example: risky habit or safe habit?",
+      "note": "Everyday computer use",
+      "headers": ["Habit", "Risky", "Safer"],
+      "rows": [
+        ["Software updates", {"chip": "\"Remind me later\" for months", "css": "r"}, {"chip": "Automatic updates on", "css": "g"}],
+        ["Backups", {"chip": "Only one copy on the laptop", "css": "r"}, {"chip": "3-2-1 backups, one offline", "css": "g"}],
+        ["Document says \"Enable macros\"", {"chip": "Click enable", "css": "r"}, {"chip": "Close it and check with the sender", "css": "g"}],
+        ["Free cracked software", {"chip": "Install it", "css": "r"}, {"chip": "Use official or free open-source tools", "css": "g"}]
+      ]
+    },
+    "tips": ["Back up important files, with one copy offline.", "Keep automatic updates on.", "Never enable macros from unknown senders.", "If infected: disconnect, report, don't pay."]
+  },
+  {
+    "slug": "social-engineering",
+    "name": "Social engineering",
+    "level": "advanced",
+    "summary": "Manipulation tricks that exploit trust, fear and helpfulness, online and in person.",
+    "title": "Social engineering: hacking the human",
+    "sections": [
+      {"h": "What is social engineering?", "p": [
+        "Social engineering means manipulating people into giving away information, money or access. Instead of breaking technology, the attacker persuades a person to open the door for them.",
+        "Phishing is one form of it. Others happen by phone, on chat apps, on social media and even face to face."
+      ]},
+      {"h": "Common techniques", "list": [
+        "Pretexting: inventing a believable story, such as \"I'm from IT support and need your login to fix your account\".",
+        "Impersonation: pretending to be a boss, teacher, relative, police officer or company official.",
+        "Baiting: leaving infected USB drives labelled \"Salary details\" or offering free downloads.",
+        "Quid pro quo: offering a reward or help in exchange for information.",
+        "Tailgating: following someone through a secure door without a pass.",
+        "Fake job or investment offers that ask for a \"registration fee\" or your documents."
+      ]},
+      {"h": "The pressure buttons", "p": [
+        "Social engineers push on authority (\"this is the principal\"), urgency (\"right now\"), fear (\"you'll be arrested\"), scarcity (\"only 2 seats left\") and liking (friendly chat to build trust).",
+        "When someone you can't verify asks for information, money or access, and you feel pressure, pause. Verify through a separate channel you already trust."
+      ]},
+      {"h": "Do and don't", "type": "dodont",
+        "do": ["Verify requests by calling a number you already know.", "Ask for an ID or a callback when someone claims to be official.", "Report suspicious approaches to your college or company."],
+        "dont": ["Share passwords, OTPs or documents with anyone who contacts you.", "Plug in USB drives you found.", "Let strangers follow you through access-controlled doors."]
+      }
+    ],
+    "example": {
+      "kind": "email",
+      "label": "Example: a chat message from your \"manager\"",
+      "note": "Fictional chat",
+      "from": "WhatsApp · +91 98xxx xx210 (\"Priya Sharma, HOD\")",
+      "subject": "New number, save it",
+      "body": [
+        {"t": "Hi, this is Priya, my new number.", "flag": 1},
+        {"t": " I'm in a meeting and can't talk. "},
+        {"t": "I need you to buy four Rs 2,000 gift cards urgently for a student event", "flag": 2},
+        {"t": " and send me the codes. "},
+        {"t": "Don't tell anyone, it's a surprise", "flag": 3},
+        {"t": ". I'll pay you back today."}
+      ],
+      "flags": ["Unknown number claiming to be someone you know.", "Urgent request for money or gift cards.", "Asks for secrecy so you won't verify."],
+      "sender_flag": "The display name can be anything. Call the real person on the number you already have."
+    },
+    "tips": ["Verify through a channel you already trust.", "Authority plus urgency is a warning sign.", "Never share OTPs, passwords or documents.", "Don't plug in found USB drives."]
+  },
+  {
+    "slug": "identity-theft",
+    "name": "Identity theft",
+    "level": "advanced",
+    "summary": "When criminals use your personal details or documents to borrow money, open accounts or commit fraud.",
+    "title": "Identity theft: protect who you are",
+    "sections": [
+      {"h": "What is identity theft?", "p": [
+        "Identity theft happens when someone uses your personal information, such as your name, date of birth, Aadhaar, PAN, phone number or bank details, to pretend to be you.",
+        "They may take loans in your name, open bank or SIM accounts, make purchases, claim benefits or trick your contacts. You may only find out when a lender calls or your credit score drops."
+      ]},
+      {"h": "How criminals get your details", "list": [
+        "Phishing messages and fake forms asking for document photos.",
+        "Data breaches at websites and apps you have used.",
+        "Photos of ID cards posted on social media or shared in groups.",
+        "Lost or stolen phones, wallets and documents; photocopies left at shops.",
+        "SIM swap: tricking a mobile operator into moving your number to their SIM so they receive your OTPs."
+      ]},
+      {"h": "Protect your identity", "list": [
+        "Share copies of documents only when required, and write the purpose and date on photocopies.",
+        "Use a masked Aadhaar (which hides the first eight digits) where possible, and consider locking your Aadhaar biometrics through UIDAI's official services.",
+        "Check your bank statements and credit report regularly for loans or accounts you don't recognise.",
+        "Set a SIM PIN, and act fast if your phone suddenly loses network for no reason.",
+        "Use strong unique passwords and two-step verification on email and banking."
+      ]},
+      {"h": "If it happens to you", "type": "dodont",
+        "do": ["Contact your bank and lenders immediately to block cards and dispute loans.", "Report it at cybercrime.gov.in or call 1930 in India, and file a police complaint.", "Change passwords and enable two-step verification."],
+        "dont": ["Ignore unexpected loan approval messages.", "Delay reporting a lost phone or SIM.", "Share document photos on chat groups."]
+      }
+    ],
+    "example": {
+      "kind": "table",
+      "title": "Example: warning signs of identity theft",
+      "note": "What to watch for",
+      "headers": ["Sign", "What it may mean"],
+      "rows": [
+        [{"chip": "SMS: \"Your loan of Rs 40,000 is approved\"", "css": "r"}, "Someone applied for a loan using your details."],
+        [{"chip": "Phone suddenly shows \"No service\"", "css": "r"}, "Possible SIM swap: your OTPs may be going to someone else."],
+        [{"chip": "Friends get money requests \"from you\"", "css": "r"}, "Your social media or chat account may be cloned or hacked."],
+        [{"chip": "Credit report lists an unknown card", "css": "r"}, "An account was opened in your name."]
+      ]
+    },
+    "tips": ["Share document copies only when required.", "Use masked Aadhaar where possible.", "Check bank and credit reports regularly.", "Report quickly: bank first, then 1930 or cybercrime.gov.in."]
+  }
+]

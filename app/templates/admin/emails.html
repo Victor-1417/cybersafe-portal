@@ -1,0 +1,13 @@
+{% extends "app_base.html" %}
+{% block title %}Email Log{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Email Log</h1><p class="mute">{% if config.MAIL_SERVER and config.MAIL_PASSWORD %}Emails are sent through {{ config.MAIL_SERVER }}.{% else %}Development mode: emails are written to logs/emails.log instead of being sent. Set MAIL_SERVER, MAIL_USERNAME and MAIL_PASSWORD (a Google App Password) in .env to send real email.{% endif %}</p></div></div>
+{% include "admin/_nav.html" %}
+{% for e in rows %}
+<details class="card" style="margin-bottom:10px;padding:14px 18px">
+  <summary class="rowsplit" style="cursor:pointer"><span><b>{{ e.subject }}</b><br><span class="small mute">{{ e.to }} · {{ e.created_at.strftime('%d %b %Y %H:%M') }}</span></span><span class="chip {{ 'r' if e.status == 'Failed' else 'g' }}">{{ e.status }}</span></summary>
+  <pre class="mailbody">{{ e.body }}</pre>
+  {% if e.error %}<p class="small" style="color:var(--r)">{{ e.error }}</p>{% endif %}
+</details>
+{% else %}<div class="card"><p class="mute" style="margin:0">No emails yet.</p></div>{% endfor %}
+{% endblock %}

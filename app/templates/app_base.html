@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import logo_svg, icon %}
+{% block body %}
+{% set ep = request.endpoint or '' %}
+<div class="mtop">
+  <a class="logo" href="{{ url_for('main.dashboard') }}">{{ logo_svg(26) }}CyberSafe</a>
+  <button type="button" id="menuBtn" aria-controls="side" aria-expanded="false">Menu</button>
+</div>
+<div class="app">
+  <aside class="side" id="side">
+    <a class="logo" href="{{ url_for('main.dashboard') }}">{{ logo_svg() }}CyberSafe</a>
+    <nav aria-label="Main">
+      {% set j = nav_journey() %}
+      <a href="{{ url_for('main.dashboard') }}" class="{{ 'on' if ep == 'main.dashboard' }}">{{ icon('home') }}Dashboard</a>
+      <a href="{{ url_for('learning.index') }}" class="{{ 'on' if ep.startswith('learning.') }}">{{ icon('book') }}Basic Learning</a>
+      <a href="{{ url_for('quiz.start') }}" class="{{ 'on' if ep in ('quiz.start','quiz.take','quiz.result') }}{{ ' lock' if not j.quiz.open }}">{{ icon('quiz') }}Basic Quiz</a>
+      <a href="{{ url_for('quiz.history') }}" class="{{ 'on' if ep == 'quiz.history' }}">{{ icon('chart') }}Result Analysis</a>
+      <a href="{{ url_for('recommend.index') }}" class="{{ 'on' if ep.startswith('recommend.') }}{{ ' lock' if not j.ai.open }}">{{ icon('brain') }}AI Recommended</a>
+      <a href="{{ url_for('topics.index') }}" class="{{ 'on' if ep.startswith('topics.') }}{{ ' lock' if not j.videos.open }}">{{ icon('play') }}Topic Videos</a>
+      <a href="{{ url_for('simulation.index') }}" class="{{ 'on' if ep.startswith('simulation.') }}{{ ' lock' if not j.sim.open }}">{{ icon('target') }}Scam Simulation</a>
+      <a href="{{ url_for('certs.index') }}" class="{{ 'on' if ep.startswith('certs.') }}">{{ icon('award') }}Certificates</a>
+      <a href="{{ url_for('renewal.index') }}" class="{{ 'on' if ep.startswith('renewal.') }}">{{ icon('refresh') }}Renewal</a>
+      {% if current_user.is_admin %}<a href="{{ url_for('admin.index') }}" class="{{ 'on' if ep.startswith('admin.') }}">{{ icon('settings') }}Admin</a>{% endif %}
+    </nav>
+    <div class="who">
+      <b>{{ current_user.name }}</b>
+      <span class="small" style="overflow-wrap:anywhere">{{ current_user.email }}</span>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="linkbtn" type="submit">Log out</button>
+      </form>
+    </div>
+  </aside>
+  <main class="content" id="main">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

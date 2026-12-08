@@ -1,0 +1,41 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Topic Videos{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Topic Videos</h1>
+    <p class="mute">For each topic: watch at least {{ (config.WATCH_THRESHOLD * 100)|round|int }}% of the video to unlock its quiz, then score above {{ config.TOPIC_PASS_ABOVE }}% to pass. Fail, and you rewatch before retrying.</p>
+  </div>
+  {% if sim_unlocked %}<a class="btn y" href="{{ url_for('simulation.index') }}">Go to the scam simulation {{ icon('arrow', 18) }}</a>{% endif %}
+</div>
+
+{% if not unlocked %}
+<div class="card empty">
+  {{ icon('lock', 40) }}
+  <h2>Take the basic quiz first</h2>
+  <p class="mute">Your quiz result is analysed by the AI Model to decide which videos you should watch first.</p>
+  <a class="btn" href="{{ url_for('quiz.start') }}">Go to the basic quiz</a>
+</div>
+{% else %}
+<section aria-labelledby="h-basic">
+  <div class="rowsplit" style="margin-bottom:14px">
+    <h2 id="h-basic">Basic Topics</h2>
+    {% if recs %}<a class="small" href="{{ url_for('recommend.index') }}">{{ icon('brain', 16) }} Ordered by your AI Recommended</a>{% endif %}
+  </div>
+  <div class="vgrid">
+    {% for s in basic %}{% with rec = recs.get(s.topic.id), locked = False %}{% include "topics/_card.html" %}{% endwith %}{% endfor %}
+  </div>
+</section>
+
+<section aria-labelledby="h-adv" id="advanced" style="margin-top:34px">
+  <div class="rowsplit" style="margin-bottom:14px">
+    <h2 id="h-adv">Advanced Topics</h2>
+    {% if not adv_unlocked %}<span class="chip">{{ icon('lock', 14) }} Pass all basic topics to unlock</span>{% endif %}
+  </div>
+  <div class="vgrid">
+    {% for s in advanced %}{% with rec = None, locked = not adv_unlocked %}{% include "topics/_card.html" %}{% endwith %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

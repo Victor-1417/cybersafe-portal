@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db
+.pytest_cache/
+.DS_Store
+logs/
+instance/
+video/node_modules/
+video/public/audio/
+video/props/
+
+# never publish user data, secrets or generated files
+*.db-journal
+*.sqlite
+*.sqlite3
+instance/
+uploads/
+.claude/
+.coverage
+htmlcov/
+# personal files that aren't part of the portal
+claude-business-pitch.html
+claude-pitch-script.md

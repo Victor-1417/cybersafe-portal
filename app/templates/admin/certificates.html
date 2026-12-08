@@ -1,0 +1,28 @@
+{% extends "app_base.html" %}
+{% block title %}Certificates{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Certificates</h1><p class="mute">Every certificate with its validity status. Reminders go out 30 days and 7 days before expiry and on the expiry day.</p></div>
+  <form method="post" action="{{ url_for('admin.run_check') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ url_for('admin.certificates') }}">
+  <button class="btn" type="submit">Run Renewal Check Now</button></form>
+</div>
+{% include "admin/_nav.html" %}
+{% if demo %}<p class="small callout y" style="margin-bottom:14px"><b>Demo tool:</b> move a certificate's dates into the past to show the renewal reminders and statuses without waiting months. Then click "Run Renewal Check Now".</p>{% endif %}
+<div class="card tbl"><table>
+  <thead><tr><th>Number</th><th>Holder</th><th>Issued</th><th>Expires</th><th>Score</th><th>Status</th><th>Reminders</th>{% if demo %}<th>Demo: set days left</th>{% endif %}</tr></thead>
+  <tbody>{% for r in rows %}<tr>
+    <td style="white-space:nowrap"><a href="{{ url_for('certs.pdf', code=r.c.code) }}" target="_blank" rel="noopener"><b>{{ r.c.code }}</b></a><br><span class="small mute">{{ r.c.kind }}</span></td>
+    <td>{{ r.c.user.name }}</td>
+    <td class="num">{{ r.c.issue_date.strftime('%d %b %Y') }}</td>
+    <td class="num">{{ r.c.expiry_date.strftime('%d %b %Y') }}<br><span class="small mute">{{ r.days }} days</span></td>
+    <td class="num">{{ r.c.final_score|round|int }}%</td>
+    <td><span class="chip {{ css[r.status] }}">{{ r.status }}</span></td>
+    <td class="small">{% for n in r.c.notifications|sort(attribute='scheduled_date') %}<div class="num">{{ n.kind.replace('_', ' ') }}: {{ n.status }}</div>{% endfor %}</td>
+    {% if demo %}<td>{% if not r.c.renewed %}
+      <form method="post" action="{{ url_for('admin.cert_shift', cid=r.c.id) }}" class="shift">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <select name="target" class="sel" aria-label="Days left">{% for d, l in [(25,'25 days left'),(6,'6 days left'),(0,'Expires today'),(-3,'Expired 3 days ago')] %}<option value="{{ d }}">{{ l }}</option>{% endfor %}</select>
+        <button class="btn ghost" type="submit" style="min-height:38px;padding:4px 12px">Apply</button>
+      </form>{% endif %}</td>{% endif %}
+  </tr>{% else %}<tr><td colspan="8" class="mute">No certificates issued yet.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

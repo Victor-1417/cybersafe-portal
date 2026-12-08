@@ -1,0 +1,23 @@
+{% extends "app_base.html" %}
+{% block title %}{{ 'Edit' if q.id else 'Add' }} question{% endblock %}
+{% block content %}
+<div class="head"><h1>{{ 'Edit' if q.id else 'Add' }} question</h1></div>
+{% include "admin/_nav.html" %}
+{% for e in errors %}<div class="flash error" style="margin-bottom:8px">{{ e }}</div>{% endfor %}
+<form method="post" class="card aform">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Topic<select name="topic_id" class="sel">{% for t in all_topics %}<option value="{{ t.id }}" {{ 'selected' if (request.form.topic_id|int if request.form.topic_id else q.topic_id) == t.id }}>{{ t.name }} · {{ t.level }}</option>{% endfor %}</select></label>
+  <label>Question<textarea name="text" rows="2" required>{{ request.form.text or q.text or '' }}</textarea></label>
+  {% for l in 'abcd' %}
+  <label>Option {{ l|upper }}<input type="text" name="option_{{ l }}" required value="{{ request.form['option_' ~ l] or q['option_' ~ l] or '' }}"></label>
+  {% endfor %}
+  <fieldset><legend>Correct option</legend>{% for l in 'abcd' %}<label class="inline"><input type="radio" name="correct" value="{{ l }}" {{ 'checked' if (request.form.correct or q.correct) == l }}> {{ l|upper }}</label>{% endfor %}</fieldset>
+  <label>Explanation (shown after the quiz)<textarea name="explanation" rows="3" required>{{ request.form.explanation or q.explanation or '' }}</textarea></label>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn y" type="submit">Save question</button><a class="btn ghost" href="{{ url_for('admin.questions') }}">Cancel</a></div>
+</form>
+{% if q.id %}
+<form method="post" action="{{ url_for('admin.question_delete', qid=q.id) }}" style="margin-top:14px" onsubmit="return confirm('Delete this question?')">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="linkbtn" style="color:var(--r);font-weight:700" type="submit">Delete question</button>
+</form>
+{% endif %}
+{% endblock %}

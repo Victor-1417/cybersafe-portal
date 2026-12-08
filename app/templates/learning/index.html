@@ -1,0 +1,38 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Basic Learning{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Basic cyber safety</h1>
+    <p class="mute">Four short lessons. Read each one and mark it complete to unlock the quiz.</p>
+  </div>
+  <div style="min-width:220px">
+    <div class="small mute" style="margin-bottom:6px">{{ done }} of {{ rows|length }} completed</div>
+    <div class="meter"><b style="width:{{ (done / rows|length * 100) if rows else 0 }}%"></b></div>
+  </div>
+</div>
+
+<div style="display:grid;gap:14px">
+  {% for r in rows %}
+  <a class="tcard{{ ' done' if r.done }}" href="{{ url_for('learning.lesson', slug=r.topic.slug) }}" style="flex-direction:row;align-items:center;gap:18px;flex-wrap:wrap">
+    <div class="ic" style="width:56px;height:56px">{{ icon(r.topic.slug, 28) }}</div>
+    <div style="flex:1 1 260px">
+      <div class="small mute">Lesson {{ loop.index }}</div>
+      <h3 style="font-size:20px;margin:2px 0 4px">{{ r.topic.name }}</h3>
+      <p>{{ r.topic.summary }}</p>
+    </div>
+    {% if r.done %}<span class="chip g">{{ icon('check', 14) }} Completed</span>{% else %}<span class="chip b">Read lesson</span>{% endif %}
+  </a>
+  {% endfor %}
+</div>
+
+<div class="card" style="margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+  <div>
+    <h3>Basic Quiz</h3>
+    <p class="mute" style="margin:4px 0 0">{% if unlocked %}You're ready: 20 questions, about 10 minutes.{% else %}Unlocks when all four lessons are completed.{% endif %}</p>
+  </div>
+  {% if unlocked %}<a class="btn y" href="{{ url_for('quiz.start') }}">Go to the quiz {{ icon('arrow', 18) }}</a>
+  {% else %}<span class="btn off" aria-disabled="true">{{ icon('lock', 18) }} Locked</span>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<div class="head"><div><h1>Admin Dashboard</h1><p class="mute">Learner progress, content and certificates.</p></div>
+  <form method="post" action="{{ url_for('admin.run_check') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button class="btn" type="submit">{{ icon('mail', 18) }} Run Renewal Check Now</button></form>
+</div>
+{% include "admin/_nav.html" %}
+<div class="stats">
+  <div class="card"><div class="kicker">Learners</div><span class="big">{{ learners }}</span></div>
+  <div class="card"><div class="kicker">Basic Quizzes taken</div><span class="big">{{ basic_count }}</span><p class="small mute" style="margin:6px 0 0">Average {{ avg_basic|round|int if avg_basic is not none else '–' }}%</p></div>
+  <div class="card"><div class="kicker">Simulations passed</div><span class="big">{{ pass_sim }}</span><p class="small mute" style="margin:6px 0 0">of {{ sim_count }} attempts</p></div>
+  <div class="card"><div class="kicker">Certificates</div>
+    <div class="small" style="display:grid;gap:4px;margin-top:6px">
+      {% for k, v in cert_counts.items() %}<div class="rowsplit"><span>{{ k }}</span><b class="num">{{ v }}</b></div>{% endfor %}
+    </div>
+  </div>
+</div>
+<div class="grid2" style="margin-top:18px;align-items:start">
+  <section class="card">
+    <div class="kicker">Correct answers by topic (all quiz attempts)</div>
+    {% for r in topic_rows %}
+    <div class="trow" style="margin-bottom:12px">
+      <div class="tl small"><span>{{ r.t.name }} <span class="mute">· {{ r.t.level }}</span></span><span class="num">{% if r.pct is not none %}{{ r.pct }}% of {{ r.n }}{% else %}no answers yet{% endif %}</span></div>
+      <div class="bar" style="height:10px"><b style="width:{{ r.pct or 0 }}%;background:{{ 'var(--r)' if (r.pct or 0) < 60 else ('var(--a)' if r.pct < 80 else 'var(--g)') }}"></b></div>
+    </div>
+    {% endfor %}
+  </section>
+  <section class="card">
+    <div class="kicker">Recent Emails</div>
+    {% for e in emails %}<div class="small" style="padding:6px 0;border-bottom:1px solid var(--line)"><b>{{ e.subject }}</b><br><span class="mute">{{ e.to }} · {{ e.created_at.strftime('%d %b %H:%M') }} · {{ e.status }}</span></div>
+    {% else %}<p class="small mute">No emails yet.</p>{% endfor %}
+    <a class="small" href="{{ url_for('admin.emails') }}">Full email log</a>
+    <div class="kicker" style="margin-top:18px">AI Model</div>
+    <p class="small" style="margin:0">{% if info %}Decision Tree · {{ (info.accuracy * 100)|round(1) }}% held-out accuracy · trained {{ info.trained_at.replace('T', ' ') }}{% else %}No model file: rules in use.{% endif %}</p>
+  </section>
+</div>
+{% endblock %}

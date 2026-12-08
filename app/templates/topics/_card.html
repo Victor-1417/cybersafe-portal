@@ -1,0 +1,21 @@
+{# One topic video card. Needs: s (topic_state), rec (optional Recommendation), locked #}
+{% set t = s.topic %}
+<a class="vcard{{ ' done' if s.passed }}{{ ' locked' if locked }}" href="{{ url_for('topics.topic', slug=t.slug) if not locked else '#' }}"{% if locked %} aria-disabled="true" tabindex="-1"{% endif %}>
+  <div class="thumb">
+    {% if s.video and s.video.poster %}<img src="{{ url_for('static', filename=s.video.poster) }}" alt="" loading="lazy">{% else %}<div class="ph">{{ icon(t.slug, 40) }}</div>{% endif %}
+    {% if locked %}<span class="lk">{{ icon('lock', 26) }}</span>{% elif s.passed %}<span class="lk ok">{{ icon('check', 26) }}</span>{% else %}<span class="play">{{ icon('play', 26) }}</span>{% endif %}
+    {% if s.video %}<span class="dur num">{{ (s.video.duration_s // 60)|int }}:{{ '%02d' % (s.video.duration_s % 60) }}</span>{% endif %}
+  </div>
+  <div class="vb">
+    <div class="rowsplit">
+      <h3>{{ t.name }}</h3>
+      {% if rec %}<span class="chip {{ {'Weak':'r','Developing':'y','Strong':'g'}[rec.label] }}" title="AI label from your basic quiz">{{ rec.label }}</span>{% endif %}
+    </div>
+    <p>{{ t.summary }}</p>
+    <div class="meter" aria-label="Watched {{ (s.pct * 100)|round|int }}%"><b style="width:{{ (s.pct * 100)|round(1) }}%"></b></div>
+    <div class="rowsplit small">
+      <span class="num">{{ (s.pct * 100)|round|int }}% watched{% if s.cycle > 1 and not s.passed %} · round {{ s.cycle }}{% endif %}</span>
+      <span class="chip {{ s.css }}">{% if s.passed %}Passed {{ s.tp.passed_score|round|int }}%{% else %}{{ s.status }}{% endif %}</span>
+    </div>
+  </div>
+</a>

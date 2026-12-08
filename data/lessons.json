@@ -1,0 +1,231 @@
+[
+  {
+    "slug": "phishing",
+    "name": "Phishing awareness",
+    "level": "basic",
+    "summary": "Spot fake emails, texts and calls that try to steal your passwords or money.",
+    "title": "Phishing: don't take the bait",
+    "minutes": 6,
+    "sections": [
+      {"h": "What is phishing?", "p": [
+        "Phishing is a message that pretends to come from someone you trust, such as your bank, a delivery company, your college or a friend, so that you click a link, open an attachment or share private details.",
+        "It arrives by email, text message (called smishing), phone call (vishing) or social media. The goal is almost always the same: your password, your one-time password (OTP), your card details or access to your device."
+      ]},
+      {"h": "Why it works", "p": [
+        "Phishing doesn't hack your computer first. It tricks the person. Attackers use emotions that make us act fast: fear (\"your account will be blocked\"), urgency (\"within 24 hours\"), greed (\"you've won\") or helpfulness (\"your manager needs this now\").",
+        "When a message makes you feel you must act immediately, that feeling itself is the first warning sign."
+      ]},
+      {"h": "The red flags to check", "list": [
+        "The sender's real address doesn't match the organisation (for example, support@paypa1-secure.example instead of the official domain).",
+        "A generic greeting like \"Dear customer\" instead of your name.",
+        "Pressure, threats or a deadline.",
+        "A link whose real address (hover over it, or long-press on a phone) is different from what the text says.",
+        "Requests for passwords, OTPs, PINs or card numbers. Genuine banks and services never ask for these by email or text.",
+        "Unexpected attachments, especially .zip, .exe, .html or documents asking you to \"enable macros\".",
+        "Spelling mistakes, odd formatting or a slightly wrong logo."
+      ]},
+      {"h": "What to do instead", "type": "dodont",
+        "do": [
+          "Open the official app or type the website address yourself.",
+          "Call the organisation on a number from their official website or the back of your card.",
+          "Report the message (use the Report phishing option in your email app) and delete it.",
+          "Tell someone if you already clicked, and change your password straight away."
+        ],
+        "dont": [
+          "Click links or open attachments in unexpected messages.",
+          "Reply with personal details, even to \"confirm\" them.",
+          "Share an OTP with anyone, including someone claiming to be from your bank.",
+          "Call numbers given inside a suspicious message."
+        ]
+      }
+    ],
+    "example": {
+      "kind": "email",
+      "from": "SBI Alerts <alerts@sbi-kyc-update.example>",
+      "subject": "URGENT: Your account will be suspended today",
+      "body": [
+        {"t": "Dear Customer,", "flag": 1},
+        {"t": " We noticed unusual activity on your account. To avoid suspension, you must "},
+        {"t": "verify your KYC within 2 hours", "flag": 2},
+        {"t": ". Click below and enter your account number, password and the OTP you receive: "},
+        {"t": "http://sbi-kyc-update.example/login", "flag": 3},
+        {"t": " Failure to act will result in permanent account closure."}
+      ],
+      "flags": [
+        "Generic greeting. Your real bank knows your name.",
+        "Urgent deadline designed to make you panic.",
+        "The link goes to an unknown domain, not the bank's official website, and it asks for your password and OTP."
+      ],
+      "sender_flag": "The sender's domain is not the bank's official domain."
+    },
+    "tips": [
+      "Stop, think, then act: urgency is the attacker's favourite tool.",
+      "Banks never ask for your password or OTP.",
+      "Hover over links to see where they really go.",
+      "When in doubt, open the official app yourself."
+    ]
+  },
+  {
+    "slug": "passwords",
+    "name": "Password safety",
+    "level": "basic",
+    "summary": "Create strong, unique passwords and protect your accounts with two-step verification.",
+    "title": "Passwords: your first lock",
+    "minutes": 5,
+    "sections": [
+      {"h": "Why passwords get broken", "p": [
+        "Attackers rarely guess passwords one by one. They use software that tries millions of common passwords, dictionary words and leaked passwords every second.",
+        "The biggest danger is reuse: when one website is breached, attackers try the same email and password on banking, email and social media sites. This is called credential stuffing."
+      ]},
+      {"h": "What makes a password strong", "list": [
+        "Length matters most: aim for at least 12 to 15 characters.",
+        "A passphrase of several random words is long and easy to remember, for example: Mango-Kite-River-42-Lamp.",
+        "Avoid personal details: names, birthdays, phone numbers, pet names or your college name.",
+        "Avoid common patterns: Password@123, Qwerty123, 12345678 or a word followed by your birth year.",
+        "Use a different password for every important account."
+      ]},
+      {"h": "Two-step verification (2FA)", "p": [
+        "Turn on two-step verification wherever it's offered, especially for email, banking and social media. Even if someone learns your password, they still need a second proof such as a code from an authenticator app.",
+        "An authenticator app or a security key is safer than SMS codes, but any 2FA is far better than none. Never read out or forward a verification code to anyone who asks."
+      ]},
+      {"h": "Storing passwords safely", "type": "dodont",
+        "do": [
+          "Use a reputable password manager to create and remember long, unique passwords.",
+          "Protect your email account with your strongest password, because it can reset all your others.",
+          "Change a password immediately if a site you use reports a breach.",
+          "Lock your phone with a PIN, pattern or biometric."
+        ],
+        "dont": [
+          "Write passwords on sticky notes or in an unprotected notes file.",
+          "Share passwords with friends, even trusted ones.",
+          "Save passwords in a browser on a shared or public computer.",
+          "Reuse your email password anywhere else."
+        ]
+      }
+    ],
+    "example": {
+      "kind": "compare",
+      "rows": [
+        {"value": "arjun2004", "verdict": "Very weak", "css": "r", "why": "A name and birth year. Guessed in seconds."},
+        {"value": "Password@123", "verdict": "Weak", "css": "r", "why": "One of the most common passwords in leaked lists."},
+        {"value": "Tr0ub4dor&3", "verdict": "Fair", "css": "y", "why": "Looks complex but is short and hard to remember."},
+        {"value": "Mango-Kite-River-42-Lamp", "verdict": "Strong", "css": "g", "why": "Long, random words, easy to remember. Use it for one account only."}
+      ]
+    },
+    "tips": [
+      "Long beats complicated: use a passphrase.",
+      "One account, one password.",
+      "Turn on two-step verification for email and banking.",
+      "A password manager does the remembering for you."
+    ]
+  },
+  {
+    "slug": "privacy",
+    "name": "Online privacy",
+    "level": "basic",
+    "summary": "Control what you share, lock down your social media and protect your personal data.",
+    "title": "Online privacy: share less, stay safer",
+    "minutes": 5,
+    "sections": [
+      {"h": "Your digital footprint", "p": [
+        "Everything you post, like, share or fill in online leaves a trace: your digital footprint. Small pieces of information, such as your school, birthday, pet's name and home town, can be combined by strangers to guess security answers, impersonate you or target you with convincing scams.",
+        "Once something is posted, screenshots and copies mean you can't fully take it back."
+      ]},
+      {"h": "What not to share publicly", "list": [
+        "Your phone number, home address or live location.",
+        "Photos of ID cards, boarding passes, tickets or documents (they contain barcodes and numbers).",
+        "Your date of birth and details often used as security answers.",
+        "Travel plans while you are away from home.",
+        "Bank, UPI or OTP details, ever."
+      ]},
+      {"h": "Lock down your accounts", "p": [
+        "Check the privacy settings on each social media app. Make your profile private or limit posts to friends, hide your phone number and email, and turn off location tagging on posts.",
+        "Review which apps have access to your camera, microphone, contacts and location, and remove permissions they don't need. Delete old apps and accounts you no longer use."
+      ]},
+      {"h": "Everyday privacy habits", "type": "dodont",
+        "do": [
+          "Accept friend requests only from people you know in real life.",
+          "Read what permissions an app asks for before installing it.",
+          "Log out of accounts on shared or public computers.",
+          "Think before you post: would you be fine with a stranger seeing it?"
+        ],
+        "dont": [
+          "Take part in viral \"fun\" quizzes that ask for your first school or mother's maiden name.",
+          "Post photos with your location visible in real time.",
+          "Give your personal data to unknown websites for prizes or offers.",
+          "Leave every app permission switched on by default."
+        ]
+      }
+    ],
+    "example": {
+      "kind": "settings",
+      "rows": [
+        {"setting": "Profile visibility", "risky": "Public", "safer": "Private / friends only"},
+        {"setting": "Phone number on profile", "risky": "Visible to everyone", "safer": "Hidden"},
+        {"setting": "Location on posts", "risky": "Always tag location", "safer": "Off"},
+        {"setting": "Who can message you", "risky": "Anyone", "safer": "People you follow"},
+        {"setting": "App access to contacts", "risky": "Allowed", "safer": "Only if the app needs it"}
+      ]
+    },
+    "tips": [
+      "Think before you post: the internet doesn't forget.",
+      "Set social profiles to private.",
+      "Never share photos of IDs or tickets.",
+      "Check app permissions regularly."
+    ]
+  },
+  {
+    "slug": "safe-browsing",
+    "name": "Safe browsing",
+    "level": "basic",
+    "summary": "Check websites before you trust them, avoid fake downloads and stay safe on public Wi-Fi.",
+    "title": "Safe browsing: check before you click",
+    "minutes": 6,
+    "sections": [
+      {"h": "Reading a web address", "p": [
+        "The most important part of a web address (URL) is the domain just before the first single slash. In https://www.onlinesbi.sbi/personal the domain is onlinesbi.sbi. In https://onlinesbi.sbi.account-verify.example/login the real domain is account-verify.example, not the bank.",
+        "Attackers create look-alike addresses by swapping letters (amaz0n, flipkartt), adding words (paytm-rewards) or using a different ending (.top, .xyz). Always read the domain carefully."
+      ]},
+      {"h": "HTTPS and the padlock", "p": [
+        "The padlock and https:// mean the connection between you and the site is encrypted, so others on the network can't read it. They do not mean the website is honest. Many phishing sites use HTTPS too.",
+        "So: no padlock on a login or payment page is a definite warning, but a padlock alone is not proof that a site is safe."
+      ]},
+      {"h": "Downloads, pop-ups and public Wi-Fi", "list": [
+        "Download apps and software only from official stores or the developer's own website.",
+        "Close pop-ups that say your phone is infected or that you've won a prize. Don't call numbers or install anything they suggest.",
+        "Keep your browser, operating system and apps updated; updates fix security holes.",
+        "On public Wi-Fi, avoid banking or entering passwords. Use mobile data or a trusted VPN instead.",
+        "Look for genuine reviews before shopping on a new website, and prefer cash on delivery or trusted payment methods."
+      ]},
+      {"h": "Safe browsing habits", "type": "dodont",
+        "do": [
+          "Type important addresses yourself or use saved bookmarks.",
+          "Keep automatic updates switched on.",
+          "Use your browser's built-in safe browsing protection.",
+          "Log out and close the browser after using a shared computer."
+        ],
+        "dont": [
+          "Install \"cracked\" or pirated software; it often hides malware.",
+          "Allow notifications from websites you don't know.",
+          "Enter card details on sites reached through ads or random links.",
+          "Ignore browser warnings about a dangerous site."
+        ]
+      }
+    ],
+    "example": {
+      "kind": "urls",
+      "rows": [
+        {"url": "https://www.amazon.in/orders", "verdict": "Looks genuine", "css": "g", "why": "Official domain amazon.in."},
+        {"url": "https://amaz0n-offers.example/login", "verdict": "Fake", "css": "r", "why": "Zero instead of the letter o, and an unknown domain."},
+        {"url": "https://www.irctc.co.in.ticket-refund.example", "verdict": "Fake", "css": "r", "why": "The real domain is ticket-refund.example; irctc.co.in is just a decoy at the front."},
+        {"url": "http://free-recharge-offer.example", "verdict": "Avoid", "css": "r", "why": "No HTTPS, and a too-good-to-be-true offer."}
+      ]
+    },
+    "tips": [
+      "Read the domain, not just the start of the link.",
+      "A padlock means encrypted, not trustworthy.",
+      "Download only from official stores.",
+      "Avoid banking on public Wi-Fi."
+    ]
+  }
+]

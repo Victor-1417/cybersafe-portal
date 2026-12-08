@@ -1,0 +1,77 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon, label_chip %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Hi {{ current_user.name.split()[0] }}, {% if done == 0 %}let's get started{% elif not attempts %}keep going{% else %}welcome back{% endif %}</h1>
+    <p class="mute">Your path to a CyberSafe certificate.</p>
+  </div>
+  {% if next_step %}<a class="btn y" href="{{ next_step.url }}">{{ next_step.label }} {{ icon('arrow', 18) }}</a>{% endif %}
+</div>
+
+<ol class="journey" aria-label="Your learning journey">
+  {% for s in steps %}
+  <li class="js-{{ s.state }}">
+    <a href="{{ s.url }}"{% if s.state == 'locked' %} aria-disabled="true"{% endif %}>
+      <span class="jn">{% if s.state == 'done' %}{{ icon('check', 16) }}{% elif s.state == 'locked' %}{{ icon('lock', 14) }}{% else %}{{ loop.index }}{% endif %}</span>
+      <b>{{ s.label }}</b>
+      <span class="small">{{ s.detail }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>
+
+{% if cert %}
+<section class="card" style="margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-left:8px solid var(--{{ cert.css }})">
+  <div><div class="kicker">{{ icon('award', 16) }} Certificate {{ cert.c.code }}</div>
+  <b>{{ cert.status }}</b> <span class="mute">· valid until {{ cert.c.expiry_date.strftime('%d %B %Y') }}{% if cert.days >= 0 %} ({{ cert.days }} days left){% endif %}</span></div>
+  <a class="btn {{ 'y' if cert.status in ('Renewal Due','Expired') else 'ghost' }}" href="{{ url_for('renewal.index') if cert.status in ('Renewal Due','Expired') else url_for('certs.index') }}">{{ 'Renew now' if cert.status in ('Renewal Due','Expired') else 'View certificate' }}</a>
+</section>
+{% endif %}
+
+<div class="grid2" style="margin-bottom:22px">
+  <section class="card">
+    <div class="kicker">Learning Progress</div>
+    <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:12px">
+      <span class="big">{{ done }}<span style="font-size:.45em;color:var(--mute)"> / {{ total }}</span></span>
+      <span class="mute">lessons completed</span>
+    </div>
+    <div class="meter" role="progressbar" aria-valuenow="{{ done }}" aria-valuemin="0" aria-valuemax="{{ total }}" aria-label="Lessons completed"><b style="width:{{ (done / total * 100) if total else 0 }}%"></b></div>
+    <p class="mute small" style="margin:12px 0 0">
+      {% if unlocked %}All lessons done. The basic quiz is unlocked.{% else %}Complete all {{ total }} lessons to unlock the basic quiz.{% endif %}
+    </p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Latest Quiz Result</div>
+    {% if latest %}
+      <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+        <span class="big">{{ latest.score|round|int }}%</span>{{ label_chip(latest.overall_label) }}
+      </div>
+      <p class="mute small" style="margin:8px 0 12px">{{ latest.correct }} of {{ latest.total }} correct · attempt {{ attempts|length }}</p>
+      <a href="{{ url_for('quiz.result', attempt_id=latest.attempt.id) }}">Open the full analysis</a>
+    {% else %}
+      <p style="margin:6px 0 14px">No quiz taken yet.</p>
+      {% if unlocked %}<a class="btn" href="{{ url_for('quiz.start') }}">Take the basic quiz</a>
+      {% else %}<span class="chip">{{ icon('lock', 14) }} Locked until lessons are done</span>{% endif %}
+    {% endif %}
+  </section>
+</div>
+
+<h2 style="margin-bottom:14px">Basic Topics</h2>
+<div class="grid4">
+  {% for r in rows %}
+  {% set topic_score = latest.topics | selectattr('topic.id', 'equalto', r.topic.id) | first if latest else None %}
+  <a class="tcard{{ ' done' if r.done }}" href="{{ url_for('learning.lesson', slug=r.topic.slug) }}">
+    <div class="ic">{{ icon(r.topic.slug, 24) }}</div>
+    <h3>{{ r.topic.name }}</h3>
+    <p>{{ r.topic.summary }}</p>
+    <div class="foot2">
+      {% if r.done %}<span class="chip g">Completed</span>{% else %}<span class="chip b">{{ 'Start here' if loop.index0 == done else 'Not started' }}</span>{% endif %}
+      {% if topic_score %}<span class="small num" title="Latest quiz score for this topic">{{ topic_score.pct|round|int }}% · {{ topic_score.label }}</span>{% endif %}
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

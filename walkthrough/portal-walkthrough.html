@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal Walkthrough Video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, friendly but serious about safety
+   IDEA road-safety signage for the internet: yellow warning signs, stop red, go green
+   PICTURE a playable "video" of the whole site, screen by screen, inside a browser window
+   COLOUR outer page white/near-black; site uses signal yellow #ffcf2e, ink #15161b, go green #15a35f, stop red #e23b3b
+   TYPE Archivo 800 display + Atkinson Hyperlegible text (readable for everyone)
+   LAYOUT player full width on top, captions under it, chapter cards with design notes below; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1013);--ink:light-dark(#15161b,#f2f2f4);--mute:light-dark(#5b5d66,#a6a8b1);--line:light-dark(#e3e3e8,#2a2c33);--card:light-dark(#f5f5f7,#191a1f);--y:#ffcf2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1340px;margin:0 auto}
+h1{font:800 clamp(30px,4vw,46px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.lede{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.stage{position:relative;aspect-ratio:16/9;background:#0d0e12;border-radius:16px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.world{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;font-family:"Atkinson Hyperlegible",sans-serif;color:#15161b}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
+.pb{width:48px;height:48px;border-radius:50%;border:0;background:var(--y);color:#15161b;cursor:pointer;display:grid;place-items:center;flex:none}
+.pb:focus-visible,.chap:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+.track{position:relative;flex:1 1 260px;height:44px;display:flex;align-items:center}
+.track input{width:100%;accent-color:#e0a800;height:44px;margin:0;cursor:pointer}
+.ticks{position:absolute;left:0;right:0;top:4px;height:6px;pointer-events:none}
+.ticks i{position:absolute;top:0;width:2px;height:6px;background:var(--mute);opacity:.6}
+.time{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.cap{min-height:3.2em;margin-top:8px;font-size:18px;line-height:1.45}
+.cap b{font-family:Archivo,sans-serif;display:block;font-size:13px;color:var(--mute);font-weight:700}
+.chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:22px}
+.chap{all:unset;cursor:pointer;background:var(--card);border-radius:12px;padding:14px 16px;border:2px solid transparent;display:block}
+.chap.on{border-color:#e0a800}
+.chap strong{font:700 17px/1.2 Archivo,sans-serif;display:block;margin-bottom:4px}
+.chap span{color:var(--mute);font-size:14.5px;line-height:1.45;display:block}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+/* ===== inside the video world (fixed palette) ===== */
+.win{position:absolute;left:24px;top:24px;width:1232px;height:672px;background:#fff;border-radius:12px;overflow:hidden}
+.bar{height:40px;background:#eceef1;display:flex;align-items:center;gap:8px;padding:0 14px}
+.bar i{width:12px;height:12px;border-radius:50%;background:#d0d3d9}
+.url{margin-left:18px;background:#fff;border-radius:7px;padding:4px 14px;font-size:14px;color:#555;width:520px}
+.sc{position:absolute;left:0;top:40px;width:1232px;height:632px;display:none;overflow:hidden}
+.D{font-family:Archivo,sans-serif}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#15161b;color:#fff;font:700 16px Archivo,sans-serif;padding:12px 22px;border-radius:10px;transition:transform .12s}
+.btn.y{background:#ffcf2e;color:#15161b}.btn.g{background:#15a35f}.btn.gh{background:transparent;color:#15161b;border:2px solid #15161b;padding:10px 18px}
+.btn.lock{background:#c9ccd3;color:#5d6068}
+.press{transform:scale(.94)}
+.chip{display:inline-block;font:700 12.5px Archivo,sans-serif;padding:4px 10px;border-radius:99px;background:#eceef1;color:#444}
+.chip.g{background:#d8f3e4;color:#0d7a45}.chip.r{background:#fde0e0;color:#b32222}.chip.y{background:#fff1bf;color:#8a6500}.chip.b{background:#dfe8ff;color:#2446a8}
+.side{position:absolute;left:0;top:0;bottom:0;width:210px;background:#15161b;color:#cfd1d6;padding:22px 16px;font-size:15px}
+.side .lg{color:#fff;margin-bottom:26px}
+.side div.it{padding:10px 12px;border-radius:8px;margin-bottom:4px}.side div.it.on{background:#2a2c33;color:#ffcf2e}
+.main{position:absolute;left:210px;top:0;right:0;bottom:0;padding:26px 32px;background:#f6f6f8}
+.panel{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px Archivo,sans-serif}
+.cursor{position:absolute;left:0;top:0;width:26px;height:26px;pointer-events:none;z-index:20;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.ring{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #ffcf2e;z-index:19;opacity:0;pointer-events:none}
+.field{border:2px solid #d6d8de;border-radius:10px;padding:11px 14px;font-size:16px;height:48px;margin:6px 0 14px;color:#15161b;background:#fff}
+.field.f{border-color:#15161b;box-shadow:0 0 0 3px #ffe48a}
+label.l{font:700 14px Archivo,sans-serif;color:#33353c}
+.opt{border:2px solid #d6d8de;border-radius:12px;padding:15px 18px;font-size:17px;margin-bottom:12px;display:flex;gap:14px;align-items:center;background:#fff}
+.opt em{font:800 15px Archivo,sans-serif;font-style:normal;width:30px;height:30px;border-radius:50%;background:#eceef1;display:grid;place-items:center;flex:none}
+.opt.bad{border-color:#e23b3b;background:#fff3f3}.opt.bad em{background:#e23b3b;color:#fff}
+.opt.ok{border-color:#15a35f;background:#effaf4}.opt.ok em{background:#15a35f;color:#fff}
+.meter{height:12px;border-radius:99px;background:#e6e7eb;position:relative;overflow:visible}
+.meter b{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#15a35f}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Your cyber safety portal, as a video</h1>
+  <p class="lede">A 1&#8209;minute 40&#8209;second walkthrough of every screen: sign up, watch a topic video, pass the quiz (or rewatch), try a scam simulation, earn the certificate, get the renewal reminder six months later, and the admin view.</p>
+
+  <div class="stage" id="stage">
+    <div class="world" id="world">
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><div class="url" id="url">cybersafe.local</div></div>
+
+        <!-- 1 HOME -->
+        <section class="sc" id="s-home">
+          <div style="display:flex;align-items:center;gap:30px;padding:20px 48px;font-size:16px" id="h-nav">
+            <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 2 27 7v8c0 7-5 11-12 13C8 26 3 22 3 15V7z" fill="#ffcf2e" stroke="#15161b" stroke-width="2.5"/><path d="m10 15 4 4 7-8" fill="none" stroke="#15161b" stroke-width="3"/></svg>CyberSafe Portal</div>
+            <span style="margin-left:auto">Topics</span><span>Simulation</span><span>Certificates</span>
+            <span class="btn gh">Log in</span><span class="btn">Register</span>
+          </div>
+          <div style="position:absolute;left:0;right:0;top:86px;height:400px;background:#ffcf2e"></div>
+          <div style="position:absolute;left:64px;top:130px;width:560px">
+            <h2 class="D" id="h-h1" style="font-size:64px;line-height:1;letter-spacing:-.025em;margin:0 0 20px;font-weight:900">Spot the scam before it spots you.</h2>
+            <p id="h-sub" style="font-size:20px;line-height:1.45;margin:0 0 26px;max-width:500px">Short videos, quick quizzes and real-life scam simulations. Earn a certificate that stays up to date.</p>
+            <span class="btn" id="h-cta" style="font-size:18px;padding:15px 28px">Start learning free &rarr;</span>
+          </div>
+          <svg id="h-art" style="position:absolute;left:690px;top:100px" width="480" height="380" viewBox="0 0 480 380">
+            <polygon points="240,18 462,362 18,362" fill="#15161b"/><polygon points="240,58 424,340 56,340" fill="#ffcf2e"/>
+            <rect x="150" y="190" width="180" height="120" rx="10" fill="#fff" stroke="#15161b" stroke-width="6"/>
+            <path d="M150 196 240 262 330 196" fill="none" stroke="#15161b" stroke-width="6"/>
+            <g id="h-hook"><line x1="300" y1="40" x2="300" y2="160" stroke="#15161b" stroke-width="4"/><path d="M300 160v24a18 18 0 0 1-36 0v-8" fill="none" stroke="#e23b3b" stroke-width="8" stroke-linecap="round"/></g>
+          </svg>
+          <div style="position:absolute;left:64px;right:64px;top:510px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+            <div class="hs panel" style="padding:18px"><b class="D" style="font-size:19px">1. Watch</b><div style="color:#555">2&ndash;3 min video per topic</div></div>
+            <div class="hs panel" style="padding:18px"><b class="D" style="font-size:19px">2. Quiz</b><div style="color:#555">Score above 60% to pass</div></div>
+            <div class="hs panel" style="padding:18px"><b class="D" style="font-size:19px">3. Simulate</b><div style="color:#555">Real-life scam scenarios</div></div>
+            <div class="hs panel" style="padding:18px"><b class="D" style="font-size:19px">4. Certify</b><div style="color:#555">Renew every 6 months</div></div>
+          </div>
+        </section>
+
+        <!-- 2 REGISTER -->
+        <section class="sc" id="s-reg">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:520px;background:#ffcf2e;padding:70px 56px">
+            <div class="logo" style="margin-bottom:60px">CyberSafe Portal</div>
+            <h2 class="D" style="font-size:48px;line-height:1.02;margin:0 0 24px;font-weight:900;letter-spacing:-.02em">Join in 30 seconds.</h2>
+            <p style="font-size:19px;margin:0 0 10px">&#10003;&nbsp; 8 topics, basic to advanced</p>
+            <p style="font-size:19px;margin:0 0 10px">&#10003;&nbsp; Progress saved automatically</p>
+            <p style="font-size:19px;margin:0">&#10003;&nbsp; Free certificate when you pass</p>
+          </div>
+          <div id="r-card" style="position:absolute;left:640px;top:44px;width:470px">
+            <h3 class="D" style="font-size:30px;margin:0 0 18px">Create your account</h3>
+            <label class="l">Full name</label><div class="field" id="f-name"></div>
+            <label class="l">Email address</label><div class="field" id="f-email"></div>
+            <label class="l">Password</label><div class="field" id="f-pw"></div>
+            <div class="meter" style="height:6px;margin:-8px 0 14px"><b id="f-str" style="width:0"></b></div>
+            <label class="l">Confirm password</label><div class="field" id="f-pw2"></div>
+            <span class="btn" id="r-btn" style="width:100%;justify-content:center">Register</span>
+            <div style="text-align:center;margin-top:12px;color:#555">Already have an account? <u>Log in</u></div>
+          </div>
+          <div id="r-toast" style="position:absolute;right:40px;top:24px;background:#15a35f;color:#fff;padding:14px 20px;border-radius:10px;font:700 17px Archivo,sans-serif;opacity:0">Account created. Welcome, Asha!</div>
+        </section>
+
+        <!-- 3 DASHBOARD -->
+        <section class="sc" id="s-dash">
+          <div class="side"><div class="logo lg">CyberSafe</div><div class="it on">Dashboard</div><div class="it">Topics</div><div class="it">Recommendations</div><div class="it">Simulation</div><div class="it">Certificates</div></div>
+          <div class="main">
+            <h3 class="D" style="font-size:32px;margin:0">Hi Asha, let&rsquo;s get started</h3>
+            <div style="display:flex;align-items:center;gap:16px;margin:14px 0 22px"><div class="meter" style="width:420px"><b id="d-prog" style="width:0"></b></div><span id="d-txt" style="color:#444">0 of 8 topics passed</span></div>
+            <div class="D" style="font-weight:700;margin-bottom:10px">Basic topics</div>
+            <div class="dg" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px" id="d-basic"></div>
+            <div class="D" style="font-weight:700;margin-bottom:10px">Advanced topics <span class="chip" style="margin-left:6px">Unlocks after basics</span></div>
+            <div class="dg" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px" id="d-adv"></div>
+          </div>
+        </section>
+
+        <!-- 4 VIDEO -->
+        <section class="sc" id="s-vid">
+          <div style="padding:22px 36px 0" class="D"><span style="color:#777">Topics / Basic /</span> <b>Phishing awareness</b></div>
+          <div style="position:absolute;left:36px;top:62px;width:760px">
+            <div style="height:428px;background:#15161b;border-radius:14px;position:relative;overflow:hidden">
+              <svg width="760" height="428" viewBox="0 0 760 428">
+                <rect width="760" height="428" fill="#1f2937"/>
+                <circle cx="620" cy="80" r="140" fill="#ffcf2e" opacity=".12"/>
+                <g id="v-env"><rect x="250" y="120" width="260" height="170" rx="14" fill="#fff"/><path d="M250 130 380 222 510 130" fill="none" stroke="#15161b" stroke-width="7"/>
+                <rect x="276" y="240" width="96" height="18" rx="5" fill="#e23b3b"/></g>
+                <g id="v-flag" opacity="0"><rect x="520" y="140" width="190" height="44" rx="22" fill="#e23b3b"/><text x="615" y="169" fill="#fff" font-family="Archivo" font-weight="800" font-size="18" text-anchor="middle">Red flag: urgency</text></g>
+              </svg>
+              <div id="v-cc" style="position:absolute;left:0;right:0;bottom:50px;text-align:center;color:#fff;font-size:19px"><span style="background:rgba(0,0,0,.65);padding:4px 10px;border-radius:6px" id="v-cct">Phishing messages pretend to be someone you trust.</span></div>
+              <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;color:#fff;font-size:14px">
+                <span>&#9654;</span>
+                <div id="v-bar" style="flex:1;height:8px;background:#4b5563;border-radius:99px;position:relative">
+                  <b id="v-fill" style="position:absolute;left:0;top:0;bottom:0;background:#ffcf2e;border-radius:99px;width:0"></b>
+                  <i style="position:absolute;left:85%;top:-6px;width:3px;height:20px;background:#15a35f"></i>
+                  <i id="v-ghost" style="position:absolute;left:70%;top:-5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;opacity:0"></i>
+                </div>
+                <span id="v-time" style="font-variant-numeric:tabular-nums">0:00 / 2:40</span><span>CC</span><span>1x</span>
+              </div>
+              <div id="v-tip" style="position:absolute;left:420px;bottom:46px;background:#e23b3b;color:#fff;padding:8px 12px;border-radius:8px;font:700 15px Archivo,sans-serif;opacity:0">Skipping ahead doesn&rsquo;t count</div>
+            </div>
+            <p style="margin:14px 0 0;color:#444">Learn to recognise fake emails, texts and calls that try to steal passwords or money.</p>
+          </div>
+          <div class="panel" style="position:absolute;left:822px;top:62px;width:374px;padding:24px">
+            <div class="D" style="font-weight:700;color:#555">You&rsquo;ve watched</div>
+            <div class="D" id="v-pct" style="font-size:72px;font-weight:900;line-height:1;margin:6px 0 14px;font-variant-numeric:tabular-nums">0%</div>
+            <div class="meter"><b id="v-m" style="width:0"></b><i style="position:absolute;left:85%;top:-6px;width:3px;height:24px;background:#15161b"></i></div>
+            <div style="display:flex;justify-content:space-between;font-size:13.5px;color:#666;margin:8px 0 22px"><span>0%</span><span style="margin-left:auto;margin-right:6%">85% unlocks quiz</span></div>
+            <span class="btn lock" id="v-quiz" style="width:100%;justify-content:center">&#128274;&#xFE0E; Quiz locked</span>
+            <div class="D" style="font-weight:700;margin:24px 0 8px">Key tips</div>
+            <div style="font-size:15.5px;line-height:1.7;color:#333">&bull; Check the sender&rsquo;s real address<br>&bull; Never click links in urgent messages<br>&bull; Go to the official app or website<br>&bull; Report suspicious emails</div>
+          </div>
+        </section>
+
+        <!-- 5 QUIZ -->
+        <section class="sc" id="s-quiz">
+          <div style="position:absolute;left:0;right:0;top:0;height:8px;background:#e6e7eb"><b id="q-top" style="display:block;height:8px;background:#ffcf2e;width:60%"></b></div>
+          <div style="position:absolute;left:80px;top:46px;width:640px">
+            <div class="D" id="q-count" style="color:#666;font-weight:700">Phishing quiz &middot; Question 3 of 5</div>
+            <h3 class="D" style="font-size:28px;line-height:1.2;margin:10px 0 24px">You get an email asking you to click a link to &ldquo;unlock&rdquo; your bank account. What should you do?</h3>
+            <div class="opt" id="o-a"><em>A</em>Click the link right away</div>
+            <div class="opt" id="o-b"><em>B</em>Check through the bank&rsquo;s official app or website</div>
+            <div class="opt" id="o-c"><em>C</em>Forward it to friends to ask</div>
+            <div class="opt" id="o-d"><em>D</em>Reply with your password</div>
+          </div>
+          <div class="panel" id="q-fail" style="position:absolute;left:780px;top:46px;width:380px;padding:26px;opacity:0">
+            <span class="chip r">Not passed</span>
+            <div class="D" style="font-size:80px;font-weight:900;line-height:1;margin:12px 0 4px;color:#e23b3b">40%</div>
+            <div style="color:#444;margin-bottom:18px">You need <b>above 60%</b> to pass this topic.</div>
+            <div style="font-size:15px;color:#444;margin-bottom:6px">Watch progress</div>
+            <div class="meter"><b id="q-reset" style="width:85%;background:#e23b3b"></b></div>
+            <div id="q-rtxt" style="font-size:14px;color:#666;margin:6px 0 20px">85%</div>
+            <span class="btn y" id="q-rewatch" style="width:100%;justify-content:center">Rewatch video</span>
+          </div>
+          <div class="panel" id="q-pass" style="position:absolute;left:780px;top:46px;width:380px;padding:26px;opacity:0">
+            <span class="chip g">Topic passed</span>
+            <div class="D" style="font-size:80px;font-weight:900;line-height:1;margin:12px 0 4px;color:#15a35f">80%</div>
+            <div style="color:#444;margin-bottom:18px">Nice work. Phishing is done.</div>
+            <svg width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="42" fill="#15a35f"/><path d="m25 46 13 13 27-28" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>
+            <span class="btn" style="width:100%;justify-content:center;margin-top:16px">Next topic: Password safety</span>
+          </div>
+          <div id="q-over" style="position:absolute;inset:0;background:#15161b;color:#fff;display:grid;place-items:center;opacity:0">
+            <div style="text-align:center"><div class="D" style="font-size:46px;font-weight:900">After rewatching to 85%&hellip;</div><div style="font-size:20px;color:#cfd1d6;margin-top:10px">the quiz unlocks again with fresh questions</div></div>
+          </div>
+        </section>
+
+        <!-- 6 RECOMMENDATIONS -->
+        <section class="sc" id="s-rec">
+          <div class="side"><div class="logo lg">CyberSafe</div><div class="it">Dashboard</div><div class="it">Topics</div><div class="it on">Recommendations</div><div class="it">Simulation</div><div class="it">Certificates</div></div>
+          <div class="main">
+            <h3 class="D" style="font-size:32px;margin:0 0 4px">Your strengths and weak spots</h3>
+            <div style="color:#555;margin-bottom:20px">Worked out from your quiz scores, attempts and time taken.</div>
+            <div style="display:grid;grid-template-columns:560px 1fr;gap:24px">
+              <div class="panel" style="padding:22px" id="r-rows"></div>
+              <div>
+                <div class="D" style="font-weight:700;margin-bottom:10px">Recommended for you</div>
+                <div class="panel rv" id="rv-1" style="display:flex;gap:14px;padding:12px;margin-bottom:12px"><div style="width:130px;height:76px;border-radius:8px;background:#1f2937;display:grid;place-items:center;color:#ffcf2e;font-size:26px;flex:none">&#9654;</div><div><b class="D">Online privacy</b><div style="font-size:14px;color:#666">Rewatch &middot; 2:55</div><span class="chip r" style="margin-top:6px">Weak</span></div></div>
+                <div class="panel rv" style="display:flex;gap:14px;padding:12px;margin-bottom:12px"><div style="width:130px;height:76px;border-radius:8px;background:#1f2937;display:grid;place-items:center;color:#ffcf2e;font-size:26px;flex:none">&#9654;</div><div><b class="D">Safe browsing</b><div style="font-size:14px;color:#666">Extra video &middot; 2:20</div><span class="chip y" style="margin-top:6px">Developing</span></div></div>
+                <div class="panel rv" style="padding:14px;font-size:15px;color:#444">Strong topics need no extra videos.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7 SIMULATION -->
+        <section class="sc" id="s-sim">
+          <div style="position:absolute;inset:0;background:#15161b"></div>
+          <div id="p-phone" style="position:absolute;left:110px;top:30px;width:300px;height:580px;border-radius:40px;background:#000;padding:14px">
+            <div style="background:#f2f2f7;border-radius:28px;height:100%;padding:44px 16px 16px;position:relative">
+              <div style="text-align:center;font:700 15px Archivo,sans-serif;margin-bottom:4px">BANK-ALERT</div>
+              <div style="text-align:center;font-size:12px;color:#888;margin-bottom:18px">Text message &middot; Today 9:41</div>
+              <div id="p-sms" style="background:#e5e5ea;border-radius:18px;padding:12px 14px;font-size:15.5px;line-height:1.45">Your bank account will be <span id="p-u1">suspended today</span>. Verify now: <span id="p-u2" style="color:#2446a8">bank-secure-verify.example</span></div>
+              <div id="p-f1" class="chip r" style="position:absolute;right:10px;top:170px;opacity:0">Urgency</div>
+              <div id="p-f2" class="chip r" style="position:absolute;left:18px;top:238px;opacity:0">Fake-looking link</div>
+            </div>
+          </div>
+          <div style="position:absolute;left:480px;top:40px;width:680px;color:#fff">
+            <div class="D" style="color:#ffcf2e;font-weight:700">Simulation &middot; Scenario 3 of 5</div>
+            <h3 class="D" style="font-size:34px;line-height:1.1;margin:8px 0 22px">You get this text. What would you do?</h3>
+            <div class="opt so" style="color:#15161b"><em>A</em>Tap the link right away</div>
+            <div class="opt so" style="color:#15161b"><em>B</em>Enter your bank details to be safe</div>
+            <div class="opt so" id="s-c" style="color:#15161b"><em>C</em>Open the official bank app or call the bank</div>
+            <div class="opt so" style="color:#15161b"><em>D</em>Share the message with friends</div>
+            <div id="s-exp" style="opacity:0;background:#1f3b2c;border-radius:12px;padding:14px 18px;font-size:16.5px;line-height:1.5"><b style="color:#5ee39b">Correct.</b> Banks never ask you to verify through a text link. Pressure to act &ldquo;today&rdquo; and an unfamiliar web address are classic red flags.</div>
+            <div id="s-score" style="opacity:0;margin-top:16px;display:flex;align-items:center;gap:14px"><span class="D" style="font-weight:700">Simulation score</span><div class="meter" style="width:260px;background:#33353c"><b style="width:80%"></b></div><b class="D">80% &middot; passed</b></div>
+          </div>
+        </section>
+
+        <!-- 8 CERTIFICATE -->
+        <section class="sc" id="s-cert">
+          <div style="position:absolute;inset:0;background:#f1f2f4"></div>
+          <div id="c-doc" style="position:absolute;left:186px;top:34px;width:860px;height:500px;background:#fff;border:14px solid #15161b;padding:34px 50px;box-shadow:0 10px 30px rgba(0,0,0,.12)">
+            <div style="position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(-45deg,#ffcf2e 0 18px,#15161b 18px 36px)"></div>
+            <div class="logo" style="justify-content:center;margin-top:12px">CyberSafe Portal</div>
+            <div class="D" style="text-align:center;font-size:20px;color:#666;margin-top:22px">Certificate of completion</div>
+            <div class="D" style="text-align:center;font-size:52px;font-weight:900;letter-spacing:-.02em;margin:8px 0">Asha Kumar</div>
+            <div style="text-align:center;font-size:18px;color:#333">has completed <b>Cyber Safety Awareness</b>: 8 topics and the real-world scam simulation</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:40px;text-align:center">
+              <div><div style="color:#777;font-size:14px">Certificate ID</div><b class="D">CSC-2026-0001</b></div>
+              <div><div style="color:#777;font-size:14px">Issued</div><b class="D">7 Dec 2026</b></div>
+              <div><div style="color:#777;font-size:14px">Valid until</div><b class="D">7 Jun 2027</b></div>
+              <div><div style="color:#777;font-size:14px">Final score</div><b class="D">84%</b></div>
+            </div>
+            <svg id="c-stamp" style="position:absolute;right:46px;bottom:30px" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#ffcf2e" stroke="#15161b" stroke-width="5"/><circle cx="60" cy="60" r="42" fill="none" stroke="#15161b" stroke-width="2" stroke-dasharray="4 4"/><text x="60" y="56" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="17">VERIFIED</text><text x="60" y="76" text-anchor="middle" font-family="Archivo" font-size="12">6-month validity</text></svg>
+          </div>
+          <div style="position:absolute;left:186px;top:560px;display:flex;gap:14px"><span class="btn y" id="ct-dl">Download PDF</span><span class="btn gh">View in My Certificates</span></div>
+        </section>
+
+        <!-- 9 RENEWAL -->
+        <section class="sc" id="s-ren">
+          <div id="n-later" style="position:absolute;inset:0;background:#ffcf2e;display:grid;place-items:center;z-index:2">
+            <div style="text-align:center"><div class="D" style="font-size:24px;font-weight:700">Six months later</div>
+            <div class="D" id="n-date" style="font-size:96px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums">7 Dec 2026</div></div>
+          </div>
+          <div style="position:absolute;left:36px;top:30px;width:640px" class="panel">
+            <div style="padding:14px 20px;border-bottom:1px solid #eee;color:#666;font-size:14px">Inbox &middot; asha.kumar@example.com</div>
+            <div style="padding:24px 28px">
+              <div class="D" style="font-size:24px;font-weight:800;line-height:1.2">Your Cyber Safety Certificate expires in 30 days</div>
+              <div style="color:#777;font-size:14px;margin:6px 0 18px">From CyberSafe Portal &middot; 8 May 2027</div>
+              <p style="margin:0 0 12px;line-height:1.6">Hi Asha,</p>
+              <p style="margin:0 0 12px;line-height:1.6">Your certificate CSC-2026-0001 is due for renewal on <b>7 Jun 2027</b>. Scams change fast, so we&rsquo;ve added new videos on deepfake voice calls, new phishing tricks and payment scams.</p>
+              <p style="margin:0 0 20px;line-height:1.6">Watch them, pass the renewal quiz and simulation, and you&rsquo;ll get a new certificate valid for another six months.</p>
+              <span class="btn y" id="e-renew">Start renewal</span>
+            </div>
+          </div>
+          <div class="panel" style="position:absolute;left:706px;top:30px;width:490px;padding:24px">
+            <div class="D" style="font-weight:700;margin-bottom:6px">My Certificates</div>
+            <div style="display:flex;justify-content:space-between;align-items:center"><b class="D" style="font-size:20px">Cyber Safety Awareness</b><span class="chip y" id="n-chip">Renewal due soon</span></div>
+            <div style="color:#666;font-size:14.5px;margin:4px 0 26px">CSC-2026-0001 &middot; issued 7 Dec 2026</div>
+            <div style="position:relative;height:84px">
+              <div style="position:absolute;left:10px;right:10px;top:12px;height:4px;background:#e6e7eb"></div>
+              <div id="n-line" style="position:absolute;left:10px;top:12px;height:4px;background:#15161b;width:0"></div>
+              <div id="n-dots"></div>
+            </div>
+            <div style="background:#f6f6f8;border-radius:10px;padding:14px;font-size:15px;color:#444;margin-top:8px">Reminders go out 30 days before, 7 days before and on the expiry date. If you don&rsquo;t renew, the certificate shows as <b>Expired</b>.</div>
+          </div>
+        </section>
+
+        <!-- 10 ADMIN -->
+        <section class="sc" id="s-adm">
+          <div class="side"><div class="logo lg">Admin</div><div class="it on">Overview</div><div class="it">Users</div><div class="it">Topics &amp; videos</div><div class="it">Questions</div><div class="it">Simulations</div><div class="it">Certificates</div><div class="it">Email log</div></div>
+          <div class="main">
+            <h3 class="D" style="font-size:32px;margin:0 0 16px">Admin overview</h3>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px" id="a-tiles"></div>
+            <div style="display:flex;gap:8px;margin-bottom:12px"><span class="chip b" id="a-tab1">Learners</span><span class="chip" id="a-tab2">Renewals due</span><span class="chip">Videos</span></div>
+            <div class="panel" style="padding:6px 18px"><table style="width:100%;border-collapse:collapse;font-size:15px" id="a-tbl"></table></div>
+          </div>
+        </section>
+
+        <svg class="cursor" id="cur" viewBox="0 0 26 26"><path d="M3 2 21 13l-8 2 4 8-3 1.5-4-8-6 5z" fill="#fff" stroke="#15161b" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <div class="ring" id="ring"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ctrl">
+    <button class="pb" id="play" aria-label="Play"><svg id="pi" width="20" height="20" viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg></button>
+    <div class="track"><div class="ticks" id="ticks"></div><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"></div>
+    <span class="time" id="time">0:00 / 1:42</span>
+  </div>
+  <div class="cap" id="cap"><b id="capt">Home page</b><span id="capx"></span></div>
+
+  <div class="chaps" id="chaps"></div>
+  <p class="note">Sample screens for visual ideas. Names, dates, scores and admin numbers are made up. Press space to play or pause.</p>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ez=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2;
+const P=(t,a,b)=>ez(cl((t-a)/(b-a)));
+const sh=(el,v,dy=14)=>{if(!el)return;el.style.opacity=v;el.style.transform=`translateY(${(1-v)*dy}px)`};
+const ty=(el,s,t,a,cps=16)=>{el.textContent=s.slice(0,Math.max(0,Math.floor((t-a)*cps)))};
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+
+/* static content */
+const basic=[['Phishing','Not started','',0],['Password safety','Locked','',0],['Online privacy','Locked','',0],['Safe browsing','Locked','',0]];
+const adv=['QR-code scams','Ransomware','Social engineering','Identity theft'];
+const card=(n,i,id)=>`<div class="panel dc" ${id?`id="${id}"`:''} style="padding:16px;height:118px;position:relative"><div style="width:34px;height:34px;border-radius:9px;background:${i===0?'#ffcf2e':'#eceef1'};display:grid;place-items:center;font:800 16px Archivo">${n[0]}</div><b class="D" style="display:block;margin:10px 0 6px;font-size:16.5px">${n}</b><span class="chip ${i===0?'b':''}">${i===0?'Start here':'Locked'}</span></div>`;
+$('#d-basic').innerHTML=basic.map((b,i)=>card(b[0],i,i===0?'c-phish':'')).join('');
+$('#d-adv').innerHTML=adv.map(n=>card(n,1)).join('');
+const rows=[['Phishing',80,'Strong','g'],['Password safety',92,'Strong','g'],['Online privacy',45,'Weak','r'],['Safe browsing',68,'Developing','y']];
+$('#r-rows').innerHTML=rows.map(r=>`<div style="margin-bottom:20px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b class="D">${r[0]}</b><span><span style="font-variant-numeric:tabular-nums;margin-right:8px">${r[1]}%</span><span class="chip ${r[3]}">${r[2]}</span></span></div><div class="meter"><b class="rb" data-w="${r[1]}" style="width:0;background:${r[3]==='g'?'#15a35f':r[3]==='r'?'#e23b3b':'#e0a800'}"></b><i style="position:absolute;left:60%;top:-3px;width:2px;height:18px;background:#15161b;opacity:.4"></i><i style="position:absolute;left:80%;top:-3px;width:2px;height:18px;background:#15161b;opacity:.4"></i></div></div>`).join('')+`<div style="font-size:13.5px;color:#666">Lines at 60% and 80%: below 60 is weak, 60 to 79 developing, 80+ strong</div>`;
+const dots=[['Issued','7 Dec'],['30 days','8 May'],['7 days','31 May'],['Expiry','7 Jun']];
+$('#n-dots').innerHTML=dots.map((d,i)=>`<div class="nd" style="position:absolute;left:${i*33.3}%;top:0;width:110px;margin-left:${i===0?0:i===3?-100:-50}px;text-align:${i===0?'left':i===3?'right':'center'}"><i style="display:inline-block;width:28px;height:28px;border-radius:50%;background:#e6e7eb;border:4px solid #fff;box-shadow:0 0 0 2px #e6e7eb"></i><div style="font:700 14px Archivo">${d[0]}</div><div style="font-size:13px;color:#666">${d[1]}</div></div>`).join('');
+const tiles=[['Learners',248],['Certificates issued',131],['Renewals due',12],['Avg. watched',91,'%']];
+$('#a-tiles').innerHTML=tiles.map(t=>`<div class="panel" style="padding:16px"><div style="color:#666;font-size:14px">${t[0]}</div><div class="D at" data-v="${t[1]}" data-u="${t[2]||''}" style="font-size:40px;font-weight:900;font-variant-numeric:tabular-nums">0</div></div>`).join('');
+const users=[['Asha Kumar','8 / 8','94%','Renewal due','y'],['Rahul Menon','5 / 8','88%','In progress','b'],['Priya S.','8 / 8','97%','Certified','g'],['John Mathew','2 / 8','61%','Rewatch needed','r'],['Fatima Noor','8 / 8','90%','Certified','g']];
+$('#a-tbl').innerHTML=`<tr style="text-align:left;color:#666;font-size:13.5px"><th style="padding:10px 0">Learner</th><th>Topics passed</th><th>Avg. watched</th><th>Status</th></tr>`+users.map(u=>`<tr class="ar" style="border-top:1px solid #eee"><td style="padding:11px 0"><b>${u[0]}</b></td><td>${u[1]}</td><td>${u[2]}</td><td><span class="chip ${u[4]}">${u[3]}</span></td></tr>`).join('');
+
+/* scenes */
+const S=[
+{id:'home',t:'Home page',d:8,url:'cybersafe.local',note:'Yellow warning-sign hero, one clear "Start learning" button, and the 4-step path so visitors know what to expect.',
+ cap:[[0,'The home page uses road-sign yellow: a warning triangle with a phishing hook on an email.'],[3,'Four steps across the bottom explain the journey: watch, quiz, simulate, certify.'],[6,'One big button starts everything.']],
+ cur:[[0,[1100,660]],[3.5,[1100,660]],[6.2,'#h-cta'],[8,'#h-cta']],clk:[6.5],
+ r(t){sh($('#h-nav'),P(t,0,.6));sh($('#h-h1'),P(t,.3,1.1),24);sh($('#h-sub'),P(t,.7,1.5));sh($('#h-cta'),P(t,1,1.8));
+  $('#h-art').style.transform=`scale(${.85+.15*P(t,.4,1.6)})`;$('#h-art').style.opacity=P(t,.4,1.2);
+  $('#h-hook').style.transform=`translateY(${Math.sin(t*2.2)*8}px)`;
+  document.querySelectorAll('.hs').forEach((e,i)=>sh(e,P(t,1.8+i*.3,2.5+i*.3)));}},
+{id:'reg',t:'Register',d:9,url:'cybersafe.local/register',note:'Split screen: benefits on yellow, a calm one-column form. Password strength bar, inline confirmation toast.',
+ cap:[[0,'Registration asks for just four things: name, email, password and confirmation.'],[3.4,'A strength bar fills as the password is typed. Passwords are stored hashed, never as plain text.'],[6,'One click and the account is ready.']],
+ cur:[[0,[900,620]],[.8,'#f-name'],[2,'#f-email'],[3.4,'#f-pw'],[4.4,'#f-pw2'],[5.6,'#r-btn'],[9,'#r-btn']],clk:[.9,2.1,3.5,4.5,6],
+ r(t){sh($('#r-card'),P(t,0,.6));ty($('#f-name'),'Asha Kumar',t,1,14);ty($('#f-email'),'asha.kumar@example.com',t,2.2,22);
+  ty($('#f-pw'),'••••••••••',t,3.6,12);ty($('#f-pw2'),'••••••••••',t,4.6,14);
+  const s=cl((t-3.6)/.9);$('#f-str').style.width=s*100+'%';$('#f-str').style.background=s<.5?'#e23b3b':s<.85?'#e0a800':'#15a35f';
+  [['#f-name',.9,2.1],['#f-email',2.1,3.5],['#f-pw',3.5,4.5],['#f-pw2',4.5,6]].forEach(([k,a,b])=>$(k).classList.toggle('f',t>=a&&t<b));
+  $('#r-btn').classList.toggle('press',t>6&&t<6.3);sh($('#r-toast'),P(t,6.3,6.8),-14);}},
+{id:'dash',t:'Dashboard',d:7,url:'cybersafe.local/dashboard',note:'Dark sidebar, light working area. Topic cards show their state at a glance; advanced topics stay locked until basics are passed.',
+ cap:[[0,'The dashboard shows overall progress and every topic as a card.'],[3,'Topics unlock in order. Advanced topics open after the four basic ones are passed.'],[5.2,'Asha starts with Phishing.']],
+ cur:[[0,[760,520]],[4.4,[760,520]],[5.3,'#c-phish'],[7,'#c-phish']],clk:[5.6],
+ r(t){sh($('#s-dash .main h3'),P(t,0,.6));document.querySelectorAll('#s-dash .dc').forEach((e,i)=>sh(e,P(t,.5+i*.12,1.1+i*.12)));
+  const c=$('#c-phish');c.style.boxShadow=t>5.4?'0 0 0 3px #15161b':'';c.classList.toggle('press',t>5.6&&t<5.9);}},
+{id:'vid',t:'Topic video',d:12,url:'cybersafe.local/topics/phishing',note:'The video is the hero. A big "You\'ve watched" number and a meter with the 85% line make the rule obvious; the quiz button stays grey until then.',
+ cap:[[0,'Each topic has its own animated video, about two to three minutes long, with captions.'],[2.8,'Dragging ahead doesn\'t count. Only the parts actually played add to the watched percentage.'],[5,'The big number on the right climbs as Asha watches.'],[8.5,'At 85% the quiz button turns green and unlocks.']],
+ cur:[[0,[980,560]],[2.4,'#v-ghost'],[3.6,'#v-ghost'],[5.5,[1000,420]],[9.4,'#v-quiz'],[12,'#v-quiz']],clk:[2.6,10],
+ r(t){const f=cl((t-.5)/8.2)*.88;$('#v-fill').style.width=f*100+'%';$('#v-m').style.width=f*100+'%';$('#v-pct').textContent=Math.round(f*100)+'%';
+  $('#v-time').textContent=mmss(f*160)+' / 2:40';const g=t>2.6&&t<4.4;$('#v-ghost').style.opacity=g?1:0;sh($('#v-tip'),g?1:0,-8);
+  $('#v-env').style.transform=`translateY(${Math.sin(t*1.8)*6}px)`;$('#v-flag').setAttribute('opacity',P(t,5,5.6));
+  $('#v-cct').textContent=t<5?'Phishing messages pretend to be someone you trust.':t<8?'Watch for pressure to act fast: "today", "urgent", "final notice".':'When in doubt, open the official app yourself.';
+  const u=f>=.85,q=$('#v-quiz');q.className='btn '+(u?'g':'lock')+(t>10&&t<10.3?' press':'');q.innerHTML=u?'Take the quiz &rarr;':'&#128274;&#xFE0E; Quiz locked';}},
+{id:'quiz',t:'Quiz: fail, rewatch, pass',d:18,url:'cybersafe.local/topics/phishing/quiz',note:'Big friendly options with letter badges. Red/green feedback after answering. Failing resets watch progress, so the next step is always "Rewatch video".',
+ cap:[[0,'Quizzes use large multiple-choice cards. Answers are checked on the server, never shown in advance.'],[3,'A wrong answer turns red and the right one is shown in green.'],[4.5,'Score 40%: not above 60%, so the topic isn\'t passed and watch progress resets to zero.'],[8.4,'Asha rewatches the video to 85%, which unlocks a retake with fresh questions.'],[13,'This time 80%. The topic is passed and the next one unlocks.']],
+ cur:[[0,[1000,620]],[2.5,'#o-a'],[4.8,'#o-a'],[6.6,'#q-rewatch'],[8.4,'#q-rewatch'],[11.4,[1000,620]],[12.5,'#o-b'],[18,'#o-b']],clk:[3,7.2,13],
+ r(t){const B=t>=10.5,a=$('#o-a'),b=$('#o-b');
+  $('#q-count').textContent=(B?'Retake · ':'Phishing quiz · ')+'Question 3 of 5';
+  a.className='opt'+(!B&&t>=3?' bad':'');b.className='opt'+((!B&&t>=3.5)||(B&&t>=13)?' ok':'');
+  document.querySelectorAll('#s-quiz .opt').forEach((e,i)=>{if(B&&t<11.6)sh(e,P(t,10.6+i*.15,11.1+i*.15));else{e.style.opacity=1;e.style.transform=''}});
+  sh($('#q-fail'),B?0:P(t,4,4.6));const rr=P(t,5.4,6.6);$('#q-reset').style.width=(85-85*rr)+'%';$('#q-rtxt').textContent=Math.round(85-85*rr)+'%'+(rr>.98?' (rewatch to 85% to retake)':'');
+  $('#q-rewatch').classList.toggle('press',t>7.2&&t<7.5);sh($('#q-pass'),B?P(t,14,14.6):0);
+  $('#q-over').style.opacity=t<8.4?0:t<9?P(t,8.4,9):t<10.4?1:1-P(t,10.4,11);$('#q-top').style.width=(B&&t>13?80:60)+'%';}},
+{id:'rec',t:'Weak topics & videos',d:8,url:'cybersafe.local/recommendations',note:'Horizontal bars with 60% and 80% guide lines and coloured labels (weak / developing / strong). Recommended videos sit right beside them.',
+ cap:[[0,'After the quizzes, the system sorts each topic into weak, developing or strong.'],[2.6,'A small Decision Tree model makes the call from score, attempts and time taken.'],[5,'Weak and developing topics come with videos to rewatch.']],
+ cur:[[0,[1060,620]],[5,'#rv-1'],[8,'#rv-1']],clk:[6],
+ r(t){document.querySelectorAll('.rb').forEach((e,i)=>e.style.width=e.dataset.w*P(t,.5+i*.25,1.8+i*.25)+'%');
+  document.querySelectorAll('.rv').forEach((e,i)=>sh(e,P(t,2.4+i*.3,3+i*.3)));$('#rv-1').style.boxShadow=t>5.2?'0 0 0 3px #15161b':'';}},
+{id:'sim',t:'Scam simulation',d:12,url:'cybersafe.local/simulation',note:'A dark "test mode" screen so it feels different from lessons. A realistic phone shows a fictional scam text; red flags are pointed out after answering.',
+ cap:[[0,'The simulation is a test only, no lesson. It shows realistic but fictional scams.'],[2,'Here: a text saying the bank account will be suspended today.'],[5.5,'Asha picks the safe choice. The red flags are then highlighted on the message.'],[9,'Five scenarios in all. Above 60% passes.']],
+ cur:[[0,[1100,640]],[4.6,'#s-c'],[12,'#s-c']],clk:[5.5],
+ r(t){sh($('#p-phone'),P(t,0,.7),30);sh($('#p-sms'),P(t,.9,1.5));document.querySelectorAll('.so').forEach((e,i)=>{sh(e,P(t,1.6+i*.25,2.2+i*.25));e.classList.toggle('ok',e.id==='s-c'&&t>5.6)});
+  $('#s-c').classList.toggle('press',t>5.5&&t<5.8);const fl=t>6.4;['#p-u1','#p-u2'].forEach(k=>{$(k).style.background=fl?'#ffd5d5':'';$(k).style.boxShadow=fl?'0 0 0 2px #e23b3b':''});
+  sh($('#p-f1'),P(t,6.5,7));sh($('#p-f2'),P(t,6.8,7.3));sh($('#s-exp'),P(t,7,7.6));sh($('#s-score'),P(t,9,9.6));}},
+{id:'cert',t:'Certificate',d:9,url:'cybersafe.local/certificate',note:'Bold black frame with a yellow-and-black hazard stripe, a "Verified" seal and the expiry date shown as clearly as the issue date.',
+ cap:[[0,'All topics passed plus the simulation: the certificate is issued.'],[2,'It shows the certificate ID, issue date, final score and the valid-until date six months ahead.'],[6,'It downloads as a PDF.']],
+ cur:[[0,[1120,650]],[5.6,'#ct-dl'],[9,'#ct-dl']],clk:[6.4],
+ r(t){const d=$('#c-doc'),v=P(t,0,.9);d.style.opacity=v;d.style.transform=`scale(${.9+.1*v})`;
+  const s=P(t,1.8,2.3),st=$('#c-stamp');st.style.opacity=s;st.style.transform=`scale(${1.6-.6*s}) rotate(${-12*s}deg)`;$('#ct-dl').classList.toggle('press',t>6.4&&t<6.7);}},
+{id:'ren',t:'Renewal reminder',d:11,url:'mail.example.com/inbox',note:'A plain, friendly email with one yellow button. The My Certificates card shows a timeline of the reminders: 30 days, 7 days and expiry day.',
+ cap:[[0,'The certificate is valid for six months.'],[2.6,'30 days before expiry, an email invites Asha to renew, with new videos on the latest scams.'],[5.5,'My Certificates shows the timeline: reminders at 30 days, 7 days and on the expiry date.'],[8.4,'Renewal follows the same rule: watch 85%, then pass the quiz and simulation.']],
+ cur:[[0,[1120,650]],[3,[1120,650]],[8,'#e-renew'],[11,'#e-renew']],clk:[8.6],
+ r(t){const L=$('#n-later');L.style.opacity=t<2?1:1-P(t,2,2.6);L.style.display=t>2.6?'none':'grid';
+  const m=['7 Dec 2026','7 Jan 2027','7 Feb 2027','7 Mar 2027','7 Apr 2027','8 May 2027'];$('#n-date').textContent=m[Math.min(5,Math.floor(P(t,.3,1.8)*5.99))];
+  const k=P(t,4.8,6.2);$('#n-line').style.width=`calc(${k*33.3}% - ${k*10}px)`;
+  document.querySelectorAll('.nd i').forEach((e,i)=>{const on=(i===0&&t>4.8)||(i===1&&t>6.1);e.style.background=on?(i===1?'#ffcf2e':'#15161b'):'#e6e7eb';e.style.boxShadow=`0 0 0 2px ${on?'#15161b':'#e6e7eb'}`});
+  $('#e-renew').classList.toggle('press',t>8.6&&t<8.9);}},
+{id:'adm',t:'Admin dashboard',d:8,url:'cybersafe.local/admin',note:'Same dark sidebar as learners, but with management sections. Count-up figures, then a learner table with watch % and status chips.',
+ cap:[[0,'Admins see learners, certificates, renewals due and the average amount watched.'],[3,'They manage topics, videos, questions and simulations, and check every learner\'s progress.']],
+ cur:[[0,[940,640]],[3.8,'#a-tab2'],[8,[760,560]]],clk:[4.3],
+ r(t){document.querySelectorAll('.at').forEach((e,i)=>e.textContent=Math.round(e.dataset.v*P(t,.3+i*.15,1.8+i*.15))+e.dataset.u);
+  document.querySelectorAll('.ar').forEach((e,i)=>sh(e,P(t,1.6+i*.2,2.1+i*.2),8));const s=t>4.3;$('#a-tab1').className='chip'+(s?'':' b');$('#a-tab2').className='chip'+(s?' b':'');
+  document.querySelectorAll('.ar').forEach((e,i)=>{if(s&&t>4.5)e.style.opacity=(i===0)?1:.25});}}
+];
+let acc=0;S.forEach(s=>{s.s=acc;acc+=s.d});const TOT=acc;
+$('#time').textContent='0:00 / '+mmss(TOT);
+$('#ticks').innerHTML=S.map(s=>`<i style="left:${s.s/TOT*100}%"></i>`).join('');
+$('#chaps').innerHTML=S.map((s,i)=>`<button class="chap" data-i="${i}"><strong>${i+1}. ${s.t} <span style="display:inline;font:400 14px 'Atkinson Hyperlegible';color:var(--mute)">${mmss(s.s)}</span></strong><span>${s.note}</span></button>`).join('');
+
+const world=$('#world'),stage=$('#stage'),cur=$('#cur'),ring=$('#ring');let SC=1;
+const fit=()=>{SC=stage.clientWidth/1280;world.style.transform=`scale(${SC})`};
+const ro=new ResizeObserver(fit);ro.observe(stage);fit();
+const pos=g=>{if(Array.isArray(g))return g;const e=world.querySelector(g);if(!e)return[640,360];const r=e.getBoundingClientRect(),w=world.getBoundingClientRect();return[(r.left-w.left+r.width/2)/SC-24,(r.top-w.top+r.height*.55)/SC-24]};
+let T=0,playing=false,last=0,curIdx=-1;
+function render(){
+  let i=S.findIndex(s=>T<s.s+s.d);if(i<0)i=S.length-1;const s=S[i],t=T-s.s;
+  if(i!==curIdx){S.forEach((x,j)=>$('#s-'+x.id).style.display=j===i?'block':'none');$('#url').textContent=s.url;curIdx=i;
+    document.querySelectorAll('.chap').forEach((c,j)=>c.classList.toggle('on',j===i));$('#capt').textContent=`${i+1}. ${s.t}`;}
+  $('#s-'+s.id).style.opacity=P(t,0,.35);s.r(t);
+  let c='';for(const[k,x]of s.cap)if(t>=k)c=x;$('#capx').textContent=c;
+  const f=s.cur;let a=f[0],b=f[f.length-1];for(let j=0;j<f.length-1;j++)if(t>=f[j][0]&&t<f[j+1][0]){a=f[j];b=f[j+1];break}
+  const pa=pos(a[1]),pb=pos(b[1]),k=b[0]>a[0]?ez(cl((t-a[0])/(b[0]-a[0]))):1;
+  const x=pa[0]+(pb[0]-pa[0])*k,y=pa[1]+(pb[1]-pa[1])*k;cur.style.transform=`translate(${x}px,${y}px)`;
+  let ro2=0;for(const ck of s.clk)if(t>=ck&&t<ck+.5)ro2=1-(t-ck)/.5;ring.style.opacity=ro2;ring.style.left=x+'px';ring.style.top=y+'px';ring.style.transform=`scale(${1.4-ro2*.6})`;
+  $('#seek').value=Math.round(T/TOT*1000);$('#time').textContent=mmss(T)+' / '+mmss(TOT);
+}
+const icon=()=>{$('#pi').innerHTML=playing?'<rect x="4" y="3" width="4" height="14" fill="currentColor"/><rect x="12" y="3" width="4" height="14" fill="currentColor"/>':'<path d="M5 3l12 7-12 7z" fill="currentColor"/>';$('#play').setAttribute('aria-label',playing?'Pause':'Play')};
+function loop(ts){if(playing){T+=Math.min(.1,(ts-last)/1000);if(T>=TOT){T=TOT-.001;playing=false;icon()}render()}last=ts;requestAnimationFrame(loop)}
+const toggle=()=>{if(!playing&&T>=TOT-.01)T=0;playing=!playing;icon()};
+$('#play').addEventListener('click',toggle);
+$('#seek').addEventListener('input',e=>{T=e.target.value/1000*TOT;render()});
+$('#chaps').addEventListener('click',e=>{const b=e.target.closest('.chap');if(!b)return;T=S[+b.dataset.i].s+.01;render();if(!playing){playing=true;icon()}});
+stage.addEventListener('click',toggle);
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();toggle()}});
+document.fonts&&document.fonts.ready.then(render);
+T=2.2;render();T=0;render();
+requestAnimationFrame(t=>{last=t;loop(t)});
+const rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm){playing=true;icon()}
+}
+</script>
+</body>
+</html>

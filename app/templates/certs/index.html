@@ -1,0 +1,65 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}Certificates{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Certificates</h1>
+    <p class="mute">Certificates are valid for 6 months, because scams change quickly. We'll email you 30 days and 7 days before yours expires.</p>
+  </div>
+</div>
+
+{% if not current %}
+<div class="card empty">
+  {{ icon('award', 40) }}
+  <h2>No certificate yet</h2>
+  <p class="mute">Pass all eight topics and the scam simulation to earn your certificate.</p>
+  <a class="btn" href="{{ url_for('main.dashboard') }}">See your progress</a>
+</div>
+{% else %}
+{% set c = current.c %}
+<section class="certcard" style="margin-bottom:22px">
+  <div class="cc-l">
+    <div class="kicker" style="color:var(--ink)">{{ 'Renewed certificate' if c.kind == 'renewal' else 'Certificate of achievement' }}</div>
+    <h2 style="font-size:30px">{{ current_user.name }}</h2>
+    <p style="margin:6px 0 14px">Cyber Safety Awareness · {{ c.code }}</p>
+    <div class="ccstats">
+      <div><b class="num">{{ c.final_score|round|int }}%</b><span>Final score</span></div>
+      <div><b class="num">{{ c.issue_date.strftime('%d %b %Y') }}</b><span>Issued</span></div>
+      <div><b class="num">{{ c.expiry_date.strftime('%d %b %Y') }}</b><span>Valid until</span></div>
+    </div>
+  </div>
+  <div class="cc-r">
+    <span class="chip {{ current.css }}" style="font-size:15px;padding:6px 14px">{{ current.status }}</span>
+    <p class="small" style="margin:10px 0 16px">
+      {% if current.status == 'Active' %}{{ current.days }} days left
+      {% elif current.status == 'Renewal Due' %}Expires in {{ current.days }} day{{ 's' if current.days != 1 }}. Renew now to stay certified.
+      {% elif current.status == 'Expired' %}Expired {{ -current.days }} day{{ 's' if current.days != -1 }} ago. Renew to get a new certificate.{% endif %}
+    </p>
+    <a class="btn" href="{{ url_for('certs.pdf', code=c.code) }}" target="_blank" rel="noopener">{{ icon('download', 18) }} Download PDF</a>
+    {% if current.status in ('Renewal Due', 'Expired') %}<a class="btn y" style="margin-top:8px" href="{{ url_for('renewal.index') }}">{{ icon('refresh', 18) }} {{ 'Continue renewal' if renewal else 'Renew now' }}</a>{% endif %}
+    <a class="small" style="margin-top:10px" href="{{ url_for('certs.verify', code=c.code) }}" target="_blank" rel="noopener">Public verification page</a>
+  </div>
+</section>
+
+<h2 style="margin-bottom:12px">Certificate History</h2>
+<div class="card tbl">
+  <table>
+    <thead><tr><th>Number</th><th>Type</th><th>Issued</th><th>Valid until</th><th>Score</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td><b>{{ r.c.code }}</b></td>
+        <td>{{ 'Renewal' if r.c.kind == 'renewal' else 'Initial' }}</td>
+        <td class="num">{{ r.c.issue_date.strftime('%d %b %Y') }}</td>
+        <td class="num">{{ r.c.expiry_date.strftime('%d %b %Y') }}</td>
+        <td class="num">{{ r.c.final_score|round|int }}%</td>
+        <td><span class="chip {{ r.css }}">{{ r.status }}</span></td>
+        <td><a href="{{ url_for('certs.pdf', code=r.c.code) }}" target="_blank" rel="noopener">PDF</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

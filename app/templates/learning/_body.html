@@ -1,0 +1,57 @@
+{# Lesson sections with the worked example after section 2. Needs: sections, ex #}
+{% for s in sections %}
+  <h2>{{ s.h }}</h2>
+  {% if s.type == 'dodont' %}
+    <div class="dd">
+      <div class="do"><h3>Do</h3><ul>{% for x in s.do %}<li>{{ x }}</li>{% endfor %}</ul></div>
+      <div class="dont"><h3>Don't</h3><ul>{% for x in s.dont %}<li>{{ x }}</li>{% endfor %}</ul></div>
+    </div>
+  {% else %}
+    {% for p in s.p or [] %}<p>{{ p }}</p>{% endfor %}
+    {% if s.list %}<ul class="ticks">{% for x in s.list %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+  {% endif %}
+
+  {% if loop.index == 2 %}
+  <section class="example" aria-label="Worked example">
+    {% if ex.kind == 'email' %}
+      <div class="eh"><span>{{ ex.label or 'Example: spot the red flags' }}</span><span>{{ ex.note or 'Fictional message' }}</span></div>
+      <div class="eb mail">
+        <div class="meta">
+          <div><b>From:</b> <mark class="f">{{ ex.from }}<sup>!</sup></mark></div>
+          <div><b>Subject:</b> {{ ex.subject }}</div>
+        </div>
+        <div class="body">{% for seg in ex.body %}{% if seg.flag %}<mark class="f">{{ seg.t }}<sup>{{ seg.flag }}</sup></mark>{% else %}{{ seg.t }}{% endif %}{% endfor %}</div>
+        <ul class="flags">
+          <li><span>!</span>{{ ex.sender_flag }}</li>
+          {% for f in ex.flags %}<li><span>{{ loop.index }}</span>{{ f }}</li>{% endfor %}
+        </ul>
+      </div>
+    {% elif ex.kind == 'compare' %}
+      <div class="eh"><span>Example: how strong is each password?</span><span>Never use these exact examples</span></div>
+      <div class="eb tbl"><table>
+        <thead><tr><th>Password</th><th>Rating</th><th>Why</th></tr></thead>
+        <tbody>{% for r in ex.rows %}<tr><td><code>{{ r.value }}</code></td><td><span class="chip {{ r.css }}">{{ r.verdict }}</span></td><td>{{ r.why }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    {% elif ex.kind == 'settings' %}
+      <div class="eh"><span>Example: privacy settings check-up</span><span>Typical social media app</span></div>
+      <div class="eb tbl"><table>
+        <thead><tr><th>Setting</th><th>Risky</th><th>Safer</th></tr></thead>
+        <tbody>{% for r in ex.rows %}<tr><td><b>{{ r.setting }}</b></td><td><span class="chip r">{{ r.risky }}</span></td><td><span class="chip g">{{ r.safer }}</span></td></tr>{% endfor %}</tbody>
+      </table></div>
+    {% elif ex.kind == 'urls' %}
+      <div class="eh"><span>Example: real or fake web address?</span><span>Fake domains use .example</span></div>
+      <div class="eb tbl"><table>
+        <thead><tr><th>Address</th><th>Verdict</th><th>Why</th></tr></thead>
+        <tbody>{% for r in ex.rows %}<tr><td><code>{{ r.url }}</code></td><td><span class="chip {{ r.css }}">{{ r.verdict }}</span></td><td>{{ r.why }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    {% elif ex.kind == 'table' %}
+      <div class="eh"><span>{{ ex.title }}</span><span>{{ ex.note }}</span></div>
+      <div class="eb tbl"><table>
+        <thead><tr>{% for h in ex.headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for r in ex.rows %}<tr>{% for c in r %}<td>{% if c is mapping %}{% if c.chip %}<span class="chip {{ c.css }}" style="white-space:normal">{{ c.chip }}</span>{% elif c.code %}<code>{{ c.code }}</code>{% endif %}{% elif loop.first %}<b>{{ c }}</b>{% else %}{{ c }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table></div>
+    {% endif %}
+  </section>
+  {% endif %}
+{% endfor %}
+

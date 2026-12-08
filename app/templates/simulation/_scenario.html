@@ -1,0 +1,15 @@
+{# Device mock-up of one scenario. Needs: s (SimulationScenario) #}
+{% set labels = {'sms':'Text message','email':'Email','call':'Phone call','chat':'Chat message','web':'Web page'} %}
+<div class="sim sim-{{ s.channel }}">
+  <div class="sim-top">
+    <span class="sim-ch">{{ labels.get(s.channel, s.channel) }}</span>
+    <span class="sim-from">{{ s.sender }}</span>
+  </div>
+  {% if s.channel == 'web' and ' ' not in s.sender %}
+    <div class="sim-url">{{ icon('lock', 14) }} <span>{{ s.sender }}</span></div>
+  {% endif %}
+  <div class="sim-body">
+    {% if s.channel == 'call' %}<div class="sim-callico">{{ icon('phone', 22) }} Incoming call · transcript</div>{% endif %}
+    <p>{{ s.message }}</p>
+  </div>
+</div>
