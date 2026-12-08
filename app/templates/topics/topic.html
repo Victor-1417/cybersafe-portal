@@ -22,7 +22,7 @@
              data-api="{{ url_for('topics.api_watch', video_id=s.video.id) }}"
              data-duration="{{ s.video.duration_s }}" data-threshold="{{ threshold }}"
              data-max-rate="{{ max_rate }}" data-intervals='{{ (s.wp.intervals if s.wp else [])|tojson }}'>
-        <source src="{{ url_for('static', filename=s.video.file) }}" type="video/mp4">
+        <source src="{{ media_url(s.video.file) }}" type="video/mp4">
         {% if s.video.captions %}<track kind="captions" src="{{ url_for('static', filename=s.video.captions) }}" srclang="en" label="English" default>{% endif %}
         Your browser can't play this video.
       </video>

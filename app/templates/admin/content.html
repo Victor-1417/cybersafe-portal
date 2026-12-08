@@ -7,7 +7,7 @@
 <form method="post" enctype="multipart/form-data" action="{{ url_for('admin.content_save', tid=t.id) }}" class="card aform" style="margin-bottom:14px">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <div class="rowsplit"><h3>{{ t.name }} <span class="chip">{{ t.level }}</span></h3>
-    {% if t.video %}<a class="small" href="{{ url_for('static', filename=t.video.file) }}" target="_blank" rel="noopener">Current video · {{ (t.video.duration_s // 60)|int }}:{{ '%02d' % (t.video.duration_s % 60) }}</a>{% else %}<span class="chip r">No video</span>{% endif %}</div>
+    {% if t.video %}<a class="small" href="{{ media_url(t.video.file) }}" target="_blank" rel="noopener">Current video · {{ (t.video.duration_s // 60)|int }}:{{ '%02d' % (t.video.duration_s % 60) }}</a>{% else %}<span class="chip r">No video</span>{% endif %}</div>
   <label>Summary<textarea name="summary" rows="2">{{ t.summary }}</textarea></label>
   <div class="arow">
     <label>Replace video (.mp4)<input type="file" name="video" accept="video/mp4" class="vfile"></label>

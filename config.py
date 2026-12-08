@@ -4,6 +4,18 @@ from dotenv import load_dotenv
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 load_dotenv(os.path.join(BASE_DIR, ".env"))
+# Everything written while the site runs (SQLite database, email log, uploaded videos).
+# On a host, point DATA_DIR at a persistent disk so it survives deploys.
+DATA_DIR = os.path.abspath(os.environ.get("DATA_DIR") or BASE_DIR)
+
+
+def _database_url():
+    url = os.environ.get("DATABASE_URL", "").strip()
+    if not url:
+        return "sqlite:///" + os.path.join(DATA_DIR, "cybersafe.db")
+    if url.startswith("postgres://"):          # Render/Heroku style -> SQLAlchemy name
+        url = "postgresql://" + url[len("postgres://"):]
+    return url
 
 
 def _bool(name, default):
@@ -13,10 +25,10 @@ def _bool(name, default):
 class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-me")
     # SQLite by default; for MySQL set DATABASE_URL=mysql+pymysql://user:pass@host/dbname
-    SQLALCHEMY_DATABASE_URI = os.environ.get(
-        "DATABASE_URL", "sqlite:///" + os.path.join(BASE_DIR, "cybersafe.db")
-    )
+    SQLALCHEMY_DATABASE_URI = _database_url()
+    SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}   # reconnect after idle DB drops
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    UPLOAD_DIR = os.path.join(DATA_DIR, "uploads")
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
     REMEMBER_COOKIE_HTTPONLY = True
@@ -40,7 +52,7 @@ class Config:
     SIM_PASS_ABOVE = 60
     VALIDITY_MONTHS = 6
     REMINDER_DAYS = (30, 7, 0)    # days before expiry when reminder emails are sent
-    CERT_DIR = os.path.join(BASE_DIR, "instance", "certificates")
+    CERT_DIR = os.path.join(DATA_DIR, "instance", "certificates")
     MODEL_PATH = os.path.join(BASE_DIR, "ml", "model.pkl")
     MODEL_INFO_PATH = os.path.join(BASE_DIR, "ml", "model_info.json")
 
@@ -51,7 +63,7 @@ class Config:
     MAIL_USERNAME = os.environ.get("MAIL_USERNAME", "")
     MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD", "")
     MAIL_SENDER = os.environ.get("MAIL_SENDER", "CyberSafe Portal <no-reply@cybersafe.local>")
-    EMAIL_LOG = os.path.join(BASE_DIR, "logs", "emails.log")
+    EMAIL_LOG = os.path.join(DATA_DIR, "logs", "emails.log")
     BASE_URL = os.environ.get("BASE_URL", "http://localhost:5001")
 
     SCHEDULER_ENABLED = _bool("SCHEDULER_ENABLED", True)
@@ -70,3 +82,4 @@ class TestConfig(Config):
     AUTO_UPDATE_CONTENT = False
     MAIL_SERVER = ""
     EMAIL_LOG = os.path.join(tempfile.gettempdir(), "cybersafe-test-emails.log")
+    UPLOAD_DIR = os.path.join(tempfile.gettempdir(), "cybersafe-test-uploads")

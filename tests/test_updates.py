@@ -44,3 +44,17 @@ def test_restart_with_auto_update_keeps_accounts():
         assert User.query.filter_by(email="customer@example.com").first().check_password("Secure123pass")
         assert Question.query.count() > 0
         db.session.remove()
+
+
+def test_uploaded_video_survives_content_sync(app, client):
+    from app.models import Video
+    from app.seed import seed_all
+    v = Video.query.first()
+    v.file = "uploads/phishing-123.mp4"
+    db.session.commit()
+    seed_all()
+    assert db.session.get(Video, v.id).file == "uploads/phishing-123.mp4"
+
+
+def test_healthz(client):
+    assert client.get("/healthz").get_json() == {"status": "ok"}

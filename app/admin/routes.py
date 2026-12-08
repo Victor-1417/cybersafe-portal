@@ -285,12 +285,12 @@ def content_save(tid):
         if duration <= 0:
             flash("Couldn't read the video length. Please enter it in seconds.", "error")
             return redirect(url_for("admin.content"))
-        folder = os.path.join(current_app.static_folder, "videos", "uploads")
+        folder = current_app.config["UPLOAD_DIR"]
         os.makedirs(folder, exist_ok=True)
         name = f"{t.slug}-{int(time.time())}.mp4"
         f.save(os.path.join(folder, name))
         v = t.video or Video(topic_id=t.id, title=t.name)
-        v.file = f"videos/uploads/{name}"
+        v.file = f"uploads/{name}"
         v.duration_s = duration
         if t.video is None:
             db.session.add(v)

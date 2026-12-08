@@ -108,6 +108,8 @@ def seed_videos(manifest_path=VIDEO_MANIFEST):
         if row is None:
             row = Video(topic_id=topic.id)
             db.session.add(row)
+        elif row.file and "uploads/" in row.file:
+            continue  # an admin replaced this video: keep their upload
         row.title = v["title"]
         row.file = v["file"]
         row.captions = v.get("captions")
@@ -127,7 +129,7 @@ def upgrade_schema():
         if "email_verified" not in ucols:
             # accounts created before email verification existed count as verified
             with db.engine.begin() as conn:
-                conn.execute(text("ALTER TABLE users ADD COLUMN email_verified BOOLEAN NOT NULL DEFAULT 1"))
+                conn.execute(text("ALTER TABLE users ADD COLUMN email_verified BOOLEAN NOT NULL DEFAULT TRUE"))
     if "quiz_attempts" not in insp.get_table_names():
         return
     cols = {c["name"] for c in insp.get_columns("quiz_attempts")}

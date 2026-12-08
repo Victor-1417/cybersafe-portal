@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, url_for
 from flask_login import LoginManager
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf.csrf import CSRFProtect
@@ -60,7 +60,11 @@ def create_app(config_class=Config):
             if not current_user.is_authenticated:
                 return {}
             return {s["key"]: s for s in journey(current_user.id)}
-        return {"nav_journey": nav_journey}
+        def media_url(path):
+            if path and path.startswith("uploads/"):
+                return url_for("main.upload", name=path[len("uploads/"):])
+            return url_for("static", filename=path)
+        return {"nav_journey": nav_journey, "media_url": media_url}
 
     @app.errorhandler(404)
     def not_found(e):

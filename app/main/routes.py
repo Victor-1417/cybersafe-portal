@@ -1,4 +1,4 @@
-from flask import redirect, render_template, url_for
+from flask import current_app, redirect, render_template, send_from_directory, url_for
 from flask_login import current_user, login_required
 
 from ..certs import STATUS_CSS, days_left, status
@@ -50,3 +50,15 @@ def dashboard():
     return render_template("dashboard.html", rows=rows, done=done, total=len(rows),
                            attempts=attempts, latest=latest, unlocked=unlocked,
                            next_step=next_step, steps=steps, cert=cert_info)
+
+
+@bp.route("/healthz")
+def healthz():
+    """Used by the host to check the site is up."""
+    return {"status": "ok"}
+
+
+@bp.route("/media/uploads/<path:name>")
+def upload(name):
+    """Videos uploaded by an admin (kept outside the code so deploys don't remove them)."""
+    return send_from_directory(current_app.config["UPLOAD_DIR"], name, conditional=True)
