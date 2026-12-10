@@ -92,6 +92,13 @@ def test_email_message_headers(app):
     assert m.is_multipart() and [p.get_content_type() for p in m.iter_parts()] == ["text/plain", "text/html"]
 
 
+def test_relay_service_keeps_configured_sender(app):
+    from app.mailer import build_message
+    cfg = {"MAIL_SENDER": "CyberSafe Portal <info.portal@gmail.com>", "MAIL_USERNAME": "8a1b2c001@smtp-brevo.com"}
+    m = build_message(cfg, "a@example.com", "123456 is your code", "text")
+    assert m["From"] == "CyberSafe Portal <info.portal@gmail.com>"
+
+
 def test_mail_failure_does_not_trap_the_user(app, client):
     app.config.update(MAIL_SERVER="127.0.0.1", MAIL_PORT=1, MAIL_USERNAME="x@example.com",
                       MAIL_PASSWORD="not-an-app-password")

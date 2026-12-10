@@ -14,6 +14,10 @@ from . import db
 from .models import EmailLog
 
 
+MAILBOX_DOMAINS = {"gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com",
+                   "yahoo.com", "icloud.com", "me.com"}
+
+
 def mail_enabled(cfg=None):
     """Real sending needs a server and, if a username is given, its password."""
     cfg = cfg or current_app.config
@@ -79,7 +83,10 @@ def build_message(cfg, to, subject, body, html=None):
     sender = cfg["MAIL_SENDER"]
     sender_addr = parseaddr(sender)[1] or cfg.get("MAIL_USERNAME", "")
     login = cfg.get("MAIL_USERNAME") or ""
-    if login and "@" in login and sender_addr.lower() != login.lower():
+    # Mailbox providers (Gmail, Outlook…) only send as the signed-in address. Relay services
+    # (Brevo, SendGrid…) use a separate login and send as the verified MAIL_SENDER instead.
+    mailbox = login.rsplit("@", 1)[-1].lower() in MAILBOX_DOMAINS if "@" in login else False
+    if mailbox and sender_addr.lower() != login.lower():
         # e.g. Gmail rewrites or flags mail whose From doesn't match the signed-in account
         sender = f"CyberSafe Portal <{login}>"
         sender_addr = login

@@ -29,7 +29,7 @@ Open **http://localhost:5001**.
 | Learner (demo) | `demo@example.com` | `Demo@1234` |
 | Admin | `admin@example.com` | `Admin@1234` |
 
-- Tests: `.venv/bin/python -m pytest -q` (72 tests)
+- Tests: `.venv/bin/python -m pytest -q` (73 tests)
 - Reset to a clean database: delete `cybersafe.db`, then run the seed command again
 - Retrain the AI model: `.venv/bin/flask --app run train-model` (or the button on Admin → AI model)
 - Send due renewal reminders now: `.venv/bin/flask --app run check-renewals` (also runs daily at 08:00 and at start-up)

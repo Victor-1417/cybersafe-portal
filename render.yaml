@@ -1,40 +1,40 @@
 # Render Blueprint: Render → New → Blueprint → pick this repository.
-# The persistent disk at /var/data holds the database, email log and uploaded videos, so
-# user accounts survive every deploy. (Free Render services can't have a disk.)
+# Free plan: Render's disk is wiped on every deploy, so user accounts live in an external
+# PostgreSQL database (free Neon database: neon.tech). Paste its connection string as
+# DATABASE_URL. To switch to a paid plan with a disk instead: plan: starter, add
+#   disk: {name: cybersafe-data, mountPath: /var/data, sizeGB: 1}
+# and DATA_DIR=/var/data, and remove DATABASE_URL.
 services:
   - type: web
     runtime: python
     name: cybersafe-portal
-    plan: starter
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn wsgi:app --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT
     healthCheckPath: /healthz
-    disk:
-      name: cybersafe-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.11
-      - key: DATA_DIR
-        value: /var/data
+      - key: DATABASE_URL           # Neon connection string (postgresql://...sslmode=require)
+        sync: false
       - key: SECRET_KEY
         generateValue: true
       - key: AUTO_UPDATE_CONTENT
         value: "true"
       - key: DEMO_TOOLS
         value: "false"
+      # Free Render blocks ports 25/465/587 (Gmail), so email goes through Brevo on port 2525
       - key: MAIL_SERVER
-        value: smtp.gmail.com
+        value: smtp-relay.brevo.com
       - key: MAIL_PORT
-        value: "587"
+        value: "2525"
       - key: MAIL_USE_TLS
         value: "true"
-      - key: MAIL_USERNAME          # asked for when you create the service
+      - key: MAIL_USERNAME          # Brevo SMTP login (Brevo → SMTP & API → SMTP)
         sync: false
-      - key: MAIL_PASSWORD          # the 16-letter Google App Password
+      - key: MAIL_PASSWORD          # Brevo SMTP key
         sync: false
-      - key: MAIL_SENDER            # e.g. CyberSafe Portal <info.cybersafe.portal@gmail.com>
+      - key: MAIL_SENDER            # CyberSafe Portal <info.cybersafe.portal@gmail.com> (verified in Brevo)
         sync: false
       - key: ADMIN_EMAIL            # your own email; sign up with it to become admin
         sync: false
