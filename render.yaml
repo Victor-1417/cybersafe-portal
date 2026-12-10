@@ -1,0 +1,42 @@
+# Render Blueprint: Render → New → Blueprint → pick this repository.
+# The persistent disk at /var/data holds the database, email log and uploaded videos, so
+# user accounts survive every deploy. (Free Render services can't have a disk.)
+services:
+  - type: web
+    runtime: python
+    name: cybersafe-portal
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    disk:
+      name: cybersafe-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: DATA_DIR
+        value: /var/data
+      - key: SECRET_KEY
+        generateValue: true
+      - key: AUTO_UPDATE_CONTENT
+        value: "true"
+      - key: DEMO_TOOLS
+        value: "false"
+      - key: MAIL_SERVER
+        value: smtp.gmail.com
+      - key: MAIL_PORT
+        value: "587"
+      - key: MAIL_USE_TLS
+        value: "true"
+      - key: MAIL_USERNAME          # asked for when you create the service
+        sync: false
+      - key: MAIL_PASSWORD          # the 16-letter Google App Password
+        sync: false
+      - key: MAIL_SENDER            # e.g. CyberSafe Portal <info.cybersafe.portal@gmail.com>
+        sync: false
+      - key: ADMIN_EMAIL            # your own email; sign up with it to become admin
+        sync: false
+      - key: BASE_URL               # e.g. https://cybersafe-portal.onrender.com
+        sync: false

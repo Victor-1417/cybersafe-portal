@@ -58,3 +58,14 @@ def test_uploaded_video_survives_content_sync(app, client):
 
 def test_healthz(client):
     assert client.get("/healthz").get_json() == {"status": "ok"}
+
+
+def test_admin_email_promotes_verified_account(app):
+    from app import _promote_admins
+    u = User(name="Owner", email="owner@example.com", email_verified=True)
+    u.set_password("Secure123pass")
+    db.session.add(u)
+    db.session.commit()
+    app.config["ADMIN_EMAIL"] = "Owner@example.com"
+    _promote_admins(app)
+    assert u.role == "admin"

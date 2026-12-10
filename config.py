@@ -72,6 +72,7 @@ class Config:
     # On every start: add new tables/columns and load new or changed lessons, questions,
     # scenarios and videos. User accounts and progress are never touched.
     AUTO_UPDATE_CONTENT = _bool("AUTO_UPDATE_CONTENT", True)
+    ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", "")   # these signed-up accounts become admins
 
 
 class TestConfig(Config):

@@ -129,6 +129,20 @@ def _update_content(app):
     with app.app_context():
         try:
             app.logger.info(seed_all())
+            _promote_admins(app)
         except Exception:  # a content problem must not stop the site from starting
             db.session.rollback()
             app.logger.exception("Content update on start-up failed")
+
+
+def _promote_admins(app):
+    """Give the admin role to the accounts listed in ADMIN_EMAIL (comma-separated) once they
+    have signed up and verified their email. No default password ever exists on a live site."""
+    from .models import User
+    emails = [e.strip().lower() for e in app.config.get("ADMIN_EMAIL", "").split(",") if e.strip()]
+    for e in emails:
+        u = User.query.filter_by(email=e).first()
+        if u and u.email_verified and u.role != "admin":
+            u.role = "admin"
+            app.logger.info("Admin role given to %s", e)
+    db.session.commit()
