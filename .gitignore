@@ -23,3 +23,6 @@ htmlcov/
 # personal files that aren't part of the portal
 claude-business-pitch.html
 claude-pitch-script.md
+
+# private access sheet (never publish)
+CyberSafe-Access-Details.pdf
