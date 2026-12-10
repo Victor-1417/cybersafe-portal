@@ -18,8 +18,9 @@ def _database_url():
     found = re.search(r"(postgres(?:ql)?(?:\+\w+)?|mysql(?:\+\w+)?|sqlite)://[^\s'\"]+", url)
     if found:
         url = found.group(0)
-    if url.startswith("postgres://"):          # Render/Heroku style -> SQLAlchemy name
-        url = "postgresql://" + url[len("postgres://"):]
+    # postgres:// (Render/Heroku) or postgresql+psycopg:// (Neon's SQLAlchemy snippet) ->
+    # the installed driver, psycopg2
+    url = re.sub(r"^postgres(?:ql)?(?:\+\w+)?://", "postgresql+psycopg2://", url)
     return url
 
 
