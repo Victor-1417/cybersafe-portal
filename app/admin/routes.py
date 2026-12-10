@@ -5,7 +5,7 @@ from functools import wraps
 
 from flask import abort, current_app, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
-from sqlalchemy import func
+from sqlalchemy import case, func
 
 from .. import db
 from ..certs import STATUS_CSS, days_left, shift_dates, status
@@ -51,12 +51,13 @@ def index():
     basic = QuizAttempt.query.filter_by(stage="basic").filter(QuizAttempt.submitted_at.isnot(None))
     avg_basic = db.session.query(func.avg(QuizAttempt.score_pct)).filter(
         QuizAttempt.stage == "basic", QuizAttempt.submitted_at.isnot(None)).scalar()
+    avg_basic = float(avg_basic) if avg_basic is not None else None   # Decimal on PostgreSQL
     sims = SimulationAttempt.query.filter(SimulationAttempt.submitted_at.isnot(None))
     pass_sim = sims.filter(SimulationAttempt.score_pct > current_app.config["SIM_PASS_ABOVE"]).count()
     # weakest topics across all basic attempts
     topic_rows = []
     for t in topics("basic") + topics("advanced"):
-        q = (db.session.query(func.count(QuizAnswer.id), func.sum(QuizAnswer.is_correct))
+        q = (db.session.query(func.count(QuizAnswer.id), func.sum(case((QuizAnswer.is_correct, 1), else_=0)))  # PostgreSQL can't SUM booleans
              .join(Question, Question.id == QuizAnswer.question_id).filter(Question.topic_id == t.id))
         n, c = q.one()
         topic_rows.append({"t": t, "n": n or 0, "pct": round((c or 0) / n * 100) if n else None})
