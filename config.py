@@ -1,4 +1,5 @@
 import os
+import re
 import tempfile
 from dotenv import load_dotenv
 
@@ -13,6 +14,10 @@ def _database_url():
     url = os.environ.get("DATABASE_URL", "").strip()
     if not url:
         return "sqlite:///" + os.path.join(DATA_DIR, "cybersafe.db")
+    # Accept what database dashboards copy, e.g.  psql 'postgresql://user:pw@host/db?sslmode=require'
+    found = re.search(r"(postgres(?:ql)?(?:\+\w+)?|mysql(?:\+\w+)?|sqlite)://[^\s'\"]+", url)
+    if found:
+        url = found.group(0)
     if url.startswith("postgres://"):          # Render/Heroku style -> SQLAlchemy name
         url = "postgresql://" + url[len("postgres://"):]
     return url
