@@ -84,7 +84,8 @@ class Config:
 class TestConfig(Config):
     TESTING = True
     WTF_CSRF_ENABLED = False
-    SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+    # TEST_DATABASE_URL=postgresql://... runs the suite against PostgreSQL (like the live site)
+    SQLALCHEMY_DATABASE_URI = os.environ.get("TEST_DATABASE_URL") or "sqlite:///:memory:"
     SCHEDULER_ENABLED = False
     AUTO_UPDATE_CONTENT = False
     MAIL_SERVER = ""

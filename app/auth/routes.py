@@ -8,7 +8,7 @@ from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 from .. import db
 from .. import otp
 from ..mailer import mail_enabled
-from ..models import EmailOTP, User
+from ..models import EmailLog, EmailOTP, User
 from . import bp
 from .forms import ForgotForm, LoginForm, RegisterForm, ResetForm, VerifyForm
 
@@ -37,6 +37,8 @@ def register():
         stale = User.query.filter_by(email=email, email_verified=False).first()
         if stale:
             EmailOTP.query.filter_by(user_id=stale.id).delete()
+            # keep the email history but unlink it (PostgreSQL enforces the foreign key)
+            EmailLog.query.filter_by(user_id=stale.id).update({"user_id": None})
             db.session.delete(stale)
             db.session.commit()
         user = User(name=form.name.data.strip(), email=email, email_verified=False)
