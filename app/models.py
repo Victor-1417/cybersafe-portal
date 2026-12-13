@@ -257,3 +257,17 @@ class EmailOTP(db.Model):
     expires_at = db.Column(db.DateTime, nullable=False)
     tries = db.Column(db.Integer, nullable=False, default=0)
     used_at = db.Column(db.DateTime)
+
+
+# ---------------------------------------------------------------- security
+class Throttle(db.Model):
+    """Counters for rate limits and login locks, kept in the database so they hold across
+    restarts and server processes. key examples: login:email:x@y.com, signup:ip:1.2.3.4"""
+    __tablename__ = "throttles"
+    id = db.Column(db.Integer, primary_key=True)
+    key = db.Column(db.String(300), unique=True, nullable=False, index=True)
+    count = db.Column(db.Integer, nullable=False, default=0)
+    window_start = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    locked_until = db.Column(db.DateTime)
+    strikes = db.Column(db.Integer, nullable=False, default=0)   # locks so far; each doubles the wait
+    updated_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)

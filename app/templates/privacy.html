@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import logo_svg %}
+{% block title %}Privacy Notice{% endblock %}
+{% block body %}
+<header class="topnav"><a class="logo" href="{{ url_for('main.home') }}">{{ logo_svg() }}CyberSafe Portal</a></header>
+<main id="main" class="band"><div class="wrap legal" style="max-width:760px">
+  <div class="card">
+    <div class="kicker">Last updated 13 December 2026</div>
+    <h1 style="font-size:36px">Privacy Notice</h1>
+    <p>The CyberSafe Portal is an educational project that teaches cyber safety. This notice explains what personal data it keeps, why, and the choices you have. It is written with India's Digital Personal Data Protection Act, 2023 in mind.</p>
+
+    <h2>What We Collect</h2>
+    <ul>
+      <li><b>Account details:</b> your name, email address, and your password stored only as a one-way hash (nobody can read it, including the admin).</li>
+      <li><b>Learning activity:</b> lessons completed, quiz answers and scores, time taken, how much of each video you watched, simulation answers, AI recommendations and certificates.</li>
+      <li><b>Emails we send you:</b> sign-up codes, password resets and certificate reminders, with the date and whether they were delivered.</li>
+      <li><b>Security records:</b> counts of failed sign-ins and requests, linked to your email or your network address, kept for up to 2 days to stop password guessing and spam.</li>
+    </ul>
+    <p>We don't collect your phone number, location, contacts or payment details, and we don't use advertising or tracking cookies.</p>
+
+    <h2>Why We Use It</h2>
+    <ul>
+      <li>To run your account and show your progress.</li>
+      <li>To find your weak topics with the AI model and recommend what to study next.</li>
+      <li>To issue certificates that others can check by scanning the QR code (this shows your name, certificate number, dates and status).</li>
+      <li>To email you codes, reset links and renewal reminders.</li>
+      <li>To keep the portal secure.</li>
+    </ul>
+    <p>We never sell your data or use it for marketing.</p>
+
+    <h2>Who Handles It</h2>
+    <p>The portal admin can see learners' names, emails and progress to support the course. The portal runs on these services, which store or carry data for us: <b>Render</b> (website hosting), <b>Neon</b> (database) and <b>Brevo</b> (sending email). Some of their servers may be outside India.</p>
+
+    <h2>Cookies</h2>
+    <p>Only the cookies needed to keep you signed in and protect forms. If you tick "Keep me logged in", a cookie remembers you on that device.</p>
+
+    <h2>How Long We Keep It</h2>
+    <p>Until you delete your account. Certificates are valid for 6 months, and their records stay while your account exists so they can be checked.</p>
+
+    <h2>Your Choices</h2>
+    <ul>
+      <li><b>See and download</b> your data: <i>My Account → Download My Data</i>.</li>
+      <li><b>Delete</b> your account and all its data: <i>My Account → Delete My Account</i>.</li>
+      <li><b>Correct</b> your details or ask a question: email the portal admin{% if contact %} at <a href="mailto:{{ contact }}">{{ contact }}</a>{% endif %}.</li>
+    </ul>
+    <p class="mute small">Examples used in lessons and simulations are fictional.</p>
+  </div>
+</div></main>
+{% endblock %}

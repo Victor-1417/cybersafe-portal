@@ -44,14 +44,12 @@ def test_login_success_and_failure(client):
 
 
 def test_login_rate_limit(client):
-    auth_routes._failed.clear()
     register(client)
     client.post("/auth/logout")
     for _ in range(5):
         login(client, password="wrong-pass1")
     r = client.post("/auth/login", data={"email": "asha@example.com", "password": "Secure123pass"})
     assert r.status_code == 429
-    auth_routes._failed.clear()
 
 
 def test_protected_pages_redirect_when_logged_out(client):

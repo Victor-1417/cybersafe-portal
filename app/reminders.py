@@ -6,6 +6,7 @@ from . import db
 from .certs import site_url, status, verify_url
 from .mailer import send_email
 from .models import Certificate, CertificateNotification
+from .timeutil import local_today
 
 ORDER = {"30_day": 0, "7_day": 1, "expiry": 2}
 SUBJECTS = {
@@ -36,7 +37,7 @@ def run(today=None):
     If several reminders of one certificate are overdue (e.g. the server was off), only the
     latest is sent and the earlier ones are marked Skipped, so nobody gets three emails at once.
     """
-    today = today or date.today()
+    today = today or local_today()
     due = (CertificateNotification.query
            .filter(CertificateNotification.status == "Pending",
                    CertificateNotification.scheduled_date <= today)
@@ -68,7 +69,7 @@ def run(today=None):
 
 
 def counts(today=None):
-    today = today or date.today()
+    today = today or local_today()
     out = {"Active": 0, "Renewal Due": 0, "Expired": 0, "Renewed": 0}
     for c in Certificate.query.all():
         out[status(c, today)] += 1

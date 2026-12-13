@@ -416,3 +416,11 @@ pre.tree,pre.mailbody{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,mono
 .field input.otp{height:62px;font:800 30px var(--display);letter-spacing:.5em;text-align:center;padding-left:.5em}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* sign-up bot trap: hidden from people and screen readers */
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.side .who .acct{display:block;color:#cfd2da;font-weight:700;margin-top:8px;text-decoration:none}
+.side .who .acct:hover,.side .who .acct.on{color:var(--y);text-decoration:underline}
+.legal h2{font-size:22px;margin:26px 0 8px}
+.legal ul{padding-left:20px;margin:0 0 10px}
+.legal li{margin:6px 0}

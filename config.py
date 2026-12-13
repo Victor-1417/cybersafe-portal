@@ -45,14 +45,28 @@ class Config:
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
     REMEMBER_COOKIE_HTTPONLY = True
+    # Cookies only travel over HTTPS on the live site (BASE_URL starts with https://)
+    SESSION_COOKIE_SECURE = REMEMBER_COOKIE_SECURE = _bool(
+        "COOKIE_SECURE", os.environ.get("BASE_URL", "").startswith("https://"))
+    # Behind a hosting proxy (Render): read the visitor's address and https from its headers
+    # (Render sets RENDER=true on its servers, so this switches on there by itself)
+    TRUST_PROXY = int(os.environ.get("TRUST_PROXY") or (1 if os.environ.get("RENDER") else 0))
     MAX_CONTENT_LENGTH = 200 * 1024 * 1024   # admin video uploads
 
     # Part 1: basic quiz and analysis
     QUESTIONS_PER_TOPIC = 5
     WEAK_BELOW = 60
     STRONG_FROM = 80
-    MAX_LOGIN_FAILS = 5
-    LOGIN_LOCK_SECONDS = 60
+    MAX_LOGIN_FAILS = 5           # wrong passwords for one account within 15 minutes ...
+    LOGIN_LOCK_SECONDS = 60       # ... lock it for this long; each further lock doubles (max 1 hour)
+    IP_LOGIN_FAILS = 50           # wrong passwords from one network within 15 minutes -> 15 min pause
+    SIGNUPS_PER_IP_HOUR = 60      # generous: a whole class can sign up from one college network
+    RESETS_PER_EMAIL_HOUR = 3     # "forgot password" emails to one address
+    RESETS_PER_IP_HOUR = 20
+    CODES_PER_USER_HOUR = 5       # sign-up codes (first code + "send a new code")
+    AUTH_EMAILS_PER_DAY = 250     # site-wide cap on sign-up/reset emails (Brevo free: 300/day),
+                                  # so a bot can't use up the quota meant for certificate reminders
+    CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "")
 
     # Part 2: videos and topic quizzes
     WATCH_THRESHOLD = 0.85        # share of the video that must be watched to unlock the quiz
@@ -80,7 +94,8 @@ class Config:
     BASE_URL = os.environ.get("BASE_URL", "http://localhost:5001")
 
     SCHEDULER_ENABLED = _bool("SCHEDULER_ENABLED", True)
-    REMINDER_HOUR = int(os.environ.get("REMINDER_HOUR", 8))
+    REMINDER_HOUR = int(os.environ.get("REMINDER_HOUR", 8))   # hour of day in TIMEZONE
+    TIMEZONE = os.environ.get("TIMEZONE", "Asia/Kolkata")
     DEMO_TOOLS = _bool("DEMO_TOOLS", True)   # admin "move dates back" button for demonstrating renewal
     # On every start: add new tables/columns and load new or changed lessons, questions,
     # scenarios and videos. User accounts and progress are never touched.

@@ -1,0 +1,44 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}My Account{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>My Account</h1>
+    <p class="mute">Your details, a copy of your data, and how to delete your account. See the <a href="{{ url_for('main.privacy') }}">Privacy Notice</a> for how we use your data.</p>
+  </div>
+</div>
+
+<div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+  <section class="card">
+    <h2>Your Details</h2>
+    <div class="tbl"><table>
+      <tr><th>Name</th><td>{{ current_user.name }}</td></tr>
+      <tr><th>Email</th><td style="overflow-wrap:anywhere">{{ current_user.email }}</td></tr>
+      <tr><th>Account type</th><td>{{ 'Admin' if current_user.is_admin else 'Learner' }}</td></tr>
+      <tr><th>Joined</th><td>{{ current_user.created_at.strftime('%d %b %Y') if current_user.created_at else '' }}</td></tr>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>Download My Data</h2>
+    <p class="mute">A file with everything we store about you: lessons, quiz answers and scores, videos watched, AI recommendations, simulations, certificates and the emails we sent you. Your password is never included.</p>
+    <a class="btn" href="{{ url_for('main.account_export') }}">{{ icon('download') }}Download (JSON file)</a>
+  </section>
+</div>
+
+<section class="card" style="margin-top:20px;border-top:6px solid var(--r)">
+  <h2>Delete My Account</h2>
+  {% if current_user.is_admin %}
+    <p class="mute">Admin accounts can't be deleted from this page, so the portal always keeps an admin.</p>
+  {% else %}
+    <p>This permanently deletes your account and all your progress, quiz results and certificates. Certificates will no longer show as valid when someone scans their QR code. <b>This can't be undone.</b></p>
+    <form method="post" action="{{ url_for('main.account_delete') }}" style="max-width:420px">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field"><label for="delpw">Your password</label><input id="delpw" name="password" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="delok">Type DELETE to confirm</label><input id="delok" name="confirm" type="text" autocomplete="off" required pattern="[Dd][Ee][Ll][Ee][Tt][Ee]"></div>
+      <button class="btn" style="background:var(--r);border-color:var(--r)" type="submit">Delete my account forever</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

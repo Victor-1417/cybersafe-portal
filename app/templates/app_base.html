@@ -25,6 +25,7 @@
     <div class="who">
       <b>{{ current_user.name }}</b>
       <span class="small" style="overflow-wrap:anywhere">{{ current_user.email }}</span>
+      <a class="acct{{ ' on' if ep == 'main.account' }}" href="{{ url_for('main.account') }}">My Account</a>
       <form method="post" action="{{ url_for('auth.logout') }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button class="linkbtn" type="submit">Log out</button>

@@ -13,6 +13,11 @@ csrf = CSRFProtect()
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
+    if app.config.get("TRUST_PROXY"):
+        # Render sits in front of the app: take the visitor's address and https from its headers
+        from werkzeug.middleware.proxy_fix import ProxyFix
+        n = app.config["TRUST_PROXY"]
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=n, x_proto=n)
 
     db.init_app(app)
     csrf.init_app(app)

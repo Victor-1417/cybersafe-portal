@@ -62,3 +62,52 @@ def healthz():
 def upload(name):
     """Videos uploaded by an admin (kept outside the code so deploys don't remove them)."""
     return send_from_directory(current_app.config["UPLOAD_DIR"], name, conditional=True)
+
+
+# ---------------------------------------------------------------- my account and privacy
+@bp.route("/privacy")
+def privacy():
+    cfg = current_app.config
+    contact = cfg.get("CONTACT_EMAIL") or (cfg.get("ADMIN_EMAIL") or "").split(",")[0].strip() \
+        or cfg.get("MAIL_USERNAME") or ""
+    return render_template("privacy.html", contact=contact)
+
+
+@bp.route("/account")
+@login_required
+def account():
+    return render_template("account.html")
+
+
+@bp.route("/account/export")
+@login_required
+def account_export():
+    import json
+    from flask import Response
+    from ..account import export_user_data
+    body = json.dumps(export_user_data(current_user), indent=2, ensure_ascii=False)
+    return Response(body, mimetype="application/json", headers={
+        "Content-Disposition": "attachment; filename=cybersafe-my-data.json",
+        "Cache-Control": "no-store"})
+
+
+@bp.route("/account/delete", methods=["POST"])
+@login_required
+def account_delete():
+    from flask import flash, request
+    from flask_login import logout_user
+    from ..account import delete_user
+    if current_user.is_admin:
+        flash("Admin accounts can't be deleted here. Remove the email from ADMIN_EMAIL first.", "error")
+        return redirect(url_for("main.account"))
+    if not current_user.check_password(request.form.get("password", "")):
+        flash("That password isn't right, so nothing was deleted.", "error")
+        return redirect(url_for("main.account"))
+    if request.form.get("confirm", "").strip().upper() != "DELETE":
+        flash("Type DELETE in the box to confirm.", "error")
+        return redirect(url_for("main.account"))
+    user = current_user._get_current_object()
+    logout_user()
+    delete_user(user)
+    flash("Your account and all your learning data have been deleted.", "success")
+    return redirect(url_for("main.home"))

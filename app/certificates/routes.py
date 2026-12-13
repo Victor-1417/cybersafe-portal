@@ -6,6 +6,7 @@ from flask_login import current_user, login_required
 from ..certs import STATUS_CSS, days_left, status, verify_url
 from ..journey import active_renewal
 from ..models import Certificate
+from ..timeutil import local_today
 from . import bp
 from .pdf import render
 
@@ -15,7 +16,7 @@ from .pdf import render
 def index():
     certs = (Certificate.query.filter_by(user_id=current_user.id)
              .order_by(Certificate.issue_date.desc(), Certificate.id.desc()).all())
-    today = date.today()
+    today = local_today()
     rows = [{"c": c, "status": status(c, today), "css": STATUS_CSS[status(c, today)],
              "days": days_left(c, today)} for c in certs]
     return render_template("certs/index.html", rows=rows, current=rows[0] if rows else None,

@@ -1,4 +1,4 @@
-"""Background scheduler: runs the renewal-reminder check every day at REMINDER_HOUR
+"""Background scheduler: runs the renewal-reminder check every day at REMINDER_HOUR (in TIMEZONE)
 and once shortly after start-up (to catch up if the server was off)."""
 import os
 from datetime import datetime, timedelta
@@ -20,11 +20,15 @@ def start(app):
             from .reminders import run
             result = run()
             app.logger.info("Renewal check: %s", result)
+            from .throttle import cleanup
+            cleanup()
 
-    _scheduler = BackgroundScheduler(daemon=True)
+    from .timeutil import tz
+    zone = tz(app.config.get("TIMEZONE"))
+    _scheduler = BackgroundScheduler(daemon=True, timezone=zone)
     _scheduler.add_job(job, "cron", hour=app.config.get("REMINDER_HOUR", 8), minute=0,
                        id="renewal_check", replace_existing=True)
-    _scheduler.add_job(job, "date", run_date=datetime.now() + timedelta(seconds=5),
+    _scheduler.add_job(job, "date", run_date=datetime.now(zone) + timedelta(seconds=5),
                        id="renewal_check_startup")
     _scheduler.start()
     return _scheduler

@@ -9,6 +9,7 @@
       {{ form.hidden_tag() }}
       <h2>Create your account</h2>
       <p class="mute" style="margin-bottom:22px">Intelligent Cyber Safety Awareness and Learning Portal</p>
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       {{ field(form.name, autocomplete='name') }}
       {{ field(form.email, autocomplete='email') }}
       <div class="field{% if form.password.errors %} err{% endif %}">
@@ -22,6 +23,7 @@
         <div class="hint" id="pwTxt">At least 8 characters with a letter and a number. A long passphrase is best.</div>
       </div>
       {{ field(form.confirm, autocomplete='new-password', password=True) }}
+      <p class="small mute" style="margin:0 0 14px">By creating an account you agree to how we use your details in our <a href="{{ url_for('main.privacy') }}">Privacy Notice</a>.</p>
       <button class="btn wide" type="submit">Create account</button>
       <p class="mute" style="text-align:center;margin-top:16px">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
     </form>

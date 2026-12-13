@@ -16,6 +16,7 @@ from ..models import (Certificate, EmailLog, LessonProgress, Question, QuizAnswe
 from ..progress import submitted_attempts
 from ..reminders import counts as cert_counts
 from ..reminders import run as run_reminders
+from ..timeutil import local_today
 from . import bp
 
 LETTERS = "abcd"
@@ -304,7 +305,7 @@ def content_save(tid):
 @bp.route("/certificates")
 @admin_required
 def certificates():
-    today = date.today()
+    today = local_today()
     rows = [{"c": c, "status": status(c, today), "days": days_left(c, today)}
             for c in Certificate.query.order_by(Certificate.issue_date.desc()).all()]
     return render_template("admin/certificates.html", rows=rows, css=STATUS_CSS,

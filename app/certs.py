@@ -7,6 +7,7 @@ from flask import current_app
 from . import db
 from .mailer import send_email
 from .models import Certificate, CertificateNotification, TopicProgress
+from .timeutil import local_today
 
 STATUS_CSS = {"Active": "g", "Renewal Due": "y", "Expired": "r", "Renewed": "b"}
 
@@ -17,7 +18,7 @@ def expiry_for(issue):
 
 
 def status(cert, today=None):
-    today = today or date.today()
+    today = today or local_today()
     if cert.renewed:
         return "Renewed"
     if today > cert.expiry_date:
@@ -28,7 +29,7 @@ def status(cert, today=None):
 
 
 def days_left(cert, today=None):
-    return (cert.expiry_date - (today or date.today())).days
+    return (cert.expiry_date - (today or local_today())).days
 
 
 def new_code(issue):
@@ -72,7 +73,7 @@ def verify_url(cert):
 
 
 def issue(user, quiz_score, sim_score, kind="initial", previous=None, today=None):
-    today = today or date.today()
+    today = today or local_today()
     cert = Certificate(code=new_code(today), user_id=user.id, issue_date=today,
                        expiry_date=expiry_for(today), quiz_score=quiz_score,
                        simulation_score=sim_score,
