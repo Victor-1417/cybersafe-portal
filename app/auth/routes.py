@@ -185,7 +185,8 @@ def forgot():
                        f"If you didn't ask for this, ignore this email; your password won't change.\n\n"
                        f"CyberSafe Portal", user_id=user.id)
         sent = True  # same message either way, so the form doesn't reveal who has an account
-    return render_template("auth/forgot.html", form=form, sent=sent)
+    from ..mailer import mail_enabled
+    return render_template("auth/forgot.html", form=form, sent=sent, dev_mode=not mail_enabled())
 
 
 @bp.route("/reset/<token>", methods=["GET", "POST"])
