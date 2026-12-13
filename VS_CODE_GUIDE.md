@@ -44,7 +44,7 @@ showing the variables.
 | **HTML** + **Jinja** templates | `app/templates/` | Every page's layout. Jinja fills in data, like `{{ current_user.name }}` | 48 files, ~2,300 lines |
 | **CSS** | `app/static/css/style.css` | Colours, layout, sidebar, hover animations, phone layout | ~440 lines |
 | **JavaScript** (in the browser) | `app/static/js/` | Quiz screen, video watch tracking (85% rule), password meter, resizable sidebar | 3 files, ~300 lines |
-| **JavaScript** (Node.js) + **React (JSX)** | `video/` | Makes the 11 animated videos with Remotion: narration, captions, rendering to MP4 | 6 files, ~550 lines |
+| **JavaScript** (Node.js) + **React (JSX)** | `video/` | Generates the 11 animated videos (4 basic, 4 advanced, 3 renewal): React describes each animated scene, Node.js adds the narration and captions, and Remotion renders it to MP4. Runs once on the Mac; the website only plays the finished MP4 files | 6 files, ~550 lines |
 | **JSON** | `data/`, `video/scripts.json` | Content: lessons, 104 questions, 16 scam scenarios, video scripts | |
 | **CSV** | `data/learner_topic_performance.csv` | 1,200 rows of training data for the AI model | |
 | **YAML** | `render.yaml` | Hosting setup for Render (the live website) | |
@@ -97,7 +97,7 @@ Merlin's Project/
 │   ├── generate_dataset.py     Python   Builds the training data (CSV)
 │   ├── train_model.py          Python   Trains the Decision Tree, saves model.pkl
 │   └── model.pkl               binary   The trained model the website uses
-├── video/                      ── video maker ──
+├── video/                      ── video generator (runs once on the Mac, not part of the website) ──
 │   ├── scripts.json            JSON     Narration text for each scene
 │   ├── scripts/narrate.mjs     JavaScript (Node)  Text-to-speech voice + captions
 │   ├── scripts/render.mjs      JavaScript (Node)  Renders each video to MP4
