@@ -29,7 +29,7 @@ Open **http://localhost:5001**.
 | Learner (demo) | `demo@example.com` | `Demo@1234` |
 | Admin | `admin@example.com` | `Admin@1234` |
 
-- Tests: `.venv/bin/python -m pytest -q` (92 tests). Against PostgreSQL like the live site:
+- Tests: `.venv/bin/python -m pytest -q` (103 tests). Against PostgreSQL like the live site:
   `TEST_DATABASE_URL=postgresql://user@host/testdb .venv/bin/python -m pytest -q`
 - Reset to a clean database: delete `cybersafe.db`, then run the seed command again
 - Retrain the AI model: `.venv/bin/flask --app run train-model` (or the button on Admin → AI model)

@@ -43,4 +43,51 @@
     pw.addEventListener('input', update);
     update();
   }
+
+  // Full names on hover, for labels shortened with "…" in a narrow sidebar
+  document.querySelectorAll('.side nav a').forEach(function (a) { a.title = a.textContent.trim(); });
+
+  // Resizable sidebar (learners and admin). Width is remembered on this device.
+  var handle = document.getElementById('sideResize');
+  if (handle) {
+    var MIN = 224, MAX = 420, DEF = 240, root = document.documentElement;
+    var current = function () {
+      return parseInt(getComputedStyle(root).getPropertyValue('--side-w'), 10) || DEF;
+    };
+    var setW = function (w, save) {
+      w = Math.max(MIN, Math.min(MAX, Math.round(w)));
+      root.style.setProperty('--side-w', w + 'px');
+      handle.setAttribute('aria-valuenow', w);
+      if (save) { try { localStorage.setItem('sideW', w); } catch (e) {} }
+    };
+    handle.setAttribute('aria-valuenow', current());
+    handle.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      handle.setPointerCapture(e.pointerId);
+      handle.classList.add('drag'); root.classList.add('resizing');
+      var left = handle.parentElement.getBoundingClientRect().left;
+      var move = function (ev) { setW(ev.clientX - left, false); };
+      var up = function () {
+        handle.classList.remove('drag'); root.classList.remove('resizing');
+        handle.removeEventListener('pointermove', move);
+        handle.removeEventListener('pointerup', up);
+        handle.removeEventListener('pointercancel', up);
+        setW(current(), true);
+      };
+      handle.addEventListener('pointermove', move);
+      handle.addEventListener('pointerup', up);
+      handle.addEventListener('pointercancel', up);
+    });
+    handle.addEventListener('dblclick', function () { setW(DEF, true); });
+    handle.addEventListener('keydown', function (e) {
+      var step = e.shiftKey ? 40 : 16, w = current();
+      if (e.key === 'ArrowLeft') setW(w - step, true);
+      else if (e.key === 'ArrowRight') setW(w + step, true);
+      else if (e.key === 'Home') setW(MIN, true);
+      else if (e.key === 'End') setW(MAX, true);
+      else if (e.key === 'Enter') setW(DEF, true);
+      else return;
+      e.preventDefault();
+    });
+  }
 })();

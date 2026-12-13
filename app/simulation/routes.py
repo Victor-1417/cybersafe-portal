@@ -61,7 +61,7 @@ def take(attempt_id):
             flash(f"Certificate {cert.code} issued!", "success")
         return redirect(url_for("simulation.result", attempt_id=a.id))
     return render_template("simulation/take.html", a=a, scenarios=engine.scenarios_for(a),
-                           renewal=a.track != CORE)
+                           renewal=a.track != CORE, shown_options=engine.shown_options)
 
 
 @bp.route("/result/<int:attempt_id>")

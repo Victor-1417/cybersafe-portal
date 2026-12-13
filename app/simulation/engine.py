@@ -42,6 +42,13 @@ def scenarios_for(attempt):
     return [by_id[i] for i in attempt.scenario_ids if i in by_id]
 
 
+def shown_options(attempt, scenario):
+    """Options in this attempt's own shuffled order: [(original letter, text), ...]."""
+    from ..fairness import option_order
+    return [(l, scenario.options[LETTERS.index(l)])
+            for l in option_order(attempt.id, scenario.id, len(scenario.options))]
+
+
 def passed(attempt):
     return attempt.score_pct is not None and attempt.score_pct > current_app.config["SIM_PASS_ABOVE"]
 

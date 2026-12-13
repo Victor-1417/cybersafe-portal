@@ -22,9 +22,9 @@
       {% include "simulation/_scenario.html" %}
       <fieldset>
         <legend><h2>{{ s.question }}</h2></legend>
-        {% for opt in s.options %}
+        {% for letter, opt in shown_options(a, s) %}
         <label class="opt">
-          <input type="radio" name="s{{ s.id }}" value="{{ 'abcd'[loop.index0] }}">
+          <input type="radio" name="s{{ s.id }}" value="{{ letter }}">
           <span class="lt">{{ 'ABCD'[loop.index0] }}</span><span>{{ opt }}</span>
         </label>
         {% endfor %}

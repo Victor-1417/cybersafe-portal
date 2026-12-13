@@ -11,16 +11,16 @@
     <a class="logo" href="{{ url_for('main.dashboard') }}">{{ logo_svg() }}CyberSafe</a>
     <nav aria-label="Main">
       {% set j = nav_journey() %}
-      <a href="{{ url_for('main.dashboard') }}" class="{{ 'on' if ep == 'main.dashboard' }}">{{ icon('home') }}Dashboard</a>
-      <a href="{{ url_for('learning.index') }}" class="{{ 'on' if ep.startswith('learning.') }}">{{ icon('book') }}Basic Learning</a>
-      <a href="{{ url_for('quiz.start') }}" class="{{ 'on' if ep in ('quiz.start','quiz.take','quiz.result') }}{{ ' lock' if not j.quiz.open }}">{{ icon('quiz') }}Basic Quiz</a>
-      <a href="{{ url_for('quiz.history') }}" class="{{ 'on' if ep == 'quiz.history' }}">{{ icon('chart') }}Result Analysis</a>
-      <a href="{{ url_for('recommend.index') }}" class="{{ 'on' if ep.startswith('recommend.') }}{{ ' lock' if not j.ai.open }}">{{ icon('brain') }}AI Recommended</a>
-      <a href="{{ url_for('topics.index') }}" class="{{ 'on' if ep.startswith('topics.') }}{{ ' lock' if not j.videos.open }}">{{ icon('play') }}Topic Videos</a>
-      <a href="{{ url_for('simulation.index') }}" class="{{ 'on' if ep.startswith('simulation.') }}{{ ' lock' if not j.sim.open }}">{{ icon('target') }}Scam Simulation</a>
-      <a href="{{ url_for('certs.index') }}" class="{{ 'on' if ep.startswith('certs.') }}">{{ icon('award') }}Certificates</a>
-      <a href="{{ url_for('renewal.index') }}" class="{{ 'on' if ep.startswith('renewal.') }}">{{ icon('refresh') }}Renewal</a>
-      {% if current_user.is_admin %}<a href="{{ url_for('admin.index') }}" class="{{ 'on' if ep.startswith('admin.') }}">{{ icon('settings') }}Admin</a>{% endif %}
+      <a href="{{ url_for('main.dashboard') }}" class="{{ 'on' if ep == 'main.dashboard' }}">{{ icon('home') }}<span class="lbl">Dashboard</span></a>
+      <a href="{{ url_for('learning.index') }}" class="{{ 'on' if ep.startswith('learning.') }}">{{ icon('book') }}<span class="lbl">Basic Learning</span></a>
+      <a href="{{ url_for('quiz.start') }}" class="{{ 'on' if ep in ('quiz.start','quiz.take','quiz.result') }}{{ ' lock' if not j.quiz.open }}">{{ icon('quiz') }}<span class="lbl">Basic Quiz</span></a>
+      <a href="{{ url_for('quiz.history') }}" class="{{ 'on' if ep == 'quiz.history' }}">{{ icon('chart') }}<span class="lbl">Result Analysis</span></a>
+      <a href="{{ url_for('recommend.index') }}" class="{{ 'on' if ep.startswith('recommend.') }}{{ ' lock' if not j.ai.open }}">{{ icon('brain') }}<span class="lbl">AI Recommended</span></a>
+      <a href="{{ url_for('topics.index') }}" class="{{ 'on' if ep.startswith('topics.') }}{{ ' lock' if not j.videos.open }}">{{ icon('play') }}<span class="lbl">Topic Videos</span></a>
+      <a href="{{ url_for('simulation.index') }}" class="{{ 'on' if ep.startswith('simulation.') }}{{ ' lock' if not j.sim.open }}">{{ icon('target') }}<span class="lbl">Scam Simulation</span></a>
+      <a href="{{ url_for('certs.index') }}" class="{{ 'on' if ep.startswith('certs.') }}">{{ icon('award') }}<span class="lbl">Certificates</span></a>
+      <a href="{{ url_for('renewal.index') }}" class="{{ 'on' if ep.startswith('renewal.') }}">{{ icon('refresh') }}<span class="lbl">Renewal</span></a>
+      {% if current_user.is_admin %}<a href="{{ url_for('admin.index') }}" class="{{ 'on' if ep.startswith('admin.') }}">{{ icon('settings') }}<span class="lbl">Admin</span></a>{% endif %}
     </nav>
     <div class="who">
       <b>{{ current_user.name }}</b>
@@ -31,6 +31,9 @@
         <button class="linkbtn" type="submit">Log out</button>
       </form>
     </div>
+    <div class="side-resize" id="sideResize" role="separator" aria-orientation="vertical"
+         aria-label="Resize sidebar (drag, or use the arrow keys; double-click to reset)" tabindex="0"
+         aria-valuemin="224" aria-valuemax="420" aria-valuenow="240" title="Drag to resize · double-click to reset"></div>
   </aside>
   <main class="content" id="main">
     {% block content %}{% endblock %}

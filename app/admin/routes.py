@@ -177,6 +177,10 @@ def question_edit(qid=None):
                 db.session.add(row)
             db.session.commit()
             flash("Question saved.", "success")
+            from ..fairness import length_warning
+            tip = length_warning([row.option_a, row.option_b, row.option_c, row.option_d], row.correct)
+            if tip:
+                flash(tip, "info")
             return redirect(url_for("admin.questions", topic=row.topic.slug))
     return render_template("admin/question_form.html", q=row, errors=errors,
                            all_topics=Topic.query.order_by(Topic.order).all())
@@ -243,6 +247,10 @@ def scenario_edit(sid=None):
                 db.session.add(row)
             db.session.commit()
             flash("Scenario saved.", "success")
+            from ..fairness import length_warning
+            tip = length_warning(row.options, row.correct)
+            if tip:
+                flash(tip, "info")
             return redirect(url_for("admin.scenarios"))
     return render_template("admin/scenario_form.html", s=row, errors=errors, channels=CHANNELS)
 
