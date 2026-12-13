@@ -5,6 +5,8 @@
     setTimeout(function () { el.remove(); }, 5000);
   });
 
+  // The menu hides the sidebar on small screens only once this script runs
+  document.documentElement.classList.add('js-menu');
   var btn = document.getElementById('menuBtn'), side = document.getElementById('side');
   if (btn && side) {
     btn.addEventListener('click', function () {

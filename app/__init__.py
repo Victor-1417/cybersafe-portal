@@ -1,3 +1,11 @@
+import mimetypes
+
+# Windows reads file types from its registry, where .js is often "text/plain".
+# The browser then refuses to run the scripts (menu, quiz), so set them here.
+for _type, _ext in (("text/javascript", ".js"), ("text/css", ".css"),
+                    ("image/svg+xml", ".svg"), ("video/mp4", ".mp4")):
+    mimetypes.add_type(_type, _ext)
+
 from flask import Flask, render_template, url_for
 from flask_login import LoginManager
 from flask_sqlalchemy import SQLAlchemy
