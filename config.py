@@ -24,6 +24,13 @@ def _database_url():
     return url
 
 
+def _mail_password():
+    """Google shows App Passwords as 'abcd efgh ijkl mnop'; Gmail wants the 16 letters only."""
+    pw = os.environ.get("MAIL_PASSWORD", "").strip().strip("'\"")
+    squeezed = pw.replace(" ", "")
+    return squeezed if len(squeezed) == 16 and squeezed.isalpha() else pw
+
+
 def _bool(name, default):
     return os.environ.get(name, str(default)).strip().lower() in ("1", "true", "yes", "on")
 
@@ -67,7 +74,7 @@ class Config:
     MAIL_PORT = int(os.environ.get("MAIL_PORT", 587))
     MAIL_USE_TLS = _bool("MAIL_USE_TLS", True)
     MAIL_USERNAME = os.environ.get("MAIL_USERNAME", "")
-    MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD", "")
+    MAIL_PASSWORD = _mail_password()
     MAIL_SENDER = os.environ.get("MAIL_SENDER", "CyberSafe Portal <no-reply@cybersafe.local>")
     EMAIL_LOG = os.path.join(DATA_DIR, "logs", "emails.log")
     BASE_URL = os.environ.get("BASE_URL", "http://localhost:5001")
